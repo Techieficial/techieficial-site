@@ -13,10 +13,18 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     ".claude/**",
+    // Generated output.
+    "storybook-static/**",
+    "test-results/**",
+    "playwright-report/**",
     ".agents/**",
     ".impeccable/**",
     ".open-next/**",
     ".wrangler/**",
+    // Separate packages with their own tooling (v3 session B).
+    "studio/**",
+    "api/**",
+    "supabase/**",
   ]),
 ]);
 
