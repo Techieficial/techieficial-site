@@ -89,6 +89,13 @@ The website's own settings stay in the root `.env.example` (session A).
 - Decide whether the site's `/api/lead` also writes to the lead log through the API (keeps the current CRM path as the fallback), and add a retry job for leads with `crm_sync_status = 'failed'`.
 - If the Supabase project uses asymmetric signing keys, switch token checks to the project's JWKS URL.
 
-**B5:** connect the Studio to a Sanity project, roles, publish rules by role, change webhook into `audit_logs`, move `content/` into Sanity without changing live text, `/studio` redirect or embed.
+**B5:** connect the Studio to a Sanity project, roles, publish rules by role, change webhook into `audit_logs`, move `content/` into Sanity without changing live text, `/studio` redirects to the hosted Studio (owner decision, Nov 29).
 
 **B6:** client portal pages on the site and the AI assistant behind `/v1/assistant/chat`.
+
+## Owner decisions (Nov 29, 2026)
+
+- **Studio:** hosted at `<name>.sanity.studio`; the site redirects `/studio` there once `SANITY_STUDIO_URL` is set.
+- **Sanity plan:** Free for now; roles Admin and Editor, no Contributor (see the plan limit in `studio/README.md`).
+- **Leads log from the site:** `/api/lead` will also write each lead to the Supabase `leads` table, **only once Supabase is live (B4)**. The CRM webhook stays the primary destination: the log write runs after it, failures are logged and never change the form's response.
+

@@ -57,15 +57,12 @@ usage data.
 - **Proof gates**: case studies need client naming approval and a client data check; testimonials need permission. Sanity blocks publishing while any validation error remains.
 - **Workflow**: every content type has Draft, In review, Approved, Published. The Publish button stays disabled until the status is Approved. "Needs review" and "Approved, not yet published" lists sit at the top of the desk.
 
-## `/studio` on the site: decided in B5
+## `/studio` on the site (owner decision, Nov 29, 2026)
 
-The Studio is **not embedded** in the Next.js app. Embedding would add the whole Studio (React,
-styled-components, the editor) to the Cloudflare Worker bundle. B5 picks one of:
-
-1. **Hosted Studio (recommended):** `npx sanity deploy` publishes it at `<name>.sanity.studio`,
-   and the site adds a redirect from `/studio` to that address. Nothing heavy reaches the Worker.
-2. **Embed:** mount it with `next-sanity`'s `NextStudio` on a client-only route. Only if the
-   bundle size check in Phase 8 still passes.
+**Hosted Studio plus a redirect.** The Studio is not embedded in the Next.js app (embedding would add
+the whole Studio to the Cloudflare Worker bundle). In B5, `npx sanity deploy` publishes it at
+`<name>.sanity.studio`; then set the build variable `SANITY_STUDIO_URL` to that address and the site
+redirects `/studio` there (`next.config.ts`). While the variable is empty, `/studio` stays a 404.
 
 ## B5 setup steps (need a Sanity project)
 
@@ -76,10 +73,11 @@ and send the project id. Then Claude Code:
 2. Add CORS origins in sanity.io/manage > API: `http://localhost:3333`, the hosted Studio address and `https://techieficial.com` (no credentials for the site).
 3. Create the datasets: `production` (live) and `development` (testing). Keep `production` public read only if the site reads published content without a token; otherwise private, with a read token stored as a Cloudflare secret.
 4. **Roles** (sanity.io/manage > Members). Invite each person with the matching role:
+   - **Owner decision (Nov 29, 2026):** Sanity Free plan for now. Roles: Admin and Editor. No Contributor role.
+   - **Plan limit to resolve first:** Sanity's pricing page and roles docs (checked Nov 29, 2026) list only **Administrator and Viewer** on the Free plan; Editor, Developer and Contributor come with Growth ($15 per seat per month). On Free, everyone who edits content is an Administrator, and Viewer is read-only. Confirm at sanity.io/pricing before inviting anyone, then either accept Administrator for editors or move to Growth.
    - **Admin:** the owner. Built-in Administrator role.
-   - **Editor:** can edit and publish everything. Built-in Editor role.
-   - **Contributor (draft only):** can create and edit drafts, cannot publish. Built-in Contributor role if the plan includes it; check the plan's role list first. If it does not, use Viewer plus edits through an Editor, or upgrade; custom roles need a higher plan. Write down which plan was chosen.
-5. **Publish gate by role:** once roles exist, extend `gatePublish` in `workflow.ts` so only Admin and Editor can set the status to Approved (`context.currentUser.roles`).
+   - **Editor:** edits and publishes everything. Built-in Editor role (Growth plan), or Administrator on Free.
+5. **Publish gate:** the Approved-before-Publish rule in `workflow.ts` applies to everyone whatever the role, so the review step holds on the Free plan too.
 6. **Scheduled publishing:** use Sanity's built-in scheduling where the plan has it. The `scheduledAt` field also lets the site hide a published post until that time, so scheduling works on any plan.
 7. **Version history:** built in. Retention depends on the plan; note the number of days in `docs/CMS_GUIDE.md`.
 8. **Audit log of every change:** add a Sanity webhook (sanity.io/manage > API > Webhooks) on create, update and delete for all document types, posting the document id, type, action and editor to the API (an endpoint added in B5, secured with a webhook secret). The API writes it to the Supabase `audit_logs` table, which nobody can edit or delete. This works on any plan.

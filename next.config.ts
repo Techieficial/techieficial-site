@@ -13,6 +13,16 @@ const csp = buildCsp({
   videos: gallery.length + walkthroughs.length > 0,
 });
 
+/** Hosted Sanity Studio address (build variable), only if it is an https URL on sanity.studio. */
+const studioUrl = (() => {
+  try {
+    const u = new URL(process.env.SANITY_STUDIO_URL ?? "");
+    return u.protocol === "https:" && u.hostname.endsWith(".sanity.studio") ? u.origin : undefined;
+  } catch {
+    return undefined;
+  }
+})();
+
 const securityHeaders = [
   { key: "Content-Security-Policy", value: csp },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
@@ -52,6 +62,8 @@ const nextConfig: NextConfig = {
       { source: "/pricing", destination: "/offers", statusCode: 301 },
       { source: "/services/ai-agents", destination: "/ai-team", statusCode: 301 },
       { source: "/book", destination: "/contact", permanent: false },
+      // Hosted Sanity Studio (owner decision, Nov 29, 2026). No redirect until the Studio is deployed.
+      ...(studioUrl ? [{ source: "/studio", destination: studioUrl, permanent: false }] : []),
     ];
   },
 };
