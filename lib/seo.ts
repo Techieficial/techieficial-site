@@ -100,6 +100,28 @@ export function serviceLd(s: { name: string; description: string; url: string })
   };
 }
 
+/** Hub pages (/services, /ai-team, /offers): the services listed on the page, in order. */
+export function serviceListLd(name: string, path: string, items: { name: string; description: string; url: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    url: absoluteUrl(path),
+    numberOfItems: items.length,
+    itemListElement: items.map((s, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Service",
+        name: s.name,
+        description: s.description,
+        url: absoluteUrl(s.url),
+        provider: { "@id": `${siteConfig.url}/#organization` },
+      },
+    })),
+  };
+}
+
 export function articleLd(p: { title: string; description: string; url: string; date: string; updated?: string; author: string }) {
   return {
     "@context": "https://schema.org",
@@ -109,8 +131,12 @@ export function articleLd(p: { title: string; description: string; url: string; 
     url: absoluteUrl(p.url),
     datePublished: p.date,
     dateModified: p.updated ?? p.date,
-    author: { "@type": "Organization", name: p.author },
+    // Posts are signed by the team, not a named person, so the author is the organization.
+    author: { "@type": "Organization", name: p.author, url: siteConfig.url },
     publisher: { "@id": `${siteConfig.url}/#organization` },
     mainEntityOfPage: absoluteUrl(p.url),
+    // Google recommends an image for Article rich results: the post's share image.
+    image: absoluteUrl(ogImage(p.url).url),
+    inLanguage: siteConfig.locale,
   };
 }
