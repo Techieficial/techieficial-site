@@ -40,15 +40,17 @@ function template({ title, eyebrow }) {
 
 *{margin:0;box-sizing:border-box}
 body{width:1200px;height:630px;background:#0A0B14;color:#F4F5FA;font-family:Inter,sans-serif;position:relative;overflow:hidden;padding:72px 80px;display:flex;flex-direction:column}
-.glow{position:absolute;right:-160px;top:-200px;width:720px;height:720px;border-radius:50%;background:radial-gradient(closest-side,rgba(124,92,255,.55),rgba(34,211,238,.18),transparent)}
-.bar{position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(100deg,#7C5CFF 0%,#22D3EE 100%)}
+.glow{position:absolute;right:-160px;top:-200px;width:720px;height:720px;border-radius:50%;background:radial-gradient(closest-side,rgba(109,74,255,.45),transparent)}
+.bar{position:absolute;left:0;right:0;bottom:0;height:10px;background:#6D4AFF}
+.brand .acc{color:#22D3EE}
+.tag{display:block;font-family:Inter;font-size:16px;font-weight:500;color:#9CA3B8;letter-spacing:0;text-align:center;margin-top:2px}
 .brand{display:flex;align-items:center;gap:18px;font-family:'Space Grotesk';font-size:34px;font-weight:700;letter-spacing:-.02em;position:relative}
 .brand svg{width:56px;height:56px}
-.eyebrow{margin-top:auto;font-size:26px;color:#A99BFF;position:relative}
+.eyebrow{margin-top:auto;font-size:26px;color:#22D3EE;position:relative}
 h1{margin-top:18px;font-family:'Space Grotesk';font-weight:700;font-size:${title.length > 48 ? 60 : 72}px;line-height:1.05;letter-spacing:-.035em;max-width:1000px;position:relative}
 .url{margin-top:36px;font-size:24px;color:#9CA3B8;position:relative}
 </style></head><body><div class="glow"></div>
-<div class="brand">${mark}techieficial</div>
+<div class="brand">${mark}<div>Techie<span class="acc">ficial</span><span class="tag">Automate with AI</span></div></div>
 <div class="eyebrow">${esc(eyebrow)}</div><h1>${esc(title)}</h1><div class="url">techieficial.com</div><div class="bar"></div>
 </body></html>`;
 }

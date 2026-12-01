@@ -21,6 +21,8 @@
   --glow: rgba(109, 74, 255, 0.18);
   --shadow: rgba(11, 12, 20, 0.12);
   --on-accent: #ffffff;
+  --logo-accent: #6d4aff;
+  --brand-cyan: #22d3ee;
   color-scheme: light;
 }
 
@@ -40,6 +42,8 @@
   --glow: rgba(109, 74, 255, 0.32);
   --shadow: rgba(0, 0, 0, 0.6);
   --on-accent: #ffffff;
+  --logo-accent: #22d3ee;
+  --brand-cyan: #22d3ee;
   color-scheme: dark;
 }
 
@@ -58,6 +62,7 @@
     --headline-to: #e4deff;
     --glow: rgba(109, 74, 255, 0.32);
     --shadow: rgba(0, 0, 0, 0.6);
+    --logo-accent: #22d3ee;
     color-scheme: dark;
   }
 }

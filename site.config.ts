@@ -23,8 +23,8 @@ const env = (value: string | undefined) => (value && value.trim() ? value.trim()
 export const siteConfig = {
   name: "Techieficial",
   url: "https://techieficial.com",
-  tagline: "AI teams for service businesses",
-  mission: "AI teams for service businesses.",
+  tagline: "Automate with AI",
+  mission: "AI agents that automate your business, from marketing and sales to operations and accounting.",
   locale: "en",
 
   /** Primary and secondary calls to action, used everywhere on the site. */

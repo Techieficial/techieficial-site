@@ -18,7 +18,7 @@ Supplied on Nov 24, 2026 (docs/CRM_SETUP.md): business emails (hello@, support@)
 
 ## Brand
 
-- [ ] Final logo as SVG: `public/brand/logo.svg`, `logo-mark.svg`, `favicon.svg`. The current mark is used until then.
+- [x] Final logo as SVG: `public/brand/logo.svg`, `logo-dark.svg`, `logo-mark.svg`, `favicon.svg` (added Dec 1, 2026).
 
 ## Proof (never invented)
 
