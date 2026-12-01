@@ -5,7 +5,7 @@
  * Static PNGs keep the Cloudflare Worker small (no image library in the server bundle).
  */
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, writeFileSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 
 const PORT = 3300;
@@ -26,13 +26,10 @@ export const ogKey = (path) => (path === "/" ? "home" : path.slice(1).replace(/\
 
 const mark = readFileSync("app/icon.svg", "utf8");
 
-// Reuse the site's own self-hosted fonts from the build (latin subset), forced to load before the screenshot.
-const cssFiles = readdirSync(".next/static/chunks").filter((f) => f.endsWith(".css"));
-const fontFaces = cssFiles
-  .flatMap((f) => readFileSync(`.next/static/chunks/${f}`, "utf8").match(/@font-face\{[^}]*\}/g) ?? [])
-  .filter((r) => /font-family:(Inter|Space Grotesk)/.test(r) && /unicode-range:U\+\?\?/.test(r))
-  .map((r) => r.replace(/font-display:\w+/, "font-display:block").replace(/url\(\.\.\/media\//g, `url(${base}/_next/static/media/`))
-  .join("\n");
+// Embed the site's own self-hosted fonts (app/fonts) so the screenshot never waits on the network.
+const face = (family, file, weight) =>
+  `@font-face{font-family:'${family}';src:url(data:font/woff2;base64,${readFileSync(`app/fonts/${file}`).toString("base64")}) format('woff2');font-weight:${weight};font-display:block}`;
+const fontFaces = [face("Inter", "inter-latin-var.woff2", "100 900"), face("Space Grotesk", "space-grotesk-latin-var.woff2", "300 700")].join("\n");
 
 function template({ title, eyebrow }) {
   return `<!doctype html><html><head>

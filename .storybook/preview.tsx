@@ -1,10 +1,8 @@
 import type { Preview } from "@storybook/nextjs-vite";
 import { withThemeByDataAttribute } from "@storybook/addon-themes";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { inter, spaceGrotesk } from "../app/fonts";
 import "../app/globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], weight: ["400", "500", "600"] });
-const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"], weight: ["600", "700"] });
 
 // Same font variables as app/layout.tsx, set on <html> so every story renders with the site fonts.
 if (typeof document !== "undefined") document.documentElement.classList.add(inter.variable, spaceGrotesk.variable);

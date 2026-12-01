@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { inter, spaceGrotesk } from "@/app/fonts";
 import { siteConfig } from "@/site.config";
 import { nav } from "@/content/pages";
 import { home } from "@/content/home";
@@ -15,8 +15,6 @@ import "./globals.css";
 
 // "optional" keeps the first paint as the final paint on slow connections (better LCP); the fonts are preloaded,
 // so on normal connections they are used straight away and from cache on every later page.
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], weight: ["400", "500", "600"], display: "optional" });
-const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"], weight: ["600", "700"], display: "optional" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
