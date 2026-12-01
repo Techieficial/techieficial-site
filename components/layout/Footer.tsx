@@ -1,5 +1,12 @@
 import Link from "next/link";
-import { PhoneCallIcon } from "@phosphor-icons/react/dist/ssr";
+import {
+  FacebookLogoIcon,
+  InstagramLogoIcon,
+  LinkedinLogoIcon,
+  PhoneCallIcon,
+  TiktokLogoIcon,
+  YoutubeLogoIcon,
+} from "@phosphor-icons/react/dist/ssr";
 import { formatPhone, siteConfig, telHref } from "@/site.config";
 import { footer } from "@/content/pages";
 import { liveLinks } from "@/lib/nav";
@@ -7,6 +14,14 @@ import { LeadForm } from "../forms/LeadForm";
 import { CookiePrefsButton } from "../consent/Consent";
 import { Button, Container } from "../ui";
 import { Logo } from "./Logo";
+
+const socialIcons = {
+  YouTube: YoutubeLogoIcon,
+  Facebook: FacebookLogoIcon,
+  TikTok: TiktokLogoIcon,
+  Instagram: InstagramLogoIcon,
+  LinkedIn: LinkedinLogoIcon,
+} as const;
 
 export function Footer() {
   const phone = siteConfig.contact.demoPhone;
@@ -63,14 +78,24 @@ export function Footer() {
           <div className="max-w-sm">
             <Logo />
             {siteConfig.socials.length > 0 && (
-              <ul className="mt-4 flex gap-4 text-sm">
-                {siteConfig.socials.map((s) => (
-                  <li key={s.href}>
-                    <a href={s.href} rel="me noopener" className="text-muted hover:text-ink">
-                      {s.label}
-                    </a>
-                  </li>
-                ))}
+              <ul className="mt-4 flex gap-3">
+                {siteConfig.socials.map((s) => {
+                  const Icon = socialIcons[s.label as keyof typeof socialIcons];
+                  return (
+                    <li key={s.href}>
+                      <a
+                        href={s.href}
+                        target="_blank"
+                        rel="me noopener noreferrer"
+                        aria-label={`Techieficial on ${s.label} (opens in a new tab)`}
+                        title={s.label}
+                        className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-on-accent transition-colors hover:bg-accent-hover"
+                      >
+                        {Icon ? <Icon size={18} weight="fill" aria-hidden /> : <span className="text-xs">{s.label}</span>}
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             )}
             <dl className="mt-4 space-y-1 text-sm">
