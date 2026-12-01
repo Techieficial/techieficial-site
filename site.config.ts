@@ -55,7 +55,8 @@ export const siteConfig = {
     { label: "Facebook", href: "https://www.facebook.com/techieficial/" },
     { label: "TikTok", href: "https://www.tiktok.com/@techieficial" },
     { label: "Instagram", href: "https://www.instagram.com/techieficial" },
-    // LinkedIn and X: add here once the accounts' final URLs exist.
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/techieficial/" },
+    // X: add here once the account's final URL exists.
   ] as { label: string; href: string }[],
 
   /**
