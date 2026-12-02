@@ -46,6 +46,39 @@ test("robots, sitemap, llms.txt and manifest are served", async ({ request }) =>
   expect((await request.get("/manifest.webmanifest")).status()).toBe(200);
 });
 
+test("W-T2 1.4: case-study and tradies URLs redirect; dental and med spa is unpublished", async ({ request }) => {
+  for (const [from, to] of [
+    ["/case-studies", /\/work$/],
+    ["/case-studies/arc-london", /\/work\/arc-london$/],
+    ["/industries/tradies", /\/industries\/trades$/],
+  ] as const) {
+    const res = await request.get(from, { maxRedirects: 0 });
+    expect(res.status(), from).toBe(301);
+    expect(res.headers()["location"], from).toMatch(to);
+  }
+  expect((await request.get("/industries/dental-medspa", { maxRedirects: 0 })).status()).toBe(404);
+  for (const path of ["/sitemap.xml", "/llms.txt"]) {
+    expect((await (await request.get(path)).text()).toLowerCase(), path).not.toMatch(/dental|med spa|medspa/);
+  }
+});
+
+test("industry pages: answer-first summary, AI disclosure and the 2 shared FAQs", async ({ page }) => {
+  for (const slug of ["home-services", "trades", "rental-agents", "gyms", "legal"]) {
+    await page.goto(`/industries/${slug}`);
+    await expect(page.getByText("In short:"), slug).toBeVisible();
+    await expect(page.getByText("tells every caller it's an AI assistant at the start of the call"), slug).toBeVisible();
+    await expect(page.getByText("Do I have to switch software?"), slug).toBeVisible();
+    await expect(page.getByText("What if it can't help?"), slug).toBeVisible();
+  }
+});
+
+test("founding page is noindex and left out of the sitemap", async ({ page, request }) => {
+  const res = await page.goto("/founding");
+  expect((await (await request.get("/sitemap.xml")).text())).not.toContain("/founding");
+  test.skip(res?.status() === 404, "Founding offer not approved yet (siteConfig.founding)");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+});
+
 test("the old AI Agents service page permanently redirects to the AI Team", async ({ request }) => {
   const res = await request.get("/services/ai-agents", { maxRedirects: 0 });
   expect(res.status()).toBe(301);

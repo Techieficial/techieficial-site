@@ -11,10 +11,17 @@ Each file is marked `status: needs-review` at the top. Change it to `status: app
 - `content/services/ai-agents.md`
 - `content/services/training.md`
 
-## Industries
-- `content/industries/home-services.md`
-- `content/industries/dental-medspa.md`
-- `content/industries/legal.md`
+## Industries (W-T2 v3.2, copy approved Dec 2, 2026)
+- `content/industries/home-services.md`: narrowed to US home services; answer-first summary added; "answers every call" wording replaced.
+- `content/industries/trades.md`, `rental-agents.md`, `gyms.md`: new, copy from W-T2 6.1 to 6.3. The pain points and workflow steps are split into short cards; the wording is W-T2's.
+- `content/industries/legal.md`: rewritten from W-T2 6.4 (renamed "Law firms").
+- `content/industries/dental-medspa.md`: unpublished (`draft: true`), on hold for the CRM's HIPAA add-on. Not marketed.
+
+## Project stories (W-T2 6.7, facts from docs/PROOF_PACK.md)
+- `content/work/arc-london.md`, `sbg-atlanta.md`, `elite-property-marketing.md`, `artillery-philippines.md`: all `draft: true` until you confirm naming (see `_missing.md`).
+
+## Founding offer (W-T2 6.6)
+- `foundingPage` in `content/pages.ts`: Proof Pack copy, with the agent names changed to match the site (AI Receptionist, AI Lead Responder, AI Follow-up Agent, AI Reviews Agent). Hidden until you approve the discount.
 
 ## v3 copy (from docs/SITE_CONTENT_V3.md, adapted where the site rules required)
 - `content/team.ts`: the AI team cards, /ai-team and the 4 profiles.

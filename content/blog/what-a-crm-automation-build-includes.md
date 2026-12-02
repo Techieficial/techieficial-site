@@ -1,8 +1,8 @@
 ---
 slug: what-a-crm-automation-build-includes
 title: What a CRM automation build includes
-seoTitle: What a CRM Automation Build Includes
-description: A step-by-step look at what goes into a CRM automation build, from pipelines and speed-to-lead to reviews, reporting and handover.
+seoTitle: CRM Automation for Small Business, Explained
+description: "CRM automation for small business, step by step: what goes into a build, from pipelines and speed-to-lead to reviews, reporting and handover."
 date: 2026-09-24
 author: Techieficial team
 services: [marketing-automation]

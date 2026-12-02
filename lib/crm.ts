@@ -15,6 +15,7 @@ const crmSource: Record<LeadSource, string> = {
   agency: "agency-partner",
   audit: "audit",
   calculator: "calculator",
+  founding: "founding-client",
 };
 
 /** One CRM tag per submission, from the allowed list in docs/CRM_SETUP.md. */

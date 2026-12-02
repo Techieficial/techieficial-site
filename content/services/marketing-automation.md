@@ -4,11 +4,11 @@ order: 1
 name: Marketing Automation
 navName: Marketing Automation
 icon: FlowArrow
-outcome: Every lead answered, followed up and tracked to a sale.
+outcome: Leads answered fast, followed up and tracked to a sale.
 headline: Never lose a lead to slow follow-up.
 who: For service businesses that get enquiries by phone, form and message, and lose too many of them before anyone replies.
 seoTitle: Marketing Automation and CRM | Techieficial
-description: We build your CRM so every call, form and message gets a fast reply, a follow-up sequence and a place in your pipeline. Built and run for you.
+description: We build your CRM so calls, forms and messages get a fast reply, a follow-up sequence and a place in your pipeline. Built and run for you.
 pains:
   - title: Missed calls become lost jobs
     body: A call that goes to voicemail after hours usually means the customer calls the next business on the list.
@@ -71,7 +71,7 @@ faqs:
   - q: What happens after launch?
     a: We monitor the automations, fix anything that breaks and send you a monthly report on how leads are moving.
   - q: Is this a fit for a small business?
-    a: Yes. The AI Receptionist Starter is built for small service businesses that want every call answered without hiring more staff.
+    a: Yes. The AI Receptionist Starter is built for small service businesses that want calls picked up when they can't answer, without hiring more staff.
 related: [ai-agents, paid-ads]
 industries: [home-services, legal]
 status: needs-review

@@ -10,6 +10,7 @@ export const leadSources = {
   agency: "agency-partner",
   audit: "audit",
   calculator: "calculator",
+  founding: "founding-client",
 } as const;
 
 export type LeadSource = keyof typeof leadSources;
@@ -42,7 +43,7 @@ export const leadSchema = z
     z.superRefine((data, ctx) => {
       // Email-only forms (newsletter, calculator result) do not ask for a name.
       if (data.source !== "newsletter" && data.source !== "calculator" && !data.name) ctx.addIssue({ code: "custom", path: ["name"], message: "required", input: data.name });
-      if ((data.source === "audit" || data.source === "test-build") && !data.company) {
+      if ((data.source === "audit" || data.source === "test-build" || data.source === "founding") && !data.company) {
         ctx.addIssue({ code: "custom", path: ["company"], message: "required", input: data.company });
       }
       if ((data.source === "demo-callme" || data.source === "contact" || data.source === "audit") && !data.phone) {

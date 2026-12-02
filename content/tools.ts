@@ -20,8 +20,8 @@ export const insidePage = {
 
 export const calculatorPage = {
   seo: {
-    title: "Missed-Call Revenue Calculator | Techieficial",
-    description: "How much are missed calls costing you? Put in your calls per week, missed calls, booking rate and job value to see an estimate.",
+    title: "Missed Call Cost Calculator | Techieficial",
+    description: "A missed call cost calculator: put in your calls per week, missed calls, booking rate and job value to see what missed calls may cost you.",
   },
   title: "How much are missed calls costing you?",
   intro: "Put in your own numbers. Everything is worked out in your browser.",
@@ -34,7 +34,7 @@ export const calculatorPage = {
   resultTitle: "Your estimate",
   perMonth: "per month",
   perYear: "per year",
-  result: "You could be losing about {amount} a month to missed calls. An AI Receptionist answers every one.",
+  result: "You could be losing about {amount} a month to missed calls. An AI Receptionist picks up when you can't.",
   empty: "Fill in all four numbers to see your estimate.",
   note: "This is an estimate from your numbers, not a promise.",
   starter: "See the AI Receptionist Starter",
@@ -46,8 +46,8 @@ export const calculatorPage = {
 
 export const auditPage = {
   seo: {
-    title: "Free 15-Minute Lead-Leak Audit | Techieficial",
-    description: "We call your business, submit your website form and message your social pages like a real customer. Then you get a video of what to fix.",
+    title: "Free Lead Response Audit | Techieficial",
+    description: "A free lead response audit: we call, fill in your web form and message your social pages like a customer, then send a video of what to fix.",
   },
   title: "Find out where your leads are slipping away. Free.",
   intro: "We'll call your business, submit your website form and message your social pages like a real customer would. Then we send you a 15-minute video showing what happened and what to fix.",

@@ -1,13 +1,14 @@
-import { CheckIcon } from "@phosphor-icons/react/dist/ssr";
+import Link from "next/link";
+import { ArrowRightIcon, CheckIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ui } from "@/content/pages";
+import { industryShared, ui } from "@/content/pages";
 import { offerForPackage } from "@/content/pricing";
-import { getCaseStudies, getIndustries, getIndustry, serviceBySlug } from "@/lib/content";
+import { getCaseStudy, getIndustries, getIndustry, serviceBySlug } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { CaseStudyCard, CTABand, FAQAccordion, PageHero, PricingCard, ServiceCard } from "@/components/blocks";
 import { Button, Section, SectionHeader } from "@/components/ui";
-import { siteConfig } from "@/site.config";
+import { siteConfig, telHref } from "@/site.config";
 
 export const dynamicParams = false;
 
@@ -27,14 +28,50 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
   const pkg = offerForPackage(ind.packageKey);
   const small = ind.startSmallKey ? offerForPackage(ind.startSmallKey) : undefined;
   const services = ind.services.map((s) => serviceBySlug(s));
-  const study = getCaseStudies().find((c) => c.industry.toLowerCase().includes(ind.name.toLowerCase().split(" ")[0]));
+  // The "Founder's past work" line and its story show only once that story is published.
+  const study = ind.experience ? getCaseStudy(ind.experience.story) : undefined;
+  const phone = siteConfig.contact.demoPhone;
+  const cta =
+    ind.cta === "audit"
+      ? ui.industryCtas.audit
+      : ind.cta === "tryReceptionist"
+        ? { label: ui.industryCtas.tryReceptionist.label, href: phone ? telHref(phone) : ui.industryCtas.tryReceptionist.href }
+        : ind.cta === "callAi"
+          ? phone
+            ? { label: siteConfig.cta.callAi.label, href: telHref(phone) }
+            : siteConfig.cta.demo
+          : siteConfig.cta.primary;
+  const callsAi = cta.href.startsWith("tel:");
+  const faqs = [...ind.faqs, ...industryShared.faqs];
 
   return (
     <>
       <PageHero title={ind.headline} intro={ind.intro} crumbs={[{ name: ind.name, path: ind.url }]}>
-        <Button href={siteConfig.cta.primary.href} size="lg">
-          {siteConfig.cta.primary.label}
-        </Button>
+        {ind.answerFirst && (
+          <p className="mb-9 max-w-[65ch] border-l-2 border-accent pl-5 leading-relaxed">
+            <strong className="font-semibold">{ui.answerFirstLabel}: </strong>
+            {ind.answerFirst}
+          </p>
+        )}
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Button href={cta.href} size="lg" {...(callsAi ? { "data-event": "demo_call_started" } : {})}>
+            {cta.label}
+          </Button>{" "}
+          {cta.href !== siteConfig.cta.primary.href && (
+            <Button href={siteConfig.cta.primary.href} size="lg" variant="secondary" arrow={false}>
+              {siteConfig.cta.primary.label}
+            </Button>
+          )}
+        </div>
+        <p className="mt-5 max-w-[65ch] text-sm leading-relaxed text-muted">{industryShared.disclosure}</p>
+        {ind.seeAlso && (
+          <p className="mt-5 text-[15px]">
+            {ind.seeAlso.text}{" "}
+            <Link href={ind.seeAlso.href} className="inline-flex items-center gap-1 font-medium text-accent-text underline-offset-2 hover:underline">
+              {ind.seeAlso.label} <ArrowRightIcon aria-hidden className="size-4" />
+            </Link>
+          </p>
+        )}
       </PageHero>
 
       <Section className="!pt-6" labelledBy="pains-title">
@@ -45,7 +82,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
           {ind.pains.map((p) => (
             <article key={p.title} className="rounded-[20px] border border-rule bg-surface p-7">
               <h3 className="text-xl font-semibold">{p.title}</h3>
-              <p className="mt-3 leading-relaxed text-muted">{p.body}</p>
+              {p.body && <p className="mt-3 leading-relaxed text-muted">{p.body}</p>}
             </article>
           ))}
         </div>
@@ -80,8 +117,22 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
         </Section>
       )}
 
+      {ind.neverDoes && (
+        <Section labelledBy="never-title">
+          <SectionHeader id="never-title" title={ui.neverDoesTitle} intro={ui.neverDoesIntro} />
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {ind.neverDoes.map((n) => (
+              <li key={n} className="flex gap-3 rounded-2xl border border-rule bg-surface p-5">
+                <XIcon weight="bold" aria-hidden className="mt-1 size-5 shrink-0 text-muted" />
+                {n}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
       {pkg && (
-        <Section tone={ind.builtFor ? "raised" : undefined} labelledBy="pkg-title">
+        <Section tone="raised" labelledBy="pkg-title">
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div>
               <h2 id="pkg-title" className="text-[length:var(--text-h2)] font-bold leading-[1.05] tracking-[-0.03em]">
@@ -100,10 +151,11 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
         </Section>
       )}
 
-      {study && (
+      {study && ind.experience && (
         <Section labelledBy="results-title">
           <SectionHeader id="results-title" title={ui.resultsTitle} />
-          <div className="max-w-xl">
+          <div className="grid items-start gap-8 lg:grid-cols-2">
+            <p className="text-[length:var(--text-lead)] leading-relaxed">{ind.experience.text}</p>
             <CaseStudyCard study={study} />
           </div>
         </Section>
@@ -123,7 +175,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
           <h2 id="faq-title" className="text-[length:var(--text-h2)] font-bold leading-[1.05] tracking-[-0.03em]">
             {ui.faqTitle} {ind.name.toLowerCase()}
           </h2>
-          <FAQAccordion items={ind.faqs} />
+          <FAQAccordion items={faqs} />
         </div>
       </Section>
 

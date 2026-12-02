@@ -9,7 +9,7 @@ import { track, type ConversionEvent } from "@/lib/analytics";
 import { leadSchema, type LeadSource } from "@/lib/lead";
 import { Turnstile } from "./Turnstile";
 
-export type FieldKey = "name" | "email" | "phone" | "company" | "siteUrl" | "city" | "businessType" | "problem" | "role" | "goal" | "budget" | "message";
+export type FieldKey = "name" | "email" | "phone" | "company" | "siteUrl" | "city" | "businessType" | "staff" | "volume" | "problem" | "role" | "goal" | "budget" | "message";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -59,6 +59,8 @@ export function LeadForm({
       ["siteUrl", forms.siteUrl],
       ["city", forms.city],
       ["role", forms.role],
+      ["staff", forms.staff],
+      ["volume", forms.volume],
     ] as const) {
       const v = get(k);
       if (v) answers[label] = v;
@@ -180,7 +182,7 @@ export function LeadForm({
         )}
       {(has("company") || has("siteUrl")) && (
         <div className="grid gap-5 sm:grid-cols-2">
-          {has("company") && field("company", forms.company, <input {...aria("company")} autoComplete="organization" className={inputClass} />, source !== "audit" && source !== "test-build")}
+          {has("company") && field("company", forms.company, <input {...aria("company")} autoComplete="organization" className={inputClass} />, source !== "audit" && source !== "test-build" && source !== "founding")}
           {has("siteUrl") && field("siteUrl", forms.siteUrl, <input {...aria("siteUrl")} type="url" inputMode="url" autoComplete="url" placeholder="https://" className={inputClass} />, true)}
         </div>
       )}
@@ -230,6 +232,38 @@ export function LeadForm({
             true,
           )}
       </div>
+      {(has("staff") || has("volume")) && (
+        <div className="grid gap-5 sm:grid-cols-2">
+          {has("staff") &&
+            field(
+              "staff",
+              forms.staff,
+              <select {...aria("staff")} className={inputClass} defaultValue="">
+                <option value="" disabled>
+                  {forms.chooseOne}
+                </option>
+                {forms.staffOptions.map((o) => (
+                  <option key={o}>{o}</option>
+                ))}
+              </select>,
+              true,
+            )}
+          {has("volume") &&
+            field(
+              "volume",
+              forms.volume,
+              <select {...aria("volume")} className={inputClass} defaultValue="">
+                <option value="" disabled>
+                  {forms.chooseOne}
+                </option>
+                {forms.volumeOptions.map((o) => (
+                  <option key={o}>{o}</option>
+                ))}
+              </select>,
+              true,
+            )}
+        </div>
+      )}
       {has("budget") &&
         field(
           "budget",

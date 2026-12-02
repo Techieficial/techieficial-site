@@ -1,5 +1,5 @@
 import { siteConfig } from "@/site.config";
-import { getIndustries, getPosts, getServicePages } from "@/lib/content";
+import { getIndustries, getPosts, getServicePages, hasWork } from "@/lib/content";
 import { team, teamUrl } from "@/content/team";
 import { offers } from "@/content/pricing";
 import { absoluteUrl } from "@/lib/seo";
@@ -30,6 +30,7 @@ export function GET() {
     "## Key pages",
     link("Demo Lab", "/demo", "Interview the AI team and book a test build"),
     link("Inside Techieficial", "/inside", "What runs Techieficial today"),
+    ...(hasWork() ? [link("Project stories", "/work", "Systems our founder built and delivered before Techieficial")] : []),
     link("Missed-call calculator", "/tools/missed-call-calculator", "Estimate what missed calls cost you"),
     link("Free lead-leak audit", "/audit"),
     link("Offers and pricing", "/offers", "Every offer with setup and monthly prices, add-ons and the Team Builder"),
