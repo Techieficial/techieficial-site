@@ -8,6 +8,23 @@ test("hero demo shows the AI team at work and names itself an example", async ({
   await expect(page.locator("#top").getByText(/^Example week\./)).toBeVisible();
 });
 
+test("hero message card appears after the demo's last scene and can be closed", async ({ page }) => {
+  await page.goto("/");
+  const cta = page.locator("#top").getByRole("link", { name: /Interview your AI team/ });
+  await expect(cta).toBeHidden();
+  await expect(cta).toBeVisible({ timeout: 40_000 });
+  await expect(cta).toHaveAttribute("href", "/demo");
+  await expect(page.locator("#top").getByRole("link", { name: /strategy call/ })).toHaveCount(0);
+  await page.locator("#top").getByRole("button", { name: "Close" }).click();
+  await expect(cta).toBeHidden();
+});
+
+test("hero shows the message card straight away with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator("#top").getByRole("link", { name: /Interview your AI team/ })).toBeVisible();
+});
+
 test("hero demo holds a still picture with reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");

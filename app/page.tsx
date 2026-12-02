@@ -10,7 +10,8 @@ import { getCaseStudies } from "@/lib/content";
 import { liveHref } from "@/lib/nav";
 import { pageMetadata } from "@/lib/seo";
 import { CaseStudyCard, CTABand, DemoCallBlock, FAQAccordion, PricingCard, TrustLine } from "@/components/blocks";
-import { HeroDemo, type HeroDemoAgent } from "@/components/HeroDemo";
+import type { HeroDemoAgent } from "@/components/HeroDemo";
+import { HeroStage } from "@/components/HeroStage";
 import { CountUp } from "@/components/Reveal";
 import { ComparisonSection, ProblemSection } from "@/components/sections";
 import { LeadStory, TeamCards } from "@/components/team";
@@ -33,44 +34,44 @@ export default function HomePage() {
 
   return (
     <>
-      {/* 1. Hero: centred message, then the main visual (the AI team demo). */}
-      <section id="top" className="relative overflow-hidden pb-16 pt-28 md:pb-24 md:pt-36">
+      {/* 1. Hero: the AI team demo fills the screen. The message card (headline and demo button) appears when the demo's last scene ends. */}
+      <section id="top" className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden pb-10 pt-24 md:pb-14 md:pt-28">
         <div aria-hidden className="pointer-events-none absolute -top-64 left-1/2 -z-10 size-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,var(--glow),transparent)]" />
         <Container className="flex flex-col items-center text-center">
-          <p className="inline-flex items-center gap-2 rounded-full border border-rule bg-surface/70 px-3.5 py-1.5 text-sm font-medium">
-            <span aria-hidden className="size-2 rounded-full bg-accent" />
-            {hero.tag}
-          </p>
-          <h1 className="mt-6 max-w-[16ch] text-[length:var(--text-display)] font-bold leading-[1.02] tracking-[-0.035em]">
-            {hero.titleStart} <span className="text-electric">{hero.titleHighlight}</span>
+          <h1 className="sr-only">
+            {hero.titleStart} {hero.titleHighlight}
             {hero.titleEnd}
           </h1>
-          <p className="mt-6 max-w-[60ch] text-[length:var(--text-lead)] leading-relaxed text-muted">{hero.sub}</p>
-          <div className="mt-9 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
-            <Button href={siteConfig.cta.demo.href} size="lg">
-              {siteConfig.cta.demo.label}
-            </Button>{" "}
-            <Button href={siteConfig.cta.primary.href} size="lg" variant="secondary" arrow={false}>
-              {siteConfig.cta.primary.label}
-            </Button>
-          </div>
-          <TrustLine lead={home.trust.lead} items={home.trust.countries} />
-          {hero.stats.length > 0 && (
-            <dl className="mt-10 flex flex-wrap justify-center gap-3">
-              {hero.stats.map((s) => (
-                <div key={s.label} className="rounded-2xl border border-rule bg-surface/70 px-4 py-3">
-                  <dd className="font-display text-2xl font-bold">
-                    <CountUp value={s.value} suffix={s.suffix} />
-                  </dd>
-                  <dt className="text-sm text-muted">{s.label}</dt>
-                </div>
-              ))}
-            </dl>
-          )}
-        </Container>
-        {/* Main visual: the AI team at work (phone plus the week's calendar). Copy lives in content/hero-demo.ts. */}
-        <Container className="mt-14 md:mt-20">
-          <HeroDemo scenes={demoScenes} agents={demoAgents} copy={demoCopy} />
+          <HeroStage scenes={demoScenes} agents={demoAgents} copy={demoCopy} closeLabel={hero.close}>
+            <p className="inline-flex items-center gap-2 rounded-full border border-rule bg-surface-2 px-3.5 py-1.5 text-sm font-medium">
+              <span aria-hidden className="size-2 rounded-full bg-accent" />
+              {hero.tag}
+            </p>
+            <p aria-hidden className="mt-5 max-w-[16ch] font-display text-[length:var(--text-h1)] font-bold leading-[1.02] tracking-[-0.035em]">
+              {hero.titleStart} <span className="text-electric">{hero.titleHighlight}</span>
+              {hero.titleEnd}
+            </p>
+            <p className="mt-5 max-w-[52ch] leading-relaxed text-muted">{hero.sub}</p>
+            <div className="mt-7 flex flex-col items-center gap-2">
+              <Button href={siteConfig.cta.demo.href} size="lg">
+                {hero.cta}
+              </Button>
+              <p className="text-sm text-muted">{hero.ctaNote}</p>
+            </div>
+            <TrustLine lead={home.trust.lead} items={home.trust.countries} />
+            {hero.stats.length > 0 && (
+              <dl className="mt-8 flex flex-wrap justify-center gap-3">
+                {hero.stats.map((s) => (
+                  <div key={s.label} className="rounded-2xl border border-rule bg-surface-2 px-4 py-3">
+                    <dd className="font-display text-2xl font-bold">
+                      <CountUp value={s.value} suffix={s.suffix} />
+                    </dd>
+                    <dt className="text-sm text-muted">{s.label}</dt>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </HeroStage>
         </Container>
       </section>
 

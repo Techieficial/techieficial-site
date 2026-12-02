@@ -21,7 +21,18 @@ const LANDED = PHASES.length - 1;
  * It is drawn live (no video file), so it stays sharp on every screen. With reduced motion,
  * or before the script loads, it shows a still picture of the finished week.
  */
-export function HeroDemo({ scenes, agents, copy }: { scenes: HeroDemoScene[]; agents: Record<string, HeroDemoAgent>; copy: Copy }) {
+export function HeroDemo({
+  scenes,
+  agents,
+  copy,
+  onCycle,
+}: {
+  scenes: HeroDemoScene[];
+  agents: Record<string, HeroDemoAgent>;
+  copy: Copy;
+  /** Called each time the last scene finishes (and at once when motion is reduced). */
+  onCycle?: () => void;
+}) {
   const root = useRef<HTMLDivElement>(null);
   const last = scenes.length - 1;
   // Starts on the finished picture so the page is complete without scripts.
@@ -37,9 +48,14 @@ export function HeroDemo({ scenes, agents, copy }: { scenes: HeroDemoScene[]; ag
   }, []);
 
   useEffect(() => {
-    if (!inView || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!inView) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      onCycle?.();
+      return;
+    }
     const wait = state.moving ? PHASES[state.phase] : 1200;
     const timer = setTimeout(() => {
+      if (state.moving && state.scene === scenes.length - 1 && state.phase === LANDED) onCycle?.();
       setState((s) => {
         if (!s.moving) return { scene: 0, phase: 0, moving: true };
         if (s.phase < LANDED) return { ...s, phase: s.phase + 1 };
@@ -47,7 +63,7 @@ export function HeroDemo({ scenes, agents, copy }: { scenes: HeroDemoScene[]; ag
       });
     }, wait);
     return () => clearTimeout(timer);
-  }, [inView, state, scenes.length]);
+  }, [inView, state, scenes.length, onCycle]);
 
   const { scene: at, phase } = state;
   const scene = scenes[at];
@@ -75,7 +91,7 @@ export function HeroDemo({ scenes, agents, copy }: { scenes: HeroDemoScene[]; ag
   );
 
   return (
-    <div ref={root} role="img" aria-label={copy.alt} className="mx-auto max-w-[1040px]">
+    <div ref={root} role="img" aria-label={copy.alt} className="mx-auto w-full max-w-[1120px]">
       <div aria-hidden className="grid items-center gap-4 md:grid-cols-[250px_minmax(0,1fr)] md:gap-10">
         {/* Phone: a full handset on wide screens, a compact card on phones. */}
         <div className="flex items-center gap-3 rounded-2xl border border-rule bg-surface p-3.5 md:hidden">

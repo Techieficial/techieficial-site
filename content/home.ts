@@ -12,6 +12,11 @@ export const home = {
     titleHighlight: "answers every lead",
     titleEnd: ".",
     sub: "Your AI Receptionist, Lead Responder, Follow-up Agent and Reviews Agent work 24/7 inside your CRM. Calls get answered, leads get booked and reviews keep coming in. We build, train and manage the team for you.",
+    /** Hero button (goes to the Demo Lab) and the small line under it. */
+    cta: "Interview your AI team",
+    ctaNote: "Try the live demo",
+    /** Label for the button that closes the message card. */
+    close: "Close",
     /** Real numbers only. Leave empty to hide the stat chips. */
     stats: [] as { value: number; suffix?: string; label: string }[],
   },
