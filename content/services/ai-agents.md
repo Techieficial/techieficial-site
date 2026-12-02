@@ -65,7 +65,7 @@ faqs:
   - q: Which tools do you use to build agents?
     a: We use AI voice and chat platforms connected to your CRM, and workflow tools such as n8n and Make for custom automations.
 related: [marketing-automation, training]
-industries: [home-services, dental-medspa]
+industries: [home-services, legal]
 status: needs-review
 ---
 
