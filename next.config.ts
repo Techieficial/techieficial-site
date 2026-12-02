@@ -62,6 +62,8 @@ const nextConfig: NextConfig = {
       { source: "/pricing", destination: "/offers", statusCode: 301 },
       { source: "/services/ai-agents", destination: "/ai-team", statusCode: 301 },
       { source: "/book", destination: "/contact", permanent: false },
+      // Dec 3, 2026: the AI Growth Team was replaced by the Booked Jobs Engine (Meta ads + AI agents).
+      { source: "/offers/ai-growth-team", destination: "/offers/booked-jobs-engine", permanent: false },
       // Hosted Sanity Studio (owner decision, Nov 29, 2026). No redirect until the Studio is deployed.
       ...(studioUrl ? [{ source: "/studio", destination: studioUrl, permanent: false }] : []),
     ];

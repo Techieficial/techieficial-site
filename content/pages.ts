@@ -75,7 +75,7 @@ export const footer = {
       title: "Offers",
       links: [
         { label: "AI Front Office", href: "/offers/ai-front-office" },
-        { label: "AI Growth Team", href: "/offers/ai-growth-team" },
+        { label: "Booked Jobs Engine", href: "/offers/booked-jobs-engine" },
         { label: "AI Receptionist Starter", href: "/offers/ai-receptionist-starter" },
         { label: "CRM Workspace", href: "/offers/crm-workspace" },
         { label: "Missed-Call Text-Back", href: "/offers/missed-call-text-back" },
