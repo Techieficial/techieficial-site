@@ -22,17 +22,25 @@ export const nav = {
   },
   byIndustry: "By industry",
   industries: [
-    { label: "Home services and trades", href: "/industries/home-services" },
+    { label: "Home services", href: "/industries/home-services" },
     { label: "Dental and med spa", href: "/industries/dental-medspa" },
     { label: "Legal", href: "/industries/legal" },
-    { label: "Agencies (white label)", href: "/agencies" },
+    { label: "Agencies", href: "/agencies" },
   ] as NavLinkDef[],
   moreServices: "More services",
   services: [
+    { label: "All services", href: "/services" },
     { label: "Paid ads", href: "/services/paid-ads" },
     { label: "AI video", href: "/services/ai-video" },
     { label: "CRM automation", href: "/services/marketing-automation" },
     { label: "Team training", href: "/services/training" },
+  ] as NavLinkDef[],
+  company: "Company",
+  companyLinks: [
+    { label: "About", href: "/about" },
+    { label: "Blog", href: "/blog" },
+    { label: "FAQ", href: "/faq" },
+    { label: "Contact", href: "/contact" },
   ] as NavLinkDef[],
   links: [
     { label: "Demo Lab", href: "/demo" },
@@ -56,6 +64,7 @@ export const footer = {
     {
       title: "AI Team",
       links: [
+        { label: "Meet the team", href: "/ai-team" },
         { label: "Receptionist", href: "/ai-team/receptionist" },
         { label: "Lead Responder", href: "/ai-team/lead-responder" },
         { label: "Follow-up Agent", href: "/ai-team/follow-up-agent" },
@@ -71,7 +80,25 @@ export const footer = {
         { label: "CRM Workspace", href: "/offers/crm-workspace" },
         { label: "Missed-Call Text-Back", href: "/offers/missed-call-text-back" },
         { label: "Playbook", href: "/offers/ai-receptionist-playbook" },
-        { label: "All offers and pricing", href: "/offers" },
+        { label: "Pricing", href: "/offers" },
+      ],
+    },
+    {
+      title: "Services",
+      links: [
+        { label: "All services", href: "/services" },
+        { label: "CRM automation", href: "/services/marketing-automation" },
+        { label: "Paid ads", href: "/services/paid-ads" },
+        { label: "AI video", href: "/services/ai-video" },
+        { label: "Team training", href: "/services/training" },
+      ],
+    },
+    {
+      title: "Industries",
+      links: [
+        { label: "Home services", href: "/industries/home-services" },
+        { label: "Dental and med spa", href: "/industries/dental-medspa" },
+        { label: "Legal", href: "/industries/legal" },
       ],
     },
     {
@@ -89,7 +116,7 @@ export const footer = {
       title: "Company",
       links: [
         { label: "About", href: "/about" },
-        { label: "Inside Techieficial", href: "/inside" },
+        { label: "Inside", href: "/inside" },
         { label: "Academy", href: "/academy" },
         { label: "Agencies", href: "/agencies" },
         { label: "Contact", href: "/contact" },

@@ -22,7 +22,12 @@ const env = (value: string | undefined) => (value && value.trim() ? value.trim()
 
 export const siteConfig = {
   name: "Techieficial",
+  /** Second name Google may show for the site (WebSite and Organization schema). */
+  alternateName: "techieficial.com",
+  /** Canonical host: bare domain, https, no www (next.config.ts redirects www here). */
   url: "https://techieficial.com",
+  /** Square raster logo for Organization schema (made from public/brand/logo-mark.svg). */
+  logoPng: "/brand/logo-512.png",
   tagline: "Automate with AI",
   mission: "AI agents that automate your business, from marketing and sales to operations and accounting.",
   locale: "en",

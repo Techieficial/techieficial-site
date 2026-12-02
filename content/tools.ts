@@ -2,7 +2,7 @@
 
 export const insidePage = {
   seo: {
-    title: "Inside Techieficial: We Run on Our Own AI Team",
+    title: "Inside: We Run on Our Own AI Team | Techieficial",
     description: "No slides, no promises. See what's actually running Techieficial today: the same CRM, booking and email setup we build for clients.",
   },
   title: "We run Techieficial on the same AI team we sell.",
