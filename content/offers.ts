@@ -13,7 +13,7 @@ export type ProductPage = {
   seo: { title: string; description: string };
   h1: string;
   sub: string;
-  /** Lines under the price, e.g. "3-month minimum." */
+  /** Lines under the price, e.g. "Month to month." */
   priceNotes: string[];
   whoFor?: string;
   whatYouGet: { title?: string; body: string }[];
@@ -51,7 +51,7 @@ export const productPages: ProductPage[] = [
     },
     h1: "Hire a full front office that never misses a lead.",
     sub: "Four AI employees answer every call, reply to new leads within minutes, follow up until they book and collect reviews after every job. Built on your CRM, trained on your business, managed every month.",
-    priceNotes: ["3-month minimum.", "Phone, SMS and email usage billed at cost."],
+    priceNotes: ["Month to month.", "Phone, SMS and email usage billed at cost."],
     whoFor: "Service businesses that get leads every day and lose some to missed calls, slow replies or no follow-up. Especially home services and trades.",
     whatYouGet: [
       { title: "AI Receptionist", body: "24/7 call answering, triage (emergency, quote, existing customer), booking for up to 2 staff calendars, call summaries, transfers." },

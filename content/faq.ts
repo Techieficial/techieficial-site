@@ -103,11 +103,11 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: "Can I cancel?",
-        a: "Month-to-month plans cancel anytime. The AI Front Office and AI Growth Team have a 3-month minimum.",
+        a: "Yes. Every plan is month to month. Give 30 days' notice and we hand over an export of your contacts and conversations."
       },
       {
         q: "Is there a minimum term?",
-        a: "Contract terms are set out in your proposal. Ask us on the call about the options for your project.",
+        a: "No. Every plan is month to month. If you prefer, you can pay 3 months upfront; ask us on the call.",
       },
       {
         q: "Who owns the system you build?",

@@ -78,7 +78,6 @@ export const offers: Offer[] = [
     bestFor: "Every lead answered, followed up and booked",
     setup: 3500,
     monthly: 1297,
-    minimumTerm: "3-month minimum",
     ownCrmMonthly: 997,
     path: "call",
     popular: true,
@@ -194,7 +193,7 @@ export const pricingFaqs = [
   },
   {
     q: "Is there a contract?",
-    a: "The AI Front Office and AI Growth Team have a 3-month minimum. The others are month to month.",
+    a: "Every plan is month to month. Cancel with 30 days' notice. The setup fee pays for the build and is not refunded once your kickoff call has taken place.",
   },
   {
     q: "Who pays for the ads?",
