@@ -34,7 +34,7 @@ deliverables:
   - title: Booking and reminders
     body: Online booking with confirmations and reminders that cut down on no-shows.
   - title: Review requests
-    body: Happy customers get an automatic request to leave a review at the right moment.
+    body: Every customer gets an automatic request to leave a review after a completed job.
   - title: Reporting
     body: A simple view of where leads come from and how many turn into booked work.
 platforms:

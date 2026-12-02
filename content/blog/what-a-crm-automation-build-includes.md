@@ -39,7 +39,7 @@ Leads can book a time online. Confirmations and reminders go out automatically t
 
 ## 7. Reviews
 
-After a job or appointment, happy customers get a request to leave a review, at the moment they are most likely to say yes.
+After a job or appointment, every customer gets a request to leave a review while the visit is still fresh.
 
 ## 8. Reporting
 

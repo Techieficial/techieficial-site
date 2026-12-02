@@ -54,9 +54,9 @@ export const productPages: ProductPage[] = [
     whoFor: "Service businesses that get leads every day and lose some to missed calls, slow replies or no follow-up. Especially home services and trades.",
     whatYouGet: [
       { title: "AI Receptionist", body: "24/7 call answering, triage (emergency, quote, existing customer), booking for up to 2 staff calendars, call summaries, transfers." },
-      { title: "AI Lead Responder", body: "Under-a-minute replies on SMS, web chat, Facebook and Instagram, covering website forms and ad lead forms." },
+      { title: "AI Lead Responder", body: "Replies within minutes on SMS, web chat, Facebook and Instagram, covering website forms and ad lead forms." },
       { title: "AI Follow-up Agent", body: "14-day nurture for unbooked leads, quote follow-up, no-show recovery and a one-time reactivation campaign to your old leads." },
-      { title: "AI Reviews Agent", body: "Review requests after every job, drafted replies, private routing of unhappy customers." },
+      { title: "AI Reviews Agent", body: "Review requests after every job, replies drafted for you to approve, problems passed straight to you." },
       { title: "Your CRM, set up", body: "Full pipeline (new lead to won or lost), owner dashboard, website chat widget, lead-source tracking, calendar and social page connections." },
       { title: "Team onboarding", body: "60-minute training, mobile app setup, recorded guides." },
     ],
