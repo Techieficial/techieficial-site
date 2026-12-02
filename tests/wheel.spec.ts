@@ -2,10 +2,9 @@ import { test, expect } from "@playwright/test";
 
 const demo = (page: import("@playwright/test").Page) => page.getByRole("img", { name: /^Animation: your AI team/ });
 
-test("hero demo shows the AI team at work and names itself an example", async ({ page }) => {
+test("hero demo shows the AI team at work", async ({ page }) => {
   await page.goto("/");
   await expect(demo(page)).toBeVisible();
-  await expect(page.locator("#top").getByText(/^Example week\./)).toBeVisible();
 });
 
 test("hero message card appears after the demo's last scene and can be closed", async ({ page }) => {

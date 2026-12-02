@@ -232,7 +232,6 @@ export function HeroDemo({
           </div>
         </div>
       </div>
-      <p className="mt-4 text-center text-xs text-muted">{copy.caption}</p>
     </div>
   );
 }

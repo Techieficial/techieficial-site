@@ -1,7 +1,7 @@
 /**
  * Homepage hero demo: the animated phone and week calendar under the hero headline.
- * Status: needs-review. Every name, time and job here is an example, not client data;
- * the caption under the demo says so.
+ * Status: needs-review. Every name, time and job here is an example, not client data.
+ * Owner decision (Dec 2, 2026): no visible example caption under the demo.
  */
 import type { TeamSlug } from "./team";
 
@@ -32,7 +32,6 @@ export type HeroDemoScene = {
 export const heroDemo = {
   /** Read by screen readers in place of the animation. */
   alt: "Animation: your AI team answers a call, replies to an Instagram message, follows up on a quiet quote and asks for a review. Each booking drops into the week's calendar.",
-  caption: "Example week. Names, times and jobs are for illustration.",
   done: "Done",
   days: ["Mon", "Tue", "Wed", "Thu", "Fri"],
   tiles: { answered: "leads answered", answeredJoin: "of", missed: "leads missed", reviews: "new 5-star reviews" },

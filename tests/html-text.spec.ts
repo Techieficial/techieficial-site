@@ -7,12 +7,6 @@ test("homepage hero names each client country once", async ({ request }) => {
   for (const country of ["UK", "Canada", "Australia", "New Zealand"]) expect(countOf(hero, country), country).toBe(1);
 });
 
-test("homepage hero demo carries its example caption once", async ({ request }) => {
-  const html = await (await request.get("/")).text();
-  const hero = html.slice(html.indexOf('id="top"'), html.indexOf('id="story"'));
-  expect(countOf(htmlText(hero), "Example week.")).toBe(1);
-});
-
 test("text does not run together where elements meet", async ({ request }) => {
   const joined = ["actionTest", "$2,500plus", "SeenCapture", "LeadsGrow", "demoTest", "demoSee"];
   for (const path of ["/", "/offers", "/ai-team/receptionist"]) {
