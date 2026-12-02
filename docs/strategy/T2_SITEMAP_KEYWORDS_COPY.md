@@ -357,7 +357,7 @@ Already written in SITE_CONTENT_V3 sections 2.5 (AI Front Office) and the AI Rec
 
 ## 7. For Claude Code (implementation notes)
 
-1. First, as a separate small change: remove dental and med spa from nav, mega-menu, footer, sitemap and llms.txt, and unpublish `/industries/dental-medspa`. **This changes the live site, so it needs the owner's go-ahead.**
+1. First, as a separate small change: remove dental and med spa from nav, mega-menu, footer, sitemap and llms.txt, and unpublish `/industries/dental-medspa`. **Owner approved this removal on Dec 2, 2026.** Ship it to the live branch as its own small change, after a green check and a preview the owner has seen.
 2. Build order for W-B1 (session B): `/assessment` (section 4), then `/tools/roi-calculator` (section 5). Both read prices from `content/pricing.ts` and post to `/api/lead` with the existing payload keys in `docs/CRM_SETUP.md`.
 3. New industry pages use the existing industry template; copy in section 6.
 4. Add the redirects in 1.4 and the keyword targets in section 3 to each page's metadata.
