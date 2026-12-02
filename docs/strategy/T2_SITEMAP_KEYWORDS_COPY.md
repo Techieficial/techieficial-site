@@ -320,7 +320,7 @@ Buttons (only when `net_month > 0`): "Book a strategy call", "Call the AI". Opti
 
 ### 6.4 Law firms (`/industries/legal`, update)
 
-**Owner decision first (section 8):** publish this page at launch, or hold it until intake rules and data terms are reviewed by a lawyer.
+**Owner decision (Dec 2, 2026):** publish at launch. Hide the practice-area sub line until the owner names the areas.
 
 **SEO title:** Law Firm Answering Service with AI | Techieficial
 **Meta:** Answer more enquiries, capture intake basics and book consultations around the clock. The AI never gives legal advice. Set up and managed for you.
@@ -401,14 +401,16 @@ Already written in SITE_CONTENT_V3 sections 2.5 (AI Front Office) and the AI Rec
 - [x] All new page copy in section 6 and the W-G2 fixes in section 9
 - [x] Brand: resolved Dec 1 (section 2)
 
-**Still open (build with the default; anything without a default stays hidden):**
-- [ ] Homepage CTA: keep "Interview the AI team" as the main button, or lead with "Try the live demo". Default: as written; A/B test in W-A9
-- [ ] Law firms: publish at launch, or hold until a lawyer reviews intake rules and data terms. If publishing, list the practice areas to name. Default: page stays `draft: true`
+- [x] Homepage CTA: keep "Interview the AI team" as the main button (A/B test against "Try the live demo" in W-A9)
+- [x] Law firms: publish at launch. The practice-area line in 6.4 stays hidden until the owner names them; the rest of the page ships
+- [x] "AI Front Office" name: keep it, but never use Avoca's tagline ("The AI Front Office for Service Businesses") or close variants; lead with our own outcome lines
+- [x] Compatibility page: yes, after launch, once 2 to 3 real integrations are confirmed
+
+**Still open (anything without a default stays hidden):**
+- [ ] Law firms: practice areas to name (6.4)
 - [ ] Working hours and time zone for the contact page (needed before taking payment). Default: hidden
 - [ ] Commercial terms for the AI Front Office page: minimum term, cancellation, refunds, support hours and response time, who owns the CRM account and number, data export on exit. Default: hidden
 - [ ] Starter monthly price fits the assessment's $300 to $1,299 band
-- [ ] "AI Front Office" name: Avoca (avoca.ai) uses "The AI Front Office for Service Businesses". Keep, rename or differentiate before copy is final
-- [ ] Compatibility page after launch (yes/no)
 
 ## 9. W-G2 changes log (Dec 1, 2026)
 
