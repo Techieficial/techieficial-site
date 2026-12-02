@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-// AI employee pages (docs/design/PAGE_SYSTEM_V4.md): the story stage and the take-over switch.
+// AI employee pages (docs/design/PAGE_SYSTEM_V4.md): the story stage, the rule switches and the page parts.
 
 test("AI employee page: the story stage follows the chapter on screen", async ({ page, isMobile }) => {
   test.skip(isMobile, "the pinned stage is for wide screens; small screens show each chapter's piece inline");
@@ -29,12 +29,34 @@ test("AI employee page: the take-over switch says who is replying", async ({ pag
   await expect(page.getByText("You're replying. The AI has stepped back.")).toBeVisible();
 });
 
-test("AI employee page: every profile has its phone, onboarding steps and a price", async ({ page }) => {
+test("AI employee page: every profile has its phone, its story, onboarding steps and a price", async ({ page }) => {
   for (const slug of ["receptionist", "lead-responder", "follow-up-agent", "reviews-agent"]) {
     await page.goto(`/ai-team/${slug}`);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-    await expect(page.locator(".lock-note")).toHaveCount(3);
-    await expect(page.locator(".onb li")).toHaveCount(4);
-    await expect(page.locator("#hire-title")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }), slug).toHaveCount(1);
+    await expect(page.locator(".lock-note"), slug).toHaveCount(3);
+    // The story: two lanes of four moments, five chapters, the stage and five rules with one working switch.
+    await expect(page.locator(".endings ol"), slug).toHaveCount(2);
+    await expect(page.locator(".endings ol > li"), slug).toHaveCount(8);
+    await expect(page.locator("[data-chapter]"), slug).toHaveCount(5);
+    await expect(page.locator(".story-stage"), slug).toHaveCount(1);
+    await expect(page.locator("#rules-title"), slug).toBeVisible();
+    await expect(page.getByRole("switch"), slug).toHaveCount(1);
+    await expect(page.locator(".onb li"), slug).toHaveCount(4);
+    await expect(page.locator("#hire-title"), slug).toBeVisible();
+    await expect(page.locator("#faq-title"), slug).toBeVisible();
+  }
+});
+
+test("AI employee page: each rule switch flips and says what changed", async ({ page }) => {
+  for (const slug of ["receptionist", "follow-up-agent", "reviews-agent"]) {
+    await page.goto(`/ai-team/${slug}`);
+    const rule = page.getByRole("switch");
+    await rule.scrollIntoViewIfNeeded();
+    await expect(rule, slug).toHaveAttribute("aria-checked", "false");
+    const status = rule.locator("xpath=following-sibling::p");
+    const before = await status.innerText();
+    await rule.click();
+    await expect(rule, slug).toHaveAttribute("aria-checked", "true");
+    await expect(status, slug).not.toHaveText(before);
   }
 });

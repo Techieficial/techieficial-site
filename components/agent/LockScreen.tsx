@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { AgentPhone } from "@/content/team";
 import { AgentIcon } from "./icons";
+import { keepTimes } from "./parts";
 
 const clockTime = (time: string) => time.replace(/\s?(AM|PM)$/i, "");
 const START = 0.7;
@@ -36,7 +37,7 @@ export function LockScreen({ phone, agentName }: { phone: AgentPhone; agentName:
                   <span className="ml-auto text-xs tabular-nums text-muted">{n.time}</span>
                 </div>
                 <p className="mt-2 text-sm font-semibold">{n.title}</p>
-                <p className="mt-0.5 text-[13px] leading-snug text-muted">{n.body}</p>
+                <p className="mt-0.5 text-[13px] leading-snug text-muted">{keepTimes(n.body)}</p>
               </li>
             ))}
           </ol>

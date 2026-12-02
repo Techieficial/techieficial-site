@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
 
+/** Keeps a time on one line: "8:00 AM" never breaks between the number and AM or PM. */
+export const keepTimes = (text: string) => text.replace(/(\d) (AM|PM)\b/g, "$1\u00A0$2");
+
 /** Section heading on AI employee pages: one headline, one short line under it. No label above. */
 export function Head({ id, title, intro, className = "" }: { id: string; title: string; intro?: string; className?: string }) {
   return (

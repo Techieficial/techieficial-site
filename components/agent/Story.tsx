@@ -3,7 +3,7 @@ import { CheckIcon } from "@phosphor-icons/react/dist/ssr";
 import type { AgentStory } from "@/content/team";
 import { Container } from "@/components/ui";
 import { AgentIcon } from "./icons";
-import { Head } from "./parts";
+import { Head, keepTimes } from "./parts";
 import { StoryController } from "./StoryController";
 
 type Journey = AgentStory["journey"];
@@ -16,7 +16,7 @@ function Channels({ list }: { list: Journey["channels"] }) {
           key={c.label}
           className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-medium ring-1 ${i === 0 ? "bg-accent/15 text-ink ring-accent/50" : "text-muted ring-rule"}`}
         >
-          <AgentIcon name={c.icon} className="size-4" />
+          {c.icon && <AgentIcon name={c.icon} className="size-4" />}
           {c.label}
         </li>
       ))}
@@ -24,7 +24,10 @@ function Channels({ list }: { list: Journey["channels"] }) {
   );
 }
 
-function Bubble({ from, children }: { from: "lead" | "ai"; children: ReactNode }) {
+function Bubble({ from, children }: { from: "lead" | "ai" | "note"; children: ReactNode }) {
+  if (from === "note") {
+    return <p className="mx-auto w-fit rounded-full bg-bg px-3 py-1 text-center text-xs text-muted ring-1 ring-rule">{children}</p>;
+  }
   return (
     <p
       className={`w-fit max-w-[88%] rounded-[18px] px-3.5 py-2.5 text-sm leading-snug ${from === "ai" ? "ml-auto rounded-br-md bg-accent text-on-accent" : "rounded-bl-md bg-surface-2 text-ink ring-1 ring-ink/5"}`}
@@ -80,7 +83,7 @@ export function Story({ journey }: { journey: Journey }) {
         {i === 0 && <Channels list={journey.channels} />}
         {messages.map((m) => (
           <Bubble key={m.text} from={m.from}>
-            {m.text}
+            {keepTimes(m.text)}
           </Bubble>
         ))}
       </div>
@@ -99,7 +102,7 @@ export function Story({ journey }: { journey: Journey }) {
                 <span aria-hidden className="story-node absolute left-0 top-1 size-[15px] rounded-full border-2 border-rule bg-bg" />
                 <p className="font-display text-sm font-semibold tabular-nums text-accent-text">{c.time}</p>
                 <h3 className="story-title mt-2 font-display text-2xl font-bold leading-tight tracking-[-0.02em] md:text-[1.75rem]">{c.title}</h3>
-                <p className="mt-3 max-w-[46ch] leading-relaxed text-muted">{c.body}</p>
+                <p className="mt-3 max-w-[46ch] leading-relaxed text-muted">{keepTimes(c.body)}</p>
                 <div className="mt-6 max-w-md lg:hidden">{piece(i)}</div>
               </li>
             ))}
@@ -121,7 +124,7 @@ export function Story({ journey }: { journey: Journey }) {
                           const order = journey.thread.slice(0, k).filter((x) => x.step === m.step).length;
                           return (
                             <div key={m.text} data-step={m.step} style={{ "--d": `${order * 0.55}s` } as CSSProperties}>
-                              <Bubble from={m.from}>{m.text}</Bubble>
+                              <Bubble from={m.from}>{keepTimes(m.text)}</Bubble>
                             </div>
                           );
                         })}

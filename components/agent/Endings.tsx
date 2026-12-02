@@ -3,7 +3,7 @@ import { CheckIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 import type { AgentStory } from "@/content/team";
 import { Container } from "@/components/ui";
 import { InView } from "./InView";
-import { Bezel, Head } from "./parts";
+import { Bezel, Head, keepTimes } from "./parts";
 
 /**
  * "Same message. Two endings.": the same example lead with and without the AI employee on shift.
@@ -41,7 +41,7 @@ export function Endings({ endings }: { endings: AgentStory["endings"] }) {
                   {lane.events.map((ev, i) => {
                     const end = i === lane.events.length - 1;
                     return (
-                      <li key={ev.time} className="lane-ev relative pb-7 pl-9 last:pb-0 md:pb-0 md:pl-0 md:pr-6 md:pt-9" style={{ "--i": i } as CSSProperties}>
+                      <li key={`${ev.time}${i}`} className="lane-ev relative pb-7 pl-9 last:pb-0 md:pb-0 md:pl-0 md:pr-6 md:pt-9" style={{ "--i": i } as CSSProperties}>
                         {!end && (
                           <span
                             aria-hidden
@@ -56,7 +56,7 @@ export function Endings({ endings }: { endings: AgentStory["endings"] }) {
                         />
                         <p className="font-display text-[15px] font-semibold tabular-nums">{ev.time}</p>
                         {ev.gap && <p className={`mt-0.5 text-[13px] ${ev.long ? "font-semibold text-ink" : "text-muted"}`}>{ev.gap}</p>}
-                        <p className={`mt-2 text-[15px] leading-snug ${lane.won || end ? "text-ink" : "text-muted"}`}>{ev.text}</p>
+                        <p className={`mt-2 text-[15px] leading-snug ${lane.won || end ? "text-ink" : "text-muted"}`}>{keepTimes(ev.text)}</p>
                       </li>
                     );
                   })}

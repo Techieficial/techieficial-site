@@ -1,5 +1,6 @@
 import {
   ArrowsClockwiseIcon,
+  BellIcon,
   CalendarCheckIcon,
   ChatCircleDotsIcon,
   ChatTextIcon,
@@ -13,6 +14,7 @@ import {
   SealCheckIcon,
   SparkleIcon,
   StarIcon,
+  UserCircleCheckIcon,
   WrenchIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import type { IconProps } from "@phosphor-icons/react";
@@ -35,6 +37,8 @@ const registry: Record<string, ComponentType<IconProps>> = {
   Wrench: WrenchIcon,
   SealCheck: SealCheckIcon,
   Lightning: LightningIcon,
+  UserCircleCheck: UserCircleCheckIcon,
+  Bell: BellIcon,
 };
 
 export function AgentIcon({ name, ...props }: { name: string } & IconProps) {
