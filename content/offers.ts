@@ -34,8 +34,6 @@ export const playbookNiches = [
   "Automotive repair shops",
   "Property management companies",
   "Real estate agencies",
-  "Dental clinics",
-  "Med spas and aesthetic clinics",
   "Law firms and legal intake",
   "Fitness centers and martial arts academies",
   "Education and training providers",
