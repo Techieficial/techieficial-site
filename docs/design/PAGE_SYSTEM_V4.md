@@ -83,3 +83,10 @@ Rules for writing a story:
 4. Still open from T2: remove dental and med spa from the nav, footer and sitemap (owner approved Dec 2), and replace the remaining "every call" wording on the homepage, menu, Demo Lab, calculator and blog.
 
 Each step: `npm run check`, a preview, and a short note for the owner (Done, Check, Need from you, Next).
+
+## 6. Working with the other sessions
+
+- This work lives on branch `design/page-system`, built on top of the live branch. It changes `content/team.ts`, `components/agent/*`, `app/ai-team/[slug]/page.tsx`, `components/layout/Footer.tsx`, `components/ui.tsx` and `app/globals.css`.
+- Until the owner pushes it live, other sessions should not restyle the AI team pages or edit `content/team.ts` on another branch: the two sets of changes would collide. Wording fixes for those pages belong on this branch.
+- Offer and industry page layouts are next on this branch. New pages from W-A7 (trades, rental agents, gyms, law firms) should bring their content and routes; their layout comes from this system.
+- Removing dental and med spa (owner approved Dec 2) is separate and small. It does not collide with this work.
