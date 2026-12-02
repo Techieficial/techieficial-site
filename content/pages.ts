@@ -23,9 +23,11 @@ export const nav = {
   byIndustry: "By industry",
   industries: [
     { label: "Home services", href: "/industries/home-services" },
-    { label: "Dental and med spa", href: "/industries/dental-medspa" },
-    { label: "Legal", href: "/industries/legal" },
-    { label: "Agencies", href: "/agencies" },
+    { label: "Tradies and contractors", href: "/industries/trades" },
+    { label: "Rental agents", href: "/industries/rental-agents" },
+    { label: "Gyms and studios", href: "/industries/gyms" },
+    { label: "Law firms", href: "/industries/legal" },
+    { label: "Agencies (white label)", href: "/agencies" },
   ] as NavLinkDef[],
   moreServices: "More services",
   services: [
