@@ -11,8 +11,15 @@ function ogImage(path: string) {
 
 type PageMeta = { title: string; description: string; path: string; type?: "website" | "article" };
 
+/** Every title follows "Page | Techieficial"; titles from content that already end with the brand are kept as they are. */
+export function brandTitle(title: string) {
+  const suffix = ` | ${siteConfig.name}`;
+  return title.endsWith(suffix) ? title : `${title}${suffix}`;
+}
+
 /** Builds page metadata with canonical URL, Open Graph and Twitter cards. */
-export function pageMetadata({ title, description, path, type = "website" }: PageMeta): Metadata {
+export function pageMetadata({ title: pageTitle, description, path, type = "website" }: PageMeta): Metadata {
+  const title = brandTitle(pageTitle);
   return {
     title: { absolute: title },
     description,
@@ -40,8 +47,10 @@ export function organizationLd() {
     "@type": "Organization",
     "@id": `${siteConfig.url}/#organization`,
     name: siteConfig.name,
+    alternateName: siteConfig.alternateName,
     url: siteConfig.url,
-    logo: absoluteUrl("/icon.svg"),
+    // Raster, square, over 112px: the format Google asks for in Organization logos.
+    logo: { "@type": "ImageObject", url: absoluteUrl(siteConfig.logoPng), width: 512, height: 512 },
     description: siteConfig.mission,
     areaServed: siteConfig.countries,
     ...(siteConfig.socials.length ? { sameAs: siteConfig.socials.map((s) => s.href) } : {}),
@@ -57,6 +66,7 @@ export function websiteLd() {
     "@type": "WebSite",
     "@id": `${siteConfig.url}/#website`,
     name: siteConfig.name,
+    alternateName: siteConfig.alternateName,
     url: siteConfig.url,
     publisher: { "@id": `${siteConfig.url}/#organization` },
   };

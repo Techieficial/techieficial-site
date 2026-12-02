@@ -20,6 +20,7 @@ export type NavMenu = {
   wholeTeam: { title: string; body: string; href: string } | null;
   industries: Link_[];
   services: Link_[];
+  company: Link_[];
   links: Link_[];
 };
 
@@ -214,7 +215,7 @@ export function Navbar({ menu }: { menu: NavMenu }) {
           onMouseLeave={closeWithDelay}
           className="hidden border-y border-rule bg-bg shadow-[0_24px_48px_-24px_var(--shadow)] lg:block"
         >
-          <div className="mx-auto grid max-w-[1240px] grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] gap-8 px-6 py-8">
+          <div className="mx-auto grid max-w-[1240px] grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] gap-8 px-6 py-8">
             <div>
               <ul className="grid grid-cols-2 gap-2">
                 {menu.cards.map((c) => (
@@ -242,6 +243,7 @@ export function Navbar({ menu }: { menu: NavMenu }) {
             {[
               { title: nav.byIndustry, links: menu.industries },
               { title: nav.moreServices, links: menu.services },
+              { title: nav.company, links: menu.company },
             ].map((col) => (
               <div key={col.title}>
                 <p className="px-4 text-sm font-medium text-muted">{col.title}</p>
@@ -302,6 +304,7 @@ export function Navbar({ menu }: { menu: NavMenu }) {
                 {[
                   { title: nav.byIndustry, links: menu.industries },
                   { title: nav.moreServices, links: menu.services },
+              { title: nav.company, links: menu.company },
                 ].map((col) => (
                   <Fragment key={col.title}>
                     <li className="px-2.5 pt-3 text-sm text-muted">{col.title}</li>

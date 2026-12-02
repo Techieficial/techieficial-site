@@ -57,7 +57,7 @@ export function Footer() {
           <LeadForm source="newsletter" fields={["email"]} compact submitLabel={footer.newsletter.button} event="newsletter_signup" successMessage={footer.newsletter.success} />
         </div>
 
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-10 py-12 md:grid-cols-4">
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-10 py-12 md:grid-cols-3 lg:grid-cols-6">
           {columns.map((col) => (
             <div key={col.title}>
               <h3 className="text-sm font-semibold">{col.title}</h3>

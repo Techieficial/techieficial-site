@@ -46,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     })(),
     industries: liveLinks(nav.industries),
     services: liveLinks(nav.services),
+    company: liveLinks(nav.companyLinks),
     links: liveLinks(nav.links),
   };
 
