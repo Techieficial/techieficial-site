@@ -76,7 +76,7 @@ export const productPages: ProductPage[] = [
       description: "We run your Meta ads, and your AI agents reply to new leads, follow up, sort out who is ready and book the job. You only hear about the hot ones.",
     },
     h1: "More leads in. Only the hot ones reach you.",
-    sub: "We run your Meta ads. Your AI agents reply to every new lead within minutes, follow up, sort out who is ready to buy and book the job into your calendar. You only hear about the hot ones.",
+    sub: "We run your Meta ads. Your AI agents reply to new leads within minutes, follow up, sort out who is ready to buy and book the job into your calendar. You only hear about the hot ones.",
     priceNotes: ["Ad spend is paid by you, straight to Meta.", "Month to month.", "Phone, SMS and email usage billed at cost."],
     whoFor: "Service businesses that can take on more work but don't have a steady flow of leads, with an average job of $250 or more. Already getting plenty of leads? Start with the AI Front Office or a single AI agent, and add ads later.",
     whatYouGet: [
