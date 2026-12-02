@@ -1,7 +1,7 @@
 ---
 slug: what-missed-calls-really-cost-a-service-business
 title: What missed calls really cost a service business
-seoTitle: What Missed Calls Really Cost a Service Business
+seoTitle: What Missed Calls Cost a Service Business
 description: Most small businesses miss more calls than they think. Here is how to work out what those calls are worth and the simple fixes that win them back.
 date: 2026-09-24
 author: Techieficial team
