@@ -23,7 +23,6 @@ export const nav = {
   byIndustry: "By industry",
   industries: [
     { label: "Home services", href: "/industries/home-services" },
-    { label: "Dental and med spa", href: "/industries/dental-medspa" },
     { label: "Legal", href: "/industries/legal" },
     { label: "Agencies", href: "/agencies" },
   ] as NavLinkDef[],
@@ -97,7 +96,6 @@ export const footer = {
       title: "Industries",
       links: [
         { label: "Home services", href: "/industries/home-services" },
-        { label: "Dental and med spa", href: "/industries/dental-medspa" },
         { label: "Legal", href: "/industries/legal" },
       ],
     },
@@ -376,7 +374,7 @@ export const forms = {
   email: "Work email",
   phone: "Mobile number",
   businessType: "Type of business",
-  businessTypes: ["Home services", "Dental or med spa", "Legal", "Real estate", "Agency", "E-commerce", "Other"],
+  businessTypes: ["Home services", "Legal", "Real estate", "Agency", "E-commerce", "Other"],
   goal: "Main goal",
   goals: ["Stop missing leads", "Get more leads", "Make more content", "Train my team", "White-label for my agency"],
   budget: "Monthly budget",
