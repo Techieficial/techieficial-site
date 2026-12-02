@@ -17,7 +17,7 @@ Each file is marked `status: needs-review` at the top. Change it to `status: app
 - `content/industries/legal.md`
 
 ## v3 copy (from docs/SITE_CONTENT_V3.md, adapted where the site rules required)
-- `content/team.ts`: the AI team cards, /ai-team and the 4 profiles.
+- `content/team.ts`: the AI team cards, /ai-team and the 4 profiles. Dec 2: the AI Lead Responder page now follows one example lead ("Same message. Two endings.", the step-by-step conversation, the rules, onboarding steps). The other 3 profiles have new hero lines and example phone notifications.
 - `content/offers.ts`: /offers, the Team Builder and the 6 product pages.
 - `content/tools.ts`: /inside, the missed-call calculator and the free audit.
 - `content/emails/newsletter-welcome.md`: 3 welcome emails to paste into the CRM.

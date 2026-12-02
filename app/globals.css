@@ -39,6 +39,7 @@
   --color-on-accent: var(--on-accent);
   --color-logo-accent: var(--logo-accent);
   --color-brand-cyan: var(--brand-cyan);
+  --color-on-cyan: var(--on-cyan);
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), system-ui, sans-serif;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -216,5 +217,171 @@ details > summary::-webkit-details-marker {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Section rhythm (Page System v4): a hairline between neighbouring sections and a raised tone that
+   stays visible in dark mode, so sections never run into each other. */
+main > .section + .section:not(.section-raised),
+main > .section-raised + .section {
+  border-top: 1px solid var(--rule);
+}
+.section-raised {
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* ---------- AI employee pages (docs/design/PAGE_SYSTEM_V4.md) ---------- */
+
+/* Dark text for the few places something sits on the signal cyan. */
+:root {
+  --on-cyan: #06222a;
+}
+
+/* Live signal next to the employee's name. */
+.live-ping {
+  opacity: 0;
+}
+@keyframes live-ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  80%, 100% { transform: scale(2.6); opacity: 0; }
+}
+
+/* Hero phone: the clock and the notifications. Without motion, everything shows and the clock reads the last time. */
+.lock-clock {
+  display: grid;
+}
+.lock-clock > span {
+  grid-area: 1 / 1;
+  opacity: 0;
+}
+.lock-clock > span:last-child {
+  opacity: 1;
+}
+@keyframes lock-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes lock-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes lock-note {
+  from { opacity: 0; transform: translateY(-14px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Story stage: each message and result shows once the reader reaches its chapter (StoryController sets data-s0 to data-s5). */
+.story-stage [data-step] {
+  display: none;
+}
+.story[data-s0] .story-stage [data-step="0"],
+.story[data-s1] .story-stage [data-step="1"],
+.story[data-s2] .story-stage [data-step="2"],
+.story[data-s3] .story-stage [data-step="3"],
+.story[data-s4] .story-stage [data-step="4"],
+.story[data-s5] .story-stage [data-step="5"] {
+  display: var(--show, block);
+}
+.story[data-s1] .story-stage [data-empty="1"],
+.story[data-s2] .story-stage [data-empty="2"],
+.story[data-s3] .story-stage [data-empty="3"],
+.story[data-s4] .story-stage [data-empty="4"],
+.story[data-s5] .story-stage [data-empty="5"] {
+  display: none;
+}
+.story-panel {
+  transition: box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.story[data-s1] .story-stage [data-panel="1"],
+.story[data-s2] .story-stage [data-panel="2"],
+.story[data-s3] .story-stage [data-panel="3"],
+.story[data-s4] .story-stage [data-panel="4"],
+.story[data-s5] .story-stage [data-panel="5"] {
+  background-color: var(--surface-2);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 55%, transparent);
+}
+.story-thread {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 3.5rem);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 3.5rem);
+}
+@keyframes story-pop {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Story chapters: the rail fills as chapters are reached. */
+.story-node,
+.story-rail,
+.story-title {
+  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+}
+.story [data-done="true"] .story-node {
+  border-color: var(--accent);
+  background-color: var(--accent);
+}
+.story [data-done="true"][data-on="false"] .story-rail {
+  background-color: var(--accent);
+}
+@media (min-width: 64rem) {
+  .story [data-on="false"] .story-title {
+    color: var(--muted);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .live-ping {
+    animation: live-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .lock-clock > span {
+    animation: lock-in 0.35s ease both var(--in), lock-out 0.35s ease forwards var(--out);
+  }
+  .lock-clock > span:first-child {
+    opacity: 1;
+    animation: lock-out 0.35s ease forwards var(--out);
+  }
+  .lock-clock > span:last-child {
+    animation: lock-in 0.35s ease both var(--in);
+  }
+  .lock-note {
+    animation: lock-note 0.7s cubic-bezier(0.16, 1, 0.3, 1) both var(--in);
+  }
+
+  .story-stage [data-step] {
+    animation: story-pop 0.55s cubic-bezier(0.16, 1, 0.3, 1) both var(--d, 0s);
+  }
+
+  /* Two endings: each lane plays at its own pace once it scrolls into view. */
+  .endings .lane-ev {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(0.15s + var(--i) * var(--pace));
+  }
+  .endings[data-inview] .lane-ev {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Onboarding: the steps arrive in order along the line. */
+  .onb .onb-node {
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--i) * 0.28s);
+  }
+  .onb .onb-line {
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(0.2s + var(--i) * 0.28s);
+  }
+  .onb[data-inview] .onb-node {
+    opacity: 1;
+    transform: none;
+  }
+  .onb[data-inview] .onb-line {
+    transform: none;
   }
 }

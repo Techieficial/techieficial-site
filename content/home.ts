@@ -113,7 +113,7 @@ export const home = {
     rows: [
       { label: "Answers at 2 AM", values: ["Yes", "Usually", "No"] },
       { label: "Books into your calendar", values: ["Yes", "Sometimes", "Yes, in office hours"] },
-      { label: "Replies to web and social leads", values: ["Yes, in under a minute", "No", "When they have time"] },
+      { label: "Replies to web and social leads", values: ["Yes, within minutes", "No", "When they have time"] },
       { label: "Follows up and requests reviews", values: ["Yes, automatically", "No", "If someone remembers"] },
       { label: "Logs every lead in your CRM", values: ["Yes", "Rarely", "Manually"] },
       { label: "Sick days, training, turnover", values: ["None", "Varies", "Yes"] },

@@ -35,7 +35,7 @@ builtFor:
     - On-call rotation transfers
 packageKey: convert
 startSmallKey: capture
-packageWhy: The AI Front Office answers your calls while you are out on jobs, replies to web leads in under a minute and follows up every open quote.
+packageWhy: The AI Front Office answers your calls while you are out on jobs, replies to web leads within minutes and follows up every open quote.
 services: [marketing-automation, ai-agents, paid-ads]
 faqs:
   - q: Can it handle emergency calls?

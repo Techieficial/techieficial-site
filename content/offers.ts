@@ -46,10 +46,10 @@ export const productPages: ProductPage[] = [
     slug: "ai-front-office",
     seo: {
       title: "AI Front Office: Your 4-Person AI Team | Techieficial",
-      description: "Four AI employees answer every call, reply to every lead in under a minute, follow up until they book and collect reviews. Managed for you.",
+      description: "Four AI employees answer every call, reply to new leads within minutes, follow up until they book and collect reviews. Managed for you.",
     },
     h1: "Hire a full front office that never misses a lead.",
-    sub: "Four AI employees answer every call, reply to every lead in under a minute, follow up until they book and collect reviews after every job. Built on your CRM, trained on your business, managed every month.",
+    sub: "Four AI employees answer every call, reply to new leads within minutes, follow up until they book and collect reviews after every job. Built on your CRM, trained on your business, managed every month.",
     priceNotes: ["3-month minimum.", "Phone, SMS and email usage billed at cost."],
     whoFor: "Service businesses that get leads every day and lose some to missed calls, slow replies or no follow-up. Especially home services and trades.",
     whatYouGet: [

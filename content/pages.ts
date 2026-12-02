@@ -13,7 +13,7 @@ export const nav = {
     menuToggle: "Show the AI team menu",
     cards: [
       { name: "AI Receptionist", line: "Answers every call, books jobs, transfers emergencies.", icon: "Phone", href: "/ai-team/receptionist" },
-      { name: "AI Lead Responder", line: "Replies to web, ad and social leads in under a minute.", icon: "ChatCircle", href: "/ai-team/lead-responder" },
+      { name: "AI Lead Responder", line: "Replies to web, ad and social leads within minutes.", icon: "ChatCircle", href: "/ai-team/lead-responder" },
       { name: "AI Follow-up Agent", line: "Chases unbooked leads, open quotes and no-shows.", icon: "ArrowsClockwise", href: "/ai-team/follow-up-agent" },
       { name: "AI Reviews Agent", line: "Asks for reviews after every job.", icon: "Star", href: "/ai-team/reviews-agent" },
     ],
@@ -125,7 +125,8 @@ export const footer = {
   ] as { title: string; links: NavLinkDef[] }[],
   emailLabel: "General",
   supportLabel: "Client support",
-  bottomLine: "AI teams for service businesses.",
+  bottomLine: "AI teams for service businesses. Set up, trained and managed for you inside your CRM.",
+  rights: "All rights reserved.",
   legalLinks: [
     { label: "Privacy", href: "/privacy" },
     { label: "Terms", href: "/terms" },

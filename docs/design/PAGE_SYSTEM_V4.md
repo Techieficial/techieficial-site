@@ -1,0 +1,66 @@
+# Page System v4: How Techieficial pages are built
+
+Dec 2, 2026 · Status: pilot built on branch `design/page-system` (AI Lead Responder), waiting for the owner's OK · Applies to the live site (branch `claude/techieficial-marketing-site-exbrsa`). Never push live without the owner's go-ahead.
+
+## 1. Why this exists
+
+The owner's review (Dec 2) of the live inner pages:
+- The footer looked messy and unaligned.
+- In dark mode, sections ran into each other.
+- Pages listed facts but did not sell: no clear offer, purpose, process or reason to buy. They felt like one long page split into URLs.
+- He asked for motion that demonstrates the process and for text that builds confidence.
+
+Two earlier attempts were rejected:
+1. A standard "eyebrow label, card grid, numbered steps" layout. Rejected: too close to vahubpro.com, which was a reference for organisation only.
+2. A "personnel file" look (ID badge, ruled lists, tables). Rejected: too dry, the content was still presented as lists.
+
+**Lesson: show the product working. Do not present features as lists.**
+
+## 2. The direction: follow one lead
+
+Every AI employee page follows **one example lead from first message to booked job**. The story is the structure, and each section shows a real moment instead of describing a feature.
+
+Design rules:
+- **One headline and one short line per section.** No small label above headings (at most the one pill in the hero).
+- **Each section has its own layout.** No layout is used twice on a page.
+- **One accent** (violet #6D4AFF). **Cyan #22D3EE only for "live" and "done" signals.** No multi-colour gradients.
+- **Motion only where it tells the story:** the hero notifications, the two lanes playing at different speeds, the stage that follows the reader's scroll, the steps arriving in order, the working switch. No blanket fade-ins. Everything respects `prefers-reduced-motion`.
+- **Frames:** main visuals sit in a "tray and screen" frame (`Bezel` in `components/agent/parts.tsx`). Buttons and chips are pills, cards are 16 to 24px, frames are 32px.
+- **Honesty:** example content says so once in its section ("Example scenario", "Demo conversation"). No invented stats, clients or reviews. Wording follows T2 v3.2 (no "every call", "under a minute", "never misses").
+- **All copy lives in `content/`.** Light and dark themes both pass axe.
+- Hero rule: headline of 2 lines or fewer, one line under it of 20 words or fewer, 2 buttons, nothing else.
+
+## 3. AI employee page: the 8 sections
+
+Built in `app/ai-team/[slug]/page.tsx` from `content/team.ts`. Sections without content are left out.
+
+| # | Section | What the visitor sees | Component | Content field |
+| --- | --- | --- | --- | --- |
+| 1 | Hero | Pill with the employee's name and "On shift 24/7", outcome headline, one line, 2 buttons. On the right, the owner's phone: example notifications arrive one by one and the clock keeps up | `LockScreen` | `h1`, `sub`, `phone` |
+| 2 | Same message. Two endings. | Two lanes on one panel: "No one on shift" (the lead goes cold overnight) and "On shift" (booked in minutes). The lanes play at different speeds | `Endings` | `story.endings` |
+| 3 | What happened in those minutes | Scroll story. Chapters on the left; on wide screens a stage on the right stays in view and builds the conversation, the lead details, the calendar and the summary as each chapter is reached. On small screens each chapter shows its own piece | `Story`, `StoryController` | `story.journey` |
+| 4 | Your rules. It follows them. | Five rules, each shown the way a lead or the owner meets it: the "I'm the AI assistant" message, a handover, a working take-over switch | `Rules`, `TakeOver` | `story.rules` |
+| 5 | From first call to first shift | Four steps on one line (who does each), then the founder's track-record line | `Onboarding` | `teamPage.profile.onboarding` |
+| 6 | Hire it with the rest of the team | The four AI employees with this one marked, next to the offer and its price from `content/pricing.ts` | `Hire` | `hire` |
+| 7 | Questions owners ask | 5 questions, FAQPage schema | `FAQAccordion` | `faqs` |
+| 8 | Closing call to action | One solid violet block, 2 buttons | `AccentCTA` | `cta` |
+
+AI employees whose `story` is not written yet show a simpler "What it does" section in place of sections 2 to 4.
+
+**Buttons, same wording everywhere:** "Book a strategy call" (primary) and "Interview the AI team" (Demo Lab).
+
+## 4. Global changes in this pass
+
+- **Footer:** brand, tagline and emails on the left, newsletter and socials on the right, then link columns on one aligned grid, then one bottom row for copyright and legal links.
+- **Sections:** alternate the page background and a solid raised tone, with a hairline between them, so sections stay distinct in dark mode.
+- **Buttons:** the trailing arrow sits in its own circle. Two new variants for use on a solid violet block (`inverse`, `inverseOutline`).
+- **Wording:** "under a minute" replaced with "within minutes" site-wide. The AI Receptionist's lines now say "picks up when you can't".
+
+## 5. Rollout
+
+1. **Owner approves the Lead Responder pilot.**
+2. Write `story` content for the AI Receptionist (a call), the Follow-up Agent (a quiet quote over several days) and the Reviews Agent (a review request after a job). The components are data-driven, so this is content only.
+3. Apply the same "follow one lead" approach to offer pages (AI Front Office first), then industry pages with the T2 v3.2 copy, then the Services hub, About, Demo Lab, Contact and FAQ.
+4. Still open from T2: remove dental and med spa from the nav, footer and sitemap (owner approved Dec 2), and replace the remaining "every call" wording on the homepage, Demo Lab, calculator and blog.
+
+Each step: `npm run check`, a preview, and a short note for the owner (Done, Check, Need from you, Next).

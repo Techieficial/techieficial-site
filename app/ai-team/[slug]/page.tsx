@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CheckIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
+import { CheckIcon } from "@phosphor-icons/react/dist/ssr";
 import { siteConfig } from "@/site.config";
-import { team, teamCopy, teamPage, teamUrl } from "@/content/team";
-import { offerBySlug } from "@/content/pricing";
+import { team, teamPage, teamUrl } from "@/content/team";
 import { pageMetadata, serviceLd } from "@/lib/seo";
-import { CTABand, FAQAccordion, PageHero, PricingCard } from "@/components/blocks";
+import { Breadcrumbs, FAQAccordion } from "@/components/blocks";
 import { JsonLd } from "@/components/JsonLd";
-import { Button, Section, SectionHeader } from "@/components/ui";
+import { Button, Container } from "@/components/ui";
+import { AccentCTA } from "@/components/agent/AccentCTA";
+import { Endings } from "@/components/agent/Endings";
+import { Hire } from "@/components/agent/Hire";
+import { LockScreen } from "@/components/agent/LockScreen";
+import { Onboarding } from "@/components/agent/Onboarding";
+import { Head } from "@/components/agent/parts";
+import { Rules } from "@/components/agent/Rules";
+import { Story } from "@/components/agent/Story";
 
 export const dynamicParams = false;
 
@@ -23,115 +30,109 @@ export async function generateMetadata({ params }: PageProps<"/ai-team/[slug]">)
   return pageMetadata({ ...m.seo, path: teamUrl(m.slug) });
 }
 
-/** AI employee profile (docs/SITE_CONTENT_V3.md 2.3). Sections without content are left out. */
+/**
+ * AI employee page (docs/design/PAGE_SYSTEM_V4.md). The page follows one example lead: the owner's phone in
+ * the hero, the same message with and without the AI employee, the conversation step by step, the rules it
+ * follows, how it gets set up, and what it costs. Sections whose content is not written yet are left out.
+ */
 export default async function ProfilePage({ params }: PageProps<"/ai-team/[slug]">) {
   const m = find((await params).slug);
   if (!m) notFound();
   const t = teamPage.profile;
-  const facts = [
-    { label: teamCopy.worksLabel, value: teamCopy.works },
-    { label: t.reportsTo, value: t.reportsToValue },
-    { label: t.livesIn, value: t.livesInValue },
-  ];
+  const cta = m.cta ?? { title: t.ctaTitle, body: t.ctaBody };
+
   return (
     <>
       <JsonLd data={serviceLd({ name: m.profileName ?? m.name, description: m.seo.description, url: teamUrl(m.slug) })} />
-      <PageHero
-        title={m.h1}
-        intro={m.profileName ?? m.name}
-        crumbs={[
-          { name: t.breadcrumb, path: "/ai-team" },
-          { name: m.name, path: teamUrl(m.slug) },
-        ]}
-      >
-        <dl className="flex flex-wrap gap-3">
-          {facts.map((f) => (
-            <div key={f.label} className="rounded-full border border-rule bg-surface/70 px-4 py-2 text-sm">
-              <dt className="inline text-muted">{f.label}:</dt> <dd className="inline font-medium">{f.value}</dd>
+
+      <section className="relative overflow-hidden pb-20 pt-24 md:pb-28 md:pt-28">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-40 right-[-10%] -z-10 size-[640px] rounded-full opacity-60 blur-2xl"
+          style={{ background: "radial-gradient(closest-side, var(--glow), transparent)" }}
+        />
+        <Container>
+          <Breadcrumbs
+            items={[
+              { name: t.breadcrumb, path: "/ai-team" },
+              { name: m.name, path: teamUrl(m.slug) },
+            ]}
+          />
+          <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
+            <div>
+              <p className="inline-flex items-center gap-2.5 rounded-full bg-surface/80 py-1.5 pl-3 pr-4 text-sm font-medium ring-1 ring-rule">
+                <span className="relative flex size-2">
+                  <span aria-hidden className="live-ping absolute inline-flex size-full rounded-full bg-brand-cyan" />
+                  <span aria-hidden className="relative inline-flex size-2 rounded-full bg-brand-cyan" />
+                </span>
+                {m.name}
+                <span aria-hidden className="h-3.5 w-px bg-rule" />
+                <span className="text-muted">{t.onShift}</span>
+              </p>
+              <h1 className="mt-6 max-w-[17ch] font-display text-[clamp(2.5rem,1.5rem+3.3vw,3.75rem)] font-bold leading-[1.03] tracking-[-0.04em]">{m.h1}</h1>
+              {m.sub && <p className="mt-6 max-w-[46ch] text-[length:var(--text-lead)] leading-relaxed text-muted">{m.sub}</p>}
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Button href={siteConfig.cta.primary.href} size="lg">
+                  {siteConfig.cta.primary.label}
+                </Button>{" "}
+                <Button href={siteConfig.cta.demo.href} size="lg" variant="secondary" arrow={false}>
+                  {siteConfig.cta.demo.label}
+                </Button>
+              </div>
             </div>
-          ))}
-        </dl>
-      </PageHero>
-
-      <Section className="!pt-4" labelledBy="job-title">
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <h2 id="job-title" className="text-[length:var(--text-h3)] font-bold md:text-3xl">
-              {t.jobTitle}
-            </h2>
-            <p className="mt-4 text-[length:var(--text-lead)] leading-relaxed text-muted">{m.job}</p>
+            {m.phone && <LockScreen phone={m.phone} agentName={m.name} />}
           </div>
-          <div>
-            <h2 className="text-[length:var(--text-h3)] font-bold md:text-3xl">{t.skillsTitle}</h2>
-            <ul className="mt-4 space-y-3">
-              {m.skills.map((s) => (
-                <li key={s} className="flex gap-3">
-                  <CheckIcon weight="bold" aria-hidden className="mt-1 size-5 shrink-0 text-accent-text" />
-                  {s}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </Section>
+        </Container>
+      </section>
 
-      {(m.day || m.never) && (
-        <Section tone="raised" labelledBy={m.day ? "day-title" : "never-title"}>
-          <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-            {m.day && (
+      {m.story ? (
+        <>
+          <Endings endings={m.story.endings} />
+          <Story journey={m.story.journey} />
+          <Rules rules={m.story.rules} />
+        </>
+      ) : (
+        <section aria-labelledby="what-title" className="border-y border-rule bg-surface py-24 md:py-32">
+          <Container>
+            <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+              <Head id="what-title" title={t.whatTitle} intro={m.job} />
               <div>
-                <h2 id="day-title" className="text-[length:var(--text-h3)] font-bold md:text-3xl">
-                  {t.dayTitle}
-                </h2>
-                <ol className="mt-6 space-y-4">
-                  {m.day.map((d) => (
-                    <li key={d.time} className="rounded-2xl border border-rule bg-bg p-5">
-                      <p className="font-display text-sm font-semibold text-accent-text">{d.time}</p>
-                      <p className="mt-1">{d.text}</p>
+                <ul className="grid gap-3 sm:grid-cols-2">
+                  {m.skills.map((s) => (
+                    <li key={s} className="flex gap-3 rounded-2xl bg-bg p-5 leading-snug ring-1 ring-rule">
+                      <CheckIcon aria-hidden weight="bold" className="mt-0.5 size-5 shrink-0 text-accent-text" />
+                      {s}
                     </li>
                   ))}
-                </ol>
+                </ul>
+                {m.never && (
+                  <p className="mt-6 leading-relaxed text-muted">
+                    <span className="font-semibold text-ink">{t.neverTitle}:</span> {m.never}
+                  </p>
+                )}
               </div>
-            )}
-            {m.never && (
-              <div>
-                <h2 id="never-title" className="text-[length:var(--text-h3)] font-bold md:text-3xl">
-                  {t.neverTitle}
-                </h2>
-                <p className="mt-6 flex gap-3 rounded-2xl border border-rule bg-bg p-5 leading-relaxed">
-                  <XIcon weight="bold" aria-hidden className="mt-1 size-5 shrink-0 text-muted" />
-                  {m.never}
-                </p>
-              </div>
-            )}
-          </div>
-        </Section>
+            </div>
+          </Container>
+        </section>
       )}
 
-      <Section labelledBy="hire-title">
-        <SectionHeader id="hire-title" title={t.hireTitle} intro={m.hire.text} />
-        <div className="grid gap-5 md:grid-cols-2 lg:max-w-4xl">
-          {m.hire.offers.map((slug) => (
-            <PricingCard key={slug} offer={offerBySlug(slug)} />
-          ))}
-        </div>
-        <Button href={siteConfig.cta.demo.href} variant="ghost" arrow={false} className="mt-6 !px-0">
-          {siteConfig.cta.demo.label}
-        </Button>
-      </Section>
+      <Onboarding />
+      <Hire member={m} />
 
       {m.faqs && (
-        <Section tone="raised" labelledBy="pfaq-title">
-          <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-            <h2 id="pfaq-title" className="text-[length:var(--text-h2)] font-bold leading-[1.05] tracking-[-0.03em]">
-              {t.faqTitle}
-            </h2>
-            <FAQAccordion items={m.faqs} />
-          </div>
-        </Section>
+        <section aria-labelledby="faq-title" className="py-24 md:py-32">
+          <Container>
+            <div className="mx-auto max-w-3xl">
+              <Head id="faq-title" title={t.faqTitle} />
+              <div className="mt-10">
+                <FAQAccordion items={m.faqs} />
+              </div>
+            </div>
+          </Container>
+        </section>
       )}
 
-      <CTABand title={t.ctaTitle} />
+      <AccentCTA title={cta.title} body={cta.body} />
     </>
   );
 }

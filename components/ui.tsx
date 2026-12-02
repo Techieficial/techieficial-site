@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
 
-type Variant = "primary" | "secondary" | "ghost";
+type Variant = "primary" | "secondary" | "ghost" | "inverse" | "inverseOutline";
 type Size = "md" | "lg";
 
 const variants: Record<Variant, string> = {
@@ -10,7 +10,14 @@ const variants: Record<Variant, string> = {
     "bg-electric text-on-accent shadow-[0_10px_30px_-14px_var(--glow)] hover:shadow-[0_14px_36px_-14px_var(--glow)]",
   secondary: "border border-rule bg-surface/60 text-ink hover:border-accent-hover hover:bg-surface-2",
   ghost: "text-ink hover:text-accent-text",
+  /* On a solid accent block. */
+  inverse: "bg-on-accent text-accent-hover shadow-[0_10px_30px_-14px_var(--shadow)] hover:bg-on-accent/90",
+  inverseOutline: "border border-on-accent/45 text-on-accent hover:bg-on-accent/10",
 };
+
+/* The trailing arrow sits in its own circle, flush with the button's inner edge. */
+const arrowWrap: Record<Size, string> = { md: "-mr-3 size-7", lg: "-mr-4 size-8" };
+const arrowTone: Partial<Record<Variant, string>> = { primary: "bg-on-accent/15", inverse: "bg-accent/10" };
 
 const sizes: Record<Size, string> = {
   md: "h-11 px-5 text-[15px]",
@@ -27,7 +34,7 @@ export function Button({
   children,
   variant = "primary",
   size = "md",
-  arrow = variant === "primary",
+  arrow = variant === "primary" || variant === "inverse",
   className = "",
   ...rest
 }: {
@@ -43,11 +50,12 @@ export function Button({
     <>
       {children}
       {arrow && (
-        <ArrowUpRightIcon
-          weight="bold"
+        <span
           aria-hidden
-          className="size-4 transition-transform duration-300 ease-out-expo group-hover:-translate-y-px group-hover:translate-x-0.5"
-        />
+          className={`flex shrink-0 items-center justify-center rounded-full transition-transform duration-300 ease-out-expo group-hover:-translate-y-px group-hover:translate-x-0.5 ${arrowWrap[size]} ${arrowTone[variant] ?? "bg-ink/10"}`}
+        >
+          <ArrowUpRightIcon weight="bold" className="size-4" />
+        </span>
       )}
     </>
   );
@@ -87,7 +95,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={`py-20 md:py-28 ${tone === "raised" ? "border-y border-rule bg-surface/50" : ""} ${className}`}
+      className={`section py-20 md:py-28 ${tone === "raised" ? "section-raised bg-surface" : ""} ${className}`}
     >
       <Container>{children}</Container>
     </section>
