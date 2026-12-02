@@ -3,16 +3,17 @@ import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { siteConfig, telHref } from "@/site.config";
 import { home } from "@/content/home";
 import { featuredOffers } from "@/content/pricing";
-import { growthAddOns, team, teamCopy } from "@/content/team";
+import { team } from "@/content/team";
+import { heroDemo } from "@/content/hero-demo";
 import { recordedCallAudio } from "@/content/gallery";
 import { getCaseStudies } from "@/lib/content";
 import { liveHref } from "@/lib/nav";
 import { pageMetadata } from "@/lib/seo";
 import { CaseStudyCard, CTABand, DemoCallBlock, FAQAccordion, PricingCard, TrustLine } from "@/components/blocks";
-import { GrowthWheel, type WheelService } from "@/components/GrowthWheel";
+import { HeroDemo, type HeroDemoAgent } from "@/components/HeroDemo";
 import { CountUp } from "@/components/Reveal";
 import { ComparisonSection, ProblemSection } from "@/components/sections";
-import { LeadStory, profileHref, TeamCards } from "@/components/team";
+import { LeadStory, TeamCards } from "@/components/team";
 import { Button, Container, Section, SectionHeader } from "@/components/ui";
 
 export const metadata = pageMetadata({ ...home.seo, path: "/" });
@@ -21,30 +22,8 @@ export const metadata = pageMetadata({ ...home.seo, path: "/" });
 export default function HomePage() {
   const studies = getCaseStudies().slice(0, 3);
   const shades = Object.values(siteConfig.serviceColors);
-  const wheel: WheelService[] = [
-    ...team.map((m, i) => ({
-      slug: m.slug,
-      name: m.name,
-      navName: m.short,
-      outcome: m.line,
-      highlights: m.cardSkills,
-      url: profileHref(m),
-      icon: m.icon,
-      color: shades[i],
-      linkLabel: teamCopy.viewProfile,
-    })),
-    {
-      slug: "growth-add-ons",
-      name: growthAddOns.name,
-      navName: growthAddOns.short,
-      outcome: growthAddOns.line,
-      highlights: growthAddOns.skills,
-      url: growthAddOns.href,
-      icon: growthAddOns.icon,
-      color: shades[4],
-      linkLabel: growthAddOns.linkLabel,
-    },
-  ];
+  const { scenes: demoScenes, ...demoCopy } = heroDemo;
+  const demoAgents: Record<string, HeroDemoAgent> = Object.fromEntries(team.map((m, i) => [m.slug, { name: m.name, icon: m.icon, color: shades[i] }]));
   const { hero } = home;
   const phone = siteConfig.contact.demoPhone;
   const teamHref = "/ai-team";
@@ -54,7 +33,7 @@ export default function HomePage() {
 
   return (
     <>
-      {/* 1. Hero: centred message, then the main visual (the AI team wheel). */}
+      {/* 1. Hero: centred message, then the main visual (the AI team demo). */}
       <section id="top" className="relative overflow-hidden pb-16 pt-28 md:pb-24 md:pt-36">
         <div aria-hidden className="pointer-events-none absolute -top-64 left-1/2 -z-10 size-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,var(--glow),transparent)]" />
         <Container className="flex flex-col items-center text-center">
@@ -89,11 +68,9 @@ export default function HomePage() {
             </dl>
           )}
         </Container>
-        {/* Main visual: the AI team wheel, until the owner's hero video is ready (content/_missing.md). */}
+        {/* Main visual: the AI team at work (phone plus the week's calendar). Copy lives in content/hero-demo.ts. */}
         <Container className="mt-14 md:mt-20">
-          <div className="mx-auto max-w-[640px]">
-            <GrowthWheel services={wheel} label={teamCopy.wheelLabel} hubLabel={teamCopy.hub} />
-          </div>
+          <HeroDemo scenes={demoScenes} agents={demoAgents} copy={demoCopy} />
         </Container>
       </section>
 

@@ -37,6 +37,7 @@ Each file is marked `status: needs-review` at the top. Change it to `status: app
 
 ## Site-wide copy
 - `content/home.ts`: home page. The 3 problem stats are real and linked to their sources (411 Locals 2016, Harvard Business Review 2011, Gartner 2024).
+- `content/hero-demo.ts`: homepage hero demo (phone and week calendar). All names, times and jobs are examples; the on-page caption says so. Check the four scenes and business types.
 - `content/pages.ts`: every other page, form labels, menu and footer.
 - `content/faq.ts`: all FAQs.
 - `content/pricing.ts`: packages, what the monthly fee covers, pricing FAQs, Engine Builder rules.

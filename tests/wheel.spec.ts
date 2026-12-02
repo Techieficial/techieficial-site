@@ -1,32 +1,19 @@
 import { test, expect } from "@playwright/test";
 
-const wheel = (page: import("@playwright/test").Page) => page.getByRole("group", { name: "Your AI team" });
+const demo = (page: import("@playwright/test").Page) => page.getByRole("img", { name: /^Animation: your AI team/ });
 
-test("wheel highlights on hover and selects on click", async ({ page }) => {
+test("hero demo shows the AI team at work and names itself an example", async ({ page }) => {
   await page.goto("/");
-  const seg = wheel(page).getByRole("button", { name: /^Growth add-ons/ });
-  // The wheel rotates slowly, so skip the "element is stable" wait.
-  await seg.hover({ force: true });
-  const card = page.locator("[aria-live]").filter({ has: page.getByRole("link", { name: /See more services/ }) }).first();
-  await expect(card).toContainText(/Paid ads/);
-  await seg.click({ force: true });
-  await expect(seg).toHaveAttribute("aria-pressed", "true");
-  await card.getByRole("link", { name: /See more services/ }).click();
-  await expect(page).toHaveURL(/\/services$/);
+  await expect(demo(page)).toBeVisible();
+  await expect(page.locator("#top").getByText(/^Example week\./)).toBeVisible();
 });
 
-test("wheel works with the keyboard", async ({ page }) => {
+test("hero demo holds a still picture with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const buttons = wheel(page).getByRole("button");
-  await expect(buttons).toHaveCount(5);
-  await buttons.first().focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(buttons.nth(1)).toBeFocused();
-  await page.keyboard.press("ArrowLeft");
-  await page.keyboard.press("ArrowLeft");
-  await expect(buttons.nth(4)).toBeFocused();
-  await page.keyboard.press("Enter");
-  await expect(buttons.nth(4)).toHaveAttribute("aria-pressed", "true");
+  const before = await demo(page).innerHTML();
+  await page.waitForTimeout(2500);
+  expect(await demo(page).innerHTML()).toBe(before);
 });
 
 test("homepage keeps the old one-page anchors", async ({ page }) => {

@@ -30,7 +30,7 @@ Supplied on Nov 24, 2026 (docs/CRM_SETUP.md): business emails (hello@, support@)
 ## Media
 
 - [ ] **Recorded AI receptionist call** (audio file) for the home page demo block.
-- [ ] **Homepage hero video** (owner is making it): a short silent loop plus a poster image. It replaces the Growth Engine wheel as the main visual under the hero headline. The wheel stays until then.
+- [x] **Homepage hero visual**: done Dec 2, 2026. The wheel under the hero headline is replaced by the AI team demo (`components/HeroDemo.tsx`, copy in `content/hero-demo.ts`). It is drawn live, so no video file or poster is needed. Owner to review the example names, times and jobs.
 - [ ] **3 walkthrough videos** (YouTube or Vimeo links + a poster image each) for Demo Lab, "Watch it work" tab (hidden).
 - [ ] **AI video samples** (links + poster + category: Ad creative, Product launch, Review, Training, Infographic) for the Demo Lab gallery (hidden).
 

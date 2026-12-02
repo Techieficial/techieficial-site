@@ -12,12 +12,12 @@ test("mobile menu opens as a sheet with a AI Team accordion", async ({ page }) =
   await expect(page).toHaveURL(/marketing-automation$/);
 });
 
-test("mobile wheel swaps to swipeable service chips", async ({ page }) => {
+test("mobile hero demo fits the screen", async ({ page }) => {
   await page.goto("/");
-  const tabs = page.getByRole("tablist", { name: "Your AI team" }).getByRole("tab");
-  await expect(tabs).toHaveCount(5);
-  await tabs.nth(2).click();
-  await expect(tabs.nth(2)).toHaveAttribute("aria-selected", "true");
+  const box = await page.getByRole("img", { name: /^Animation: your AI team/ }).boundingBox();
+  expect(box).not.toBeNull();
+  expect(box!.x).toBeGreaterThanOrEqual(0);
+  expect(box!.x + box!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
 });
 
 test("no horizontal scroll on key pages", async ({ page }) => {

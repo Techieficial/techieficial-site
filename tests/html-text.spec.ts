@@ -7,12 +7,10 @@ test("homepage hero names each client country once", async ({ request }) => {
   for (const country of ["UK", "Canada", "Australia", "New Zealand"]) expect(countOf(hero, country), country).toBe(1);
 });
 
-test("homepage HTML has one wheel details card", async ({ request }) => {
+test("homepage hero demo carries its example caption once", async ({ request }) => {
   const html = await (await request.get("/")).text();
-  // The card's link appears once in the hero, not once per screen size.
   const hero = html.slice(html.indexOf('id="top"'), html.indexOf('id="story"'));
-  expect(countOf(htmlText(hero), "View profile")).toBe(1);
-  expect(countOf(hero, 'role="tablist"')).toBe(0);
+  expect(countOf(htmlText(hero), "Example week.")).toBe(1);
 });
 
 test("text does not run together where elements meet", async ({ request }) => {
