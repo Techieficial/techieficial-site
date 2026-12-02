@@ -1,6 +1,6 @@
 # W-T2: Sitemap v3.1, Keyword Map, New Page Copy, Assessment and ROI Logic
 
-Nov 29, 2026 · Status: DRAFT for owner approval (W-M6). Covers launch-plan tasks 09-001, 09-003, 09-005 to 09-011 and 09-025.
+Nov 29, 2026 · Status: APPROVED by owner Dec 2, 2026 (W-M6, T2 part). Two inputs still open, see section 8. Covers launch-plan tasks 09-001, 09-003, 09-005 to 09-011 and 09-025.
 
 **How this fits:** `docs/SITE_CONTENT_V3.md` stays the source of truth for every page it already covers (home, AI team, offers, product pages, Demo Lab, Inside, services, home services, agencies, academy, about, contact, FAQ, blog, legal). This file adds only what is new or changed since then: the active-niche update, new pages, the keyword map, the assessment and the ROI calculator. Where this file and SITE_CONTENT_V3 disagree, this file wins once the owner approves it.
 
@@ -75,7 +75,7 @@ Keep the 12-section order in SITE_CONTENT_V3 section 2.1, with three edits:
 2. **Section 6 "Offers preview":** add a fourth card, "Founding offer: 3 places", linking to `/founding` while places remain.
 3. **Under the hero buttons:** replace "Trusted by service businesses in the US, UK, Canada, Australia and New Zealand" with **"Built by a CRM architect who has delivered 13+ client systems across the US, UK, Canada, Australia and New Zealand."** The old line implies Techieficial already has those clients; the new one is the founder's verified track record.
 
-**Owner decision needed (brand conflict):** the website task list says gradient #7C5CFF to #22D3EE. The repo's CLAUDE.md records an owner decision from Nov 24: one violet accent (#6D4AFF), no multi-colour gradient, light and dark themes. Claude Code is following the Nov 24 decision. Confirm which one stands.
+**Brand (final, owner decision Dec 1, 2026):** dark #0A0B14; primary violet #6D4AFF (buttons, fills, white text on it); signature cyan #22D3EE (logo accent, small highlights, data); violet text on dark backgrounds #A99BFF. No violet-to-cyan gradient on buttons or the logo; show violet and cyan side by side. Lime #A3E635 is retired. This replaces both the gradient spec and the single-violet note.
 
 ---
 
@@ -363,12 +363,15 @@ Already written in SITE_CONTENT_V3 sections 2.5 (AI Front Office) and the AI Rec
 4. Add the redirects in 1.4 and the keyword targets in section 3 to each page's metadata.
 5. Everything marked [OWNER] stays hidden in production until filled.
 
-## 8. Owner approvals needed (W-M6)
+## 8. Owner approvals (W-M6)
 
-- [ ] Approve the sitemap changes (section 1), especially removing dental and med spa from the live site
-- [ ] Brand: one violet accent (Nov 24 decision) or the #7C5CFF to #22D3EE gradient (task list)
-- [ ] Approve the new hero trust line (section 2)
+Approved Dec 2, 2026:
+- [x] Sitemap changes (section 1), including removing dental and med spa from the live site (ships with the v3 release; the live branch still needs the owner's go-ahead at release time)
+- [x] Brand: final palette from Dec 1 (see section 2)
+- [x] New hero trust line (section 2)
+- [x] Assessment scoring and recommendation rules (section 4)
+- [x] ROI calculator: "recovery share" as a visitor-set slider with no default claim
+
+Still needed from the owner (keep these sections hidden until supplied):
 - [ ] Law firms: list the practice areas to name
 - [ ] Working hours and time zone for the contact page
-- [ ] Assessment scoring and recommendation rules (section 4)
-- [ ] ROI calculator: approve "recovery share" as a visitor-set slider with no default claim
