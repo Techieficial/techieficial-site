@@ -4,6 +4,7 @@
  * upgrade credit) are left out until the owner confirms them; they are listed in content/_missing.md.
  */
 import type { OfferSlug } from "./pricing";
+import { bookedJobsTiers, formatUsd } from "./pricing";
 
 export type ProductBlock = { title: string; items?: { title?: string; body: string }[]; text?: string };
 
@@ -12,7 +13,7 @@ export type ProductPage = {
   seo: { title: string; description: string };
   h1: string;
   sub: string;
-  /** Lines under the price, e.g. "3-month minimum." */
+  /** Lines under the price, e.g. "Month to month." */
   priceNotes: string[];
   whoFor?: string;
   whatYouGet: { title?: string; body: string }[];
@@ -50,7 +51,7 @@ export const productPages: ProductPage[] = [
     },
     h1: "Hire a full front office that never misses a lead.",
     sub: "Four AI employees answer every call, reply to new leads within minutes, follow up until they book and collect reviews after every job. Built on your CRM, trained on your business, managed every month.",
-    priceNotes: ["3-month minimum.", "Phone, SMS and email usage billed at cost."],
+    priceNotes: ["Month to month.", "Phone, SMS and email usage billed at cost."],
     whoFor: "Service businesses that get leads every day and lose some to missed calls, slow replies or no follow-up. Especially home services and trades.",
     whatYouGet: [
       { title: "AI Receptionist", body: "24/7 call answering, triage (emergency, quote, existing customer), booking for up to 2 staff calendars, call summaries, transfers." },
@@ -69,23 +70,35 @@ export const productPages: ProductPage[] = [
     ],
   },
   {
-    slug: "ai-growth-team",
+    slug: "booked-jobs-engine",
     seo: {
-      title: "AI Growth Team: More Leads, All Handled | Techieficial",
-      description: "Everything in the AI Front Office, plus paid ads, AI video creatives and a custom AI agent for your back office.",
+      title: "Booked Jobs Engine: Meta Ads + AI Agents | Techieficial",
+      description: "We run your Meta ads, and your AI agents reply to new leads, follow up, sort out who is ready and book the job. You only hear about the hot ones.",
     },
-    h1: "More leads in, every lead handled.",
-    sub: "Everything in the AI Front Office, plus paid ads, AI video creatives and a custom AI agent for your back office.",
-    priceNotes: ["Ad spend is paid directly by you.", "3-month minimum.", "Phone, SMS and email usage billed at cost."],
+    h1: "More leads in. Only the hot ones reach you.",
+    sub: "We run your Meta ads. Your AI agents reply to new leads within minutes, follow up, sort out who is ready to buy and book the job into your calendar. You only hear about the hot ones.",
+    priceNotes: ["Ad spend is paid by you, straight to Meta.", "Month to month.", "Phone, SMS and email usage billed at cost."],
+    whoFor: "Service businesses that can take on more work but don't have a steady flow of leads, with an average job of $250 or more. Already getting plenty of leads? Start with the AI Front Office or a single AI agent, and add ads later.",
     whatYouGet: [
-      { title: "Everything in the AI Front Office", body: "All 4 AI employees, your CRM set up and team onboarding." },
-      { title: "Paid ads setup", body: "Meta (Google optional), tracking, lead forms connected straight to your CRM, one landing page." },
-      { title: "Launch creatives", body: "8 AI video ads and 6 static ads." },
-      { title: "1 custom back-office AI agent", body: "Scoped with you, for example quote drafting, scheduling or weekly reporting." },
-      { title: "2 team training workshops", body: "So your people work well alongside the AI team." },
+      { title: "Meta lead ads", body: "A lead-form campaign and a retargeting audience on Facebook and Instagram, up to 4 new ad variations a month made from your own photos and clips, checked and improved every week." },
+      { title: "Lead Follow-Up Agent", body: "Replies to new ad leads by text and email within minutes, answers questions and keeps following up until they book." },
+      { title: "Lead sorting", body: "Every lead is scored on fit, urgency, job size and interest. Hot leads reach you straight away with a short summary. The rest are followed up for you." },
+      { title: "Follow-up and nurture", body: "Quote follow-up, no-show recovery and a longer nurture for leads who are not ready yet, so nobody is dropped." },
+      { title: "Booking", body: "The AI books the estimate or appointment into your calendar. You or your team do the visit and close the job." },
+      { title: "Your CRM and a monthly report", body: "Pipeline, calendar and mobile app, plus a monthly report with ad spend, cost per lead and appointments booked." },
     ],
-    timeline: "Live in about 30 days.",
-    monthlyCovers: "Ads management up to an agreed spend, 8 new AI video creatives a month, creative testing, fortnightly strategy calls, and a full-funnel report from ad spend to booked revenue.",
+    timeline: "Live in about 2 to 3 weeks after we have your answers and access to your ad account.",
+    monthlyCovers: "Weekly ad checks and changes, new ad variations, tuning of your AI agent, lead sorting and nurture kept running, a monthly report and a monthly review call.",
+    extra: [
+      { title: "Two plans", items: bookedJobsTiers.map((tier) => ({ title: `${tier.name}: ${formatUsd(tier.setup)} setup + ${formatUsd(tier.monthly)}/mo`, body: tier.includes })) },
+      { title: "Not included", text: "Ad spend (paid by you to Meta), video shoots, Google Ads and organic social media management." },
+    ],
+    faqs: [
+      { q: "Do you guarantee a number of leads?", a: "No. Results depend on your offer, area and season. We promise the work: ads live, your AI agent live, changes every week and a clear monthly report." },
+      { q: "Who owns the ad account?", a: "You do. You pay Meta directly from your own ad account and give us partner access." },
+      { q: "I already get leads. Do I need this?", a: "No. Start with the AI Front Office or a single AI agent. You can add Meta ads to any AI agent plan later for {adsAddOnMonthly}/mo plus a {adsAddOnSetup} setup." },
+      { q: "Can you close the deal for me?", a: "Your AI agent books the estimate or appointment into your calendar. You or your team do the visit and close the job." },
+    ],
   },
   {
     slug: "ai-receptionist-starter",
@@ -109,6 +122,32 @@ export const productPages: ProductPage[] = [
     ],
     timeline: "Live in 7 to 10 business days.",
     monthlyCovers: "CRM hosting and AI plan, weekly review of call transcripts, up to 5 script or knowledge-base updates a month, a monthly report, support within 1 business day.",
+  },
+  {
+    slug: "crm-audit-and-fix",
+    seo: {
+      title: "CRM Audit and Fix: Clean Up a Messy CRM | Techieficial",
+      description: "A 20-point check of your CRM, a report ranked by impact, a walkthrough call and up to 5 fixes done for you. Ready in 3 to 5 business days.",
+    },
+    h1: "Find what's broken in your CRM. Then fix the worst of it.",
+    sub: "Automations fail quietly, forms break, messages stop sending and nobody notices. We check your whole CRM, show you what is costing you leads and money, and fix the top problems for you.",
+    priceNotes: ["One-time. 1 CRM account.", "Counts toward a Launch Build or the first month of a Care Plan booked within 30 days."],
+    whoFor: "Businesses on our CRM whose account was built by different people over time, where automations, forms or messages may not be doing what everyone thinks they do.",
+    whatYouGet: [
+      { title: "A 20-point check", body: "Lead capture, follow-up, workflows, pipelines, contact data, calendars, email and text sending, phone and AI settings, reviews, reporting, users and connected tools." },
+      { title: "A written report", body: "A health score and every problem found, ranked by impact, with the time each fix takes and whether you can do it yourself." },
+      { title: "A walkthrough", body: "A recorded walkthrough of your account and a 30-minute call to agree which problems we fix first." },
+      { title: "Up to 5 fixes, done for you", body: "Up to 5 problems you approve, 3 hours in total, fixed inside what you already have. Each fix is one broken or wrongly set-up item, such as a workflow that isn't firing, a form saving to the wrong fields or a calendar that double books." },
+    ],
+    timeline: "Ready in 3 to 5 business days after you give us admin access.",
+    extra: [
+      { title: "Not included", text: "New workflows, funnels, pipelines or websites built from scratch, text registration and email domain setup, connecting outside tools, moving data from another CRM, large data clean-ups and AI agent builds. We quote these in your report." },
+    ],
+    faqs: [
+      { q: "What if a fix takes longer?", a: "A fix that needs more than about 45 minutes is quoted separately and doesn't count toward your 5. Anything we don't get to goes into your action plan with a price." },
+      { q: "What do you need from me?", a: "Admin access to your CRM within 2 business days, and 30 minutes for the walkthrough call." },
+      { q: "Which CRM do you audit?", a: "Accounts on the CRM we build with. If you use something else, book a call and we'll tell you honestly whether we can help." },
+    ],
   },
   {
     slug: "crm-workspace",

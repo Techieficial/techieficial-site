@@ -164,9 +164,9 @@ test("Team Builder recommends an offer by the v3 rules and passes the choices to
   await expect(builder.getByRole("heading", { name: /Recommended for you: AI Receptionist Starter/ })).toBeVisible();
   await expect(builder.getByText("Checkout opens soon")).toBeVisible();
   await builder.getByRole("button", { name: "Start again" }).click();
-  // Not enough leads: AI Growth Team.
+  // Not enough leads: Booked Jobs Engine.
   await run(["Not enough leads"]);
-  await expect(builder.getByRole("heading", { name: /Recommended for you: AI Growth Team/ })).toBeVisible();
+  await expect(builder.getByRole("heading", { name: /Recommended for you: Booked Jobs Engine/ })).toBeVisible();
   await builder.getByRole("button", { name: "Start again" }).click();
   // Two problems: AI Front Office, booked through a strategy call.
   await run(["Missed calls", "No follow-up"]);

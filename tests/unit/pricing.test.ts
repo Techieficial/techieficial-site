@@ -11,7 +11,7 @@ describe("pricing helpers", () => {
   it("recommends an offer from the problems picked", () => {
     expect(recommendOffer(["missed-calls"]).slug).toBe("ai-receptionist-starter");
     expect(recommendOffer(["missed-calls", "reviews"]).slug).toBe("ai-front-office");
-    expect(recommendOffer(["leads"]).slug).toBe("ai-growth-team");
+    expect(recommendOffer(["leads"]).slug).toBe("booked-jobs-engine");
   });
   it("fills price tokens and leaves no braces behind", () => {
     for (const o of offers) expect(fillPrices("{ownCrmMonthly}{quickStart}", o)).not.toMatch(/[{}]/);

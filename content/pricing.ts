@@ -11,10 +11,11 @@ export const pricesFinal = false;
 export const usageNote = "Phone, SMS and email usage billed at cost.";
 
 export type OfferSlug =
-  | "ai-growth-team"
+  | "booked-jobs-engine"
   | "ai-front-office"
   | "ai-receptionist-starter"
   | "crm-workspace"
+  | "crm-audit-and-fix"
   | "missed-call-text-back"
   | "ai-receptionist-playbook";
 
@@ -57,20 +58,19 @@ export type Offer = {
 
 export const offers: Offer[] = [
   {
-    slug: "ai-growth-team",
-    name: "AI Growth Team",
-    tagline: "The AI team plus ads and AI video to fill it with leads.",
+    slug: "booked-jobs-engine",
+    name: "Booked Jobs Engine",
+    tagline: "Meta ads plus AI agents that turn new leads into booked jobs.",
     bestFor: "Businesses that need more leads, not just better handling",
-    setup: 7500,
-    monthly: 2500,
+    setup: 1497,
+    monthly: 997,
     from: true,
-    monthlyNote: "plus ad spend",
-    minimumTerm: "3-month minimum",
+    monthlyNote: "plus ad spend, paid to Meta",
     path: "call",
     draft: true,
-    includes: ["Everything in AI Front Office", "Paid ads setup and management", "AI video and static ad creatives", "1 custom back-office AI agent", "2 team training workshops"],
+    includes: ["Meta lead ads, run and improved every week", "Lead Follow-Up Agent replies to new leads within minutes", "Leads sorted so only the hot ones reach you", "Follow-up and nurture until they book", "Add the AI Receptionist or Responder Agent in Engine 2"],
     replaces: "dominate",
-    services: ["ai-agents", "marketing-automation", "paid-ads", "ai-video", "training"],
+    services: ["paid-ads", "ai-agents", "marketing-automation"],
   },
   {
     slug: "ai-front-office",
@@ -79,7 +79,6 @@ export const offers: Offer[] = [
     bestFor: "Every lead answered, followed up and booked",
     setup: 3500,
     monthly: 1297,
-    minimumTerm: "3-month minimum",
     ownCrmMonthly: 997,
     path: "call",
     popular: true,
@@ -102,6 +101,18 @@ export const offers: Offer[] = [
     includes: ["1 AI Receptionist trained on your business", "Answers, books and transfers urgent calls", "Missed-call text-back", "Instant call summaries", "Live in 7 to 10 business days"],
     replaces: "capture",
     services: ["ai-agents", "marketing-automation"],
+  },
+  {
+    slug: "crm-audit-and-fix",
+    name: "CRM Audit and Fix",
+    tagline: "Find what's broken in your CRM, and fix the worst of it.",
+    bestFor: "A CRM that has become a mess",
+    oneTime: 397,
+    path: "checkout",
+    checkoutLabel: "Buy now",
+    draft: true,
+    includes: ["20-point check of your CRM", "Written report ranked by impact", "Recorded walkthrough and a 30-minute call", "Up to 5 fixes you approve (3 hours in total)", "Ready in 3 to 5 business days"],
+    services: ["marketing-automation"],
   },
   {
     slug: "crm-workspace",
@@ -147,8 +158,17 @@ export const offers: Offer[] = [
 
 export const offerBySlug = (slug: OfferSlug) => offers.find((o) => o.slug === slug)!;
 
+/** The two Booked Jobs Engine plans (DRAFT, offer design Dec 3, 2026). Engine 1 is the "from" price above. */
+export const bookedJobsTiers = [
+  { name: "Booked Jobs Engine 1", setup: 1497, monthly: 997, includes: "Meta lead ads, the Lead Follow-Up Agent, lead scoring with Hot-lead alerts, follow-up and nurture, your CRM workspace and a monthly report." },
+  { name: "Booked Jobs Engine 2", setup: 1997, monthly: 1497, includes: "Everything in Engine 1, plus one more AI agent: the AI Receptionist (answers and books your calls) or the Responder Agent (answers website chat, Facebook and Instagram messages)." },
+];
+
+/** Meta ads for clients who already have an AI agent plan (DRAFT). */
+export const adsAddOn = { setup: 497, monthly: 597 };
+
 /** The 3 offers previewed on the homepage and hub pages. */
-export const featuredOffers = (["ai-receptionist-starter", "ai-front-office", "ai-growth-team"] as const).map(offerBySlug);
+export const featuredOffers = (["ai-receptionist-starter", "booked-jobs-engine", "ai-front-office"] as const).map(offerBySlug);
 
 /** Maps an old package key (still in service and industry content) to the offer that replaced it. */
 export const offerForPackage = (key: string) => offers.find((o) => o.replaces === key);
@@ -159,6 +179,7 @@ export const addOns: AddOn[] = [
   { name: "Extra AI employee (for example an outbound caller)", setup: 750, monthly: 197, usage: true, draft: true },
   { name: "Extra location or calendar", setup: 497, monthly: 197, draft: true },
   { name: "Spanish-language line", setup: 497, draft: true },
+  { name: "Meta ads management (for any AI agent plan, plus ad spend)", setup: adsAddOn.setup, monthly: adsAddOn.monthly, draft: true },
   { name: "Database reactivation campaign (one-time)", oneTime: 997, draft: true },
   { name: "AI video pack (5 videos)", oneTime: 497, draft: true },
   { name: "Team AI workshop (90 minutes)", oneTime: 497, draft: true },
@@ -185,7 +206,11 @@ export const pricingFaqs = [
   },
   {
     q: "Is there a contract?",
-    a: "The AI Front Office and AI Growth Team have a 3-month minimum. The others are month to month.",
+    a: "Every plan is month to month. Cancel with 30 days' notice. The setup fee pays for the build and is not refunded once your kickoff call has taken place.",
+  },
+  {
+    q: "Who pays for the ads?",
+    a: "You do, straight to Meta from your own ad account. We never hold your ad budget. Our fee covers running and improving the ads and the AI agents that answer the leads.",
   },
   {
     q: "Do you work with businesses outside the US?",
@@ -196,12 +221,12 @@ export const pricingFaqs = [
 /* ---------- Team Builder ---------- */
 
 /**
- * Team Builder rules (docs/SITE_CONTENT_V3.md 2.4): "Not enough leads" points to the AI Growth Team;
+ * Team Builder rules (docs/SITE_CONTENT_V3.md 2.4, changed Dec 3, 2026): "Not enough leads" points to the Booked Jobs Engine;
  * only missed calls points to the AI Receptionist Starter; anything else (2 or more problems, or one
  * problem only the full team solves) points to the AI Front Office.
  */
 export function recommendOffer(problems: string[]): Offer {
-  if (problems.includes("leads")) return offerBySlug("ai-growth-team");
+  if (problems.includes("leads")) return offerBySlug("booked-jobs-engine");
   if (problems.length === 1 && problems[0] === "missed-calls") return offerBySlug("ai-receptionist-starter");
   return offerBySlug("ai-front-office");
 }
@@ -221,7 +246,9 @@ export function priceParts(o: { setup?: number; monthly?: number; oneTime?: numb
 export function fillPrices(text: string, o: Offer) {
   return text
     .replace("{ownCrmMonthly}", o.ownCrmMonthly !== undefined ? formatUsd(o.ownCrmMonthly) : "")
-    .replace("{quickStart}", o.quickStart !== undefined ? formatUsd(o.quickStart) : "");
+    .replace("{quickStart}", o.quickStart !== undefined ? formatUsd(o.quickStart) : "")
+    .replace("{adsAddOnMonthly}", formatUsd(adsAddOn.monthly))
+    .replace("{adsAddOnSetup}", formatUsd(adsAddOn.setup));
 }
 
 /** Price line for each add-on service page (docs/SITE_CONTENT_V3.md 2.9). Prices come from addOns above. */
@@ -231,11 +258,11 @@ export function servicePriceLine(slug: ServiceSlug): string | undefined {
   const workshop = addOn("Team AI workshop");
   switch (slug) {
     case "paid-ads":
-      return "Included in the AI Growth Team.";
+      return `In the Booked Jobs Engine from ${formatUsd(bookedJobsTiers[0].setup)} setup + ${formatUsd(bookedJobsTiers[0].monthly)}/mo, or ${formatUsd(adsAddOn.monthly)}/mo as an add-on to any AI agent plan. Ad spend is paid to Meta.`;
     case "ai-video":
       return pack?.oneTime !== undefined ? `Add-on: 5-video pack, ${formatUsd(pack.oneTime)}.` : undefined;
     case "marketing-automation":
-      return "Custom CRM builds are priced by quote.";
+      return "CRM Audit and Fix, $397. Custom CRM builds are priced by quote.";
     case "training":
       return workshop?.oneTime !== undefined ? `90-minute workshop, ${formatUsd(workshop.oneTime)}. Corporate programs by quote.` : undefined;
     default:

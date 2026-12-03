@@ -42,7 +42,7 @@ Supplied on Nov 24, 2026 (docs/CRM_SETUP.md): business emails (hello@, support@)
 
 ## Pricing
 
-- [ ] **Confirm or change the offer prices** in `content/pricing.ts` (AI Front Office $3,500 + $1,297/mo, AI Growth Team from $7,500 + $2,500/mo, AI Receptionist Starter $1,497 + $497/mo, CRM Workspace $197/mo, Missed-Call Text-Back $297, Playbook $97). Price schema stays off until you confirm (`pricesFinal`).
+- [ ] **Confirm or change the offer prices** in `content/pricing.ts` (AI Front Office $3,500 + $1,297/mo, Booked Jobs Engine $1,497 + $997/mo (Engine 2 $1,997 + $1,497/mo, Meta ads add-on $497 + $597/mo), AI Receptionist Starter $1,497 + $497/mo, CRM Workspace $197/mo, Missed-Call Text-Back $297, Playbook $97). Price schema stays off until you confirm (`pricesFinal`).
 - [x] Add-on prices: supplied in docs/SITE_CONTENT_V3.md (DRAFT). They appear on /offers in Phase 4.
 
 ## Legal
@@ -63,7 +63,7 @@ Supplied on Nov 24, 2026 (docs/CRM_SETUP.md): business emails (hello@, support@)
 - [ ] **Homepage stat** from Nextiva (vendor blog): approve or replace. Not used; the problem section uses the 411 Locals and Harvard Business Review stats instead.
 - [ ] **Experience line** on the home services page ("We've built CRM and lead systems for builders and HVAC businesses"). Not shown.
 - [ ] **Customer data FAQ** ("Is my customer data safe?"): confirm against the privacy policy. Not shown.
-- [ ] **Paid ads standalone price** (or "quote"). The page says "Included in the AI Growth Team".
+- [x] **Paid ads price**: Booked Jobs Engine and the Meta ads add-on (Dec 3, 2026, DRAFT).
 - [ ] **Kickoff call calendar link** for the purchase thank-you page.
 - [ ] **CRM payment links: success URL.** Point each one at https://techieficial.com/thank-you/purchase.
 - [ ] **Playbook download files** for each niche.

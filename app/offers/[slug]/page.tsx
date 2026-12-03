@@ -160,11 +160,18 @@ export default async function ProductPage({ params }: PageProps<"/offers/[slug]"
                 </h2>
                 {e.text && <p className="mt-4 leading-relaxed text-muted">{e.text}</p>}
                 {e.items && (
-                  <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                  <ul className={`mt-4 grid gap-2 sm:grid-cols-2 ${e.items.some((it) => it.title) ? "gap-4" : "lg:grid-cols-3"}`}>
                     {e.items.map((it) => (
                       <li key={it.body} className="flex gap-2.5">
                         <CheckIcon weight="bold" aria-hidden className="mt-1 size-4 shrink-0 text-accent-text" />
-                        {it.body}
+                        {it.title ? (
+                          <span>
+                            <span className="block font-semibold">{it.title}</span>{" "}
+                            <span className="mt-1 block text-muted">{it.body}</span>
+                          </span>
+                        ) : (
+                          it.body
+                        )}
                       </li>
                     ))}
                   </ul>
