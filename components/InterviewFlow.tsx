@@ -37,8 +37,12 @@ function calendarUrl(c?: Contact) {
  * Interview the AI team (/demo): details, talk to the AI, a few questions, then the calendar (qualified)
  * or a thank-you (nurtured). Steps change in place, so the browser Back button still leaves the page.
  */
-export function InterviewFlow({ selection }: { selection?: Record<string, string> }) {
+/** Choices made elsewhere on the site (an offer, the team builder) that come in on the URL. */
+const selectionKeys = ["package", "service", "services", "size", "goal", "crm"] as const;
+
+export function InterviewFlow() {
   const [state, setState] = useState<State>({ step: 0 });
+  const [selection, setSelection] = useState<Record<string, string>>();
   const [backHref, setBackHref] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
@@ -51,6 +55,14 @@ export function InterviewFlow({ selection }: { selection?: Record<string, string
       // eslint-disable-next-line react-hooks/set-state-in-effect
       if (saved) setState(JSON.parse(saved) as State);
     } catch {}
+    // Read on the client so the page itself stays static and the form renders with it (no layout jump).
+    const params = new URLSearchParams(location.search);
+    const picked: Record<string, string> = {};
+    for (const k of selectionKeys) {
+      const v = params.get(k)?.slice(0, 300);
+      if (v) picked[k] = v;
+    }
+    if (Object.keys(picked).length) setSelection(picked);
     try {
       const ref = document.referrer ? new URL(document.referrer) : null;
       setBackHref(Boolean(ref && ref.origin === location.origin && ref.pathname !== location.pathname && history.length > 1));

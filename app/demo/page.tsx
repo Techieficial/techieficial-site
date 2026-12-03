@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { demoPage } from "@/content/pages";
 import { interviewPage } from "@/content/interview";
 import { gallery, galleryCategories } from "@/content/gallery";
@@ -6,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/blocks";
 import { Gallery } from "@/components/VideoTile";
 import { Container, Section, SectionHeader } from "@/components/ui";
-import { InterviewWithSelection } from "./InterviewWithSelection";
+import { InterviewFlow } from "@/components/InterviewFlow";
 
 export const metadata = pageMetadata({ ...interviewPage.seo, path: "/demo" });
 
@@ -20,9 +19,7 @@ export default function DemoPage() {
       <PageHero title={interviewPage.title} intro={interviewPage.intro} crumbs={[{ name: "Demo Lab", path: "/demo" }]} />
       <section className="pb-24" aria-label={interviewPage.stepsLabel}>
         <Container>
-          <Suspense>
-            <InterviewWithSelection />
-          </Suspense>
+          <InterviewFlow />
         </Container>
       </section>
       {gallery.length > 0 && (
