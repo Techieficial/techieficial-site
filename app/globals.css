@@ -220,36 +220,30 @@ details > summary::-webkit-details-marker {
   }
 }
 
-/* ---------- Page system: section rhythm, grid layer, glows (design/page-system) ---------- */
+/* Section rhythm (Page System v4): a hairline between neighbouring sections and a raised tone that
+   stays visible in dark mode, so sections never run into each other. */
+main > .section + .section:not(.section-raised),
+main > .section-raised + .section {
+  border-top: 1px solid var(--rule);
+}
+.section-raised {
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
 
-/* Theme-aware helpers. Dark values follow the brand (bg #0A0B14, surface #12131F); light values keep
-   the same intent with enough contrast on white. */
+/* ---------- Grid layer, footer glow, button glow (design/page-system) ---------- */
+
+/* Grid line colour: white hairlines in dark mode, violet on light backgrounds. */
 :root {
-  --section-line: rgba(11, 12, 20, 0.08);
   --grid-line: rgba(109, 74, 255, 0.08);
-  /* Cyan text: the brand cyan in dark mode, a deeper cyan on light backgrounds (AA on white). */
-  --cyan-text: #0e7490;
-  --cyan-tick: #0e7490;
 }
 :root[data-theme="dark"] {
-  --section-line: rgba(255, 255, 255, 0.06);
   --grid-line: rgba(255, 255, 255, 0.045);
-  --cyan-text: #22d3ee;
-  --cyan-tick: #22d3ee;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --section-line: rgba(255, 255, 255, 0.06);
     --grid-line: rgba(255, 255, 255, 0.045);
-    --cyan-text: #22d3ee;
-    --cyan-tick: #22d3ee;
   }
-}
-
-/* Section rhythm: plain bg, grid, surface. A hairline between neighbouring sections so they never run
-   into each other. */
-main > section + section {
-  border-top: 0.5px solid var(--section-line);
 }
 
 /* Grid background on its own layer, so the section's content is never masked. */
@@ -274,11 +268,6 @@ main > section + section {
 /* For a light section (bg #F4F3F8) in either theme. */
 .bg-grid-light {
   --grid-line: rgba(109, 74, 255, 0.08);
-}
-
-/* Section header eyebrow. */
-.eyebrow {
-  color: var(--cyan-text);
 }
 
 /* Footer glow orbs. */
@@ -334,20 +323,6 @@ main > section + section {
   box-shadow: 0 0 24px rgba(255, 255, 255, 0.35);
 }
 
-/* Checklist reveal: items slide in once the list is in view (Checklist adds .in). */
-.reveal-list.armed > li {
-  opacity: 0;
-  transform: translateX(14px);
-  transition:
-    opacity 0.5s ease,
-    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: calc(var(--i, 0) * 0.18s + 0.1s);
-}
-.reveal-list.armed.in > li {
-  opacity: 1;
-  transform: none;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .footer-orb-a {
     animation: drift 16s ease-in-out infinite alternate;
@@ -365,12 +340,6 @@ main > section + section {
   /* The homepage hero pop-up stays as it is. */
   #top .btn-pulse {
     animation: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .reveal-list.armed > li {
-    opacity: 1;
-    transform: none;
   }
 }
 

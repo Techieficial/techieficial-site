@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CheckIcon } from "@phosphor-icons/react/dist/ssr";
 import { isPreviewBuild, siteConfig, telHref } from "@/site.config";
-import { offersPage, productBySlug, productPages, type ProductPage } from "@/content/offers";
-import { pricingPage, ui } from "@/content/pages";
+import { offersPage, productBySlug, productPages } from "@/content/offers";
+import { pricingPage } from "@/content/pages";
 import { fillPrices, formatUsd, offerBySlug, priceParts, pricesFinal } from "@/content/pricing";
 import { pageMetadata, serviceLd } from "@/lib/seo";
 import { CTABand, FAQAccordion, PageHero } from "@/components/blocks";
 import { JsonLd } from "@/components/JsonLd";
-import { Button, buttonClass, Section } from "@/components/ui";
-import { ModuleCard, type ModuleRow } from "@/components/ui/ModuleCard";
+import { Button, buttonClass, Section, SectionHeader } from "@/components/ui";
 
 export const dynamicParams = false;
 
@@ -20,23 +20,6 @@ export async function generateMetadata({ params }: PageProps<"/offers/[slug]">):
   const p = productBySlug((await params).slug);
   if (!p) return {};
   return pageMetadata({ ...p.seo, path: `/offers/${p.slug}` });
-}
-
-/**
- * Maps the existing "What you get", timeline, monthly and extra blocks into numbered module rows.
- * Text is used as written. Titled items become one row each; a plain list becomes one checklist row.
- */
-function moduleRows(p: ProductPage, offerName: string): ModuleRow[] {
-  const t = offersPage.product;
-  const demo = { href: "/demo", label: ui.seeHowItWorks };
-  const titled = p.whatYouGet.some((w) => w.title);
-  const rows: ModuleRow[] = titled
-    ? p.whatYouGet.map((w) => ({ title: w.title ?? w.body, description: w.title ? w.body : undefined }))
-    : [{ title: offerName, checklist: p.whatYouGet.map((w) => w.body), link: demo }];
-  if (p.timeline) rows.push({ title: t.timelineTitle, description: p.timeline });
-  if (p.monthlyCovers) rows.push({ title: t.monthlyTitle, description: p.monthlyCovers });
-  for (const e of p.extra ?? []) rows.push({ title: e.title, description: e.text, checklist: e.items?.map((i) => i.body) });
-  return rows;
 }
 
 /** Product page template (docs/SITE_CONTENT_V3.md 2.5). Empty sections are left out. */
@@ -132,9 +115,62 @@ export default async function ProductPage({ params }: PageProps<"/offers/[slug]"
         </Section>
       )}
 
-      <Section tone="grid" labelledBy="get-title">
-        <ModuleCard titleId="get-title" eyebrow={offersPage.ladderTitle} title={t.getTitle} rows={moduleRows(p, o.name)} />
+      <Section tone="raised" className="bg-grid" labelledBy="get-title">
+        <SectionHeader id="get-title" title={t.getTitle} />
+        <ul className={`grid gap-4 ${p.whatYouGet.some((w) => w.title) ? "md:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3"}`}>
+          {p.whatYouGet.map((w) => (
+            <li key={w.title ?? w.body} className="flex gap-3 rounded-2xl border border-rule bg-bg p-5">
+              <CheckIcon weight="bold" aria-hidden className="mt-1 size-5 shrink-0 text-accent-text" />
+              <span>
+                {w.title && <span className="block font-semibold">{w.title}</span>}
+                {w.title && " "}
+                <span className={w.title ? "mt-1 block text-muted" : ""}>{w.body}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
       </Section>
+
+      {(p.timeline || p.monthlyCovers || p.extra) && (
+        <Section labelledBy={p.timeline ? "timeline-title" : p.monthlyCovers ? "monthly-title" : "extra-title-0"}>
+          <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+            {p.timeline && (
+              <div>
+                <h2 id="timeline-title" className="text-[length:var(--text-h3)] font-bold md:text-3xl">
+                  {t.timelineTitle}
+                </h2>
+                <p className="mt-4 leading-relaxed text-muted">{p.timeline}</p>
+              </div>
+            )}
+            {p.monthlyCovers && (
+              <div>
+                <h2 id="monthly-title" className="text-[length:var(--text-h3)] font-bold md:text-3xl">
+                  {t.monthlyTitle}
+                </h2>
+                <p className="mt-4 leading-relaxed text-muted">{p.monthlyCovers}</p>
+              </div>
+            )}
+            {p.extra?.map((e, i) => (
+              <div key={e.title} className={e.items ? "lg:col-span-2" : ""}>
+                <h2 id={`extra-title-${i}`} className="text-[length:var(--text-h3)] font-bold md:text-3xl">
+                  {e.title}
+                </h2>
+                {e.text && <p className="mt-4 leading-relaxed text-muted">{e.text}</p>}
+                {e.items && (
+                  <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                    {e.items.map((it) => (
+                      <li key={it.body} className="flex gap-2.5">
+                        <CheckIcon weight="bold" aria-hidden className="mt-1 size-4 shrink-0 text-accent-text" />
+                        {it.body}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </div>
+        </Section>
+      )}
 
       {p.faqs && (
         <Section tone="raised" labelledBy="ofaq-title">

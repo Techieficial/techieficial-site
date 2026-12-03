@@ -89,32 +89,23 @@ export function Section({
   id?: string;
   children: ReactNode;
   className?: string;
-  /** Page rhythm: default (plain bg), grid (bg with the grid layer), raised (surface). */
-  tone?: "default" | "grid" | "raised";
+  tone?: "default" | "raised";
   labelledBy?: string;
 }) {
-  const toneClass = tone === "raised" ? "section-raised bg-surface" : tone === "grid" ? "section-grid bg-grid" : "";
   return (
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={`section py-20 md:py-28 ${toneClass} ${className}`}
+      className={`section py-20 md:py-28 ${tone === "raised" ? "section-raised bg-surface" : ""} ${className}`}
     >
       <Container>{children}</Container>
     </section>
   );
 }
 
-/** Small cyan label above a heading. */
-export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <p className={`eyebrow text-sm font-semibold uppercase tracking-[0.14em] ${className}`}>{children}</p>;
-}
-
-/** One section header on every page: optional cyan eyebrow, bold H2, short intro, 640px wide, left aligned. */
 export function SectionHeader({
   title,
   intro,
-  eyebrow,
   id,
   align = "left",
   as: Tag = "h2",
@@ -122,7 +113,6 @@ export function SectionHeader({
 }: {
   title: ReactNode;
   intro?: ReactNode;
-  eyebrow?: ReactNode;
   id?: string;
   align?: "left" | "center";
   as?: "h1" | "h2";
@@ -131,15 +121,14 @@ export function SectionHeader({
   const centered = align === "center";
   return (
     <div className={`mb-12 flex flex-col gap-6 md:mb-16 ${centered ? "items-center text-center" : "md:flex-row md:items-end md:justify-between"}`}>
-      <div className="max-w-[640px]">
-        {eyebrow && <Eyebrow className="mb-3">{eyebrow}</Eyebrow>}
+      <div className={centered ? "max-w-3xl" : "max-w-3xl"}>
         <Tag
           id={id}
           className={`${Tag === "h1" ? "text-[length:var(--text-h1)]" : "text-[length:var(--text-h2)]"} font-bold leading-[1.05] tracking-[-0.03em]`}
         >
           {title}
         </Tag>
-        {intro && <p className="mt-4 max-w-[640px] text-[length:var(--text-lead)] leading-relaxed text-muted">{intro}</p>}
+        {intro && <p className="mt-5 max-w-[60ch] text-[length:var(--text-lead)] leading-relaxed text-muted">{intro}</p>}
       </div>
       {action}
     </div>

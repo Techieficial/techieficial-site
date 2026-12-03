@@ -441,7 +441,6 @@ export const ui = {
   relatedServices: "Related services",
   relatedIndustries: "Industries we build this for",
   workflowTitle: "How the system works",
-  seeHowItWorks: "See how it works",
   recommendedTitle: "Recommended package",
   servicesForTitle: "Services for",
   published: "Published",
