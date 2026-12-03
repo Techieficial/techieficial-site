@@ -7,12 +7,13 @@ type Size = "md" | "lg";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-electric text-on-accent shadow-[0_10px_30px_-14px_var(--glow)] hover:shadow-[0_14px_36px_-14px_var(--glow)]",
-  secondary: "border border-rule bg-surface/60 text-ink hover:border-accent-hover hover:bg-surface-2",
+    "btn-pulse bg-electric text-on-accent shadow-[0_10px_30px_-14px_var(--glow)] hover:shadow-[0_14px_36px_-14px_var(--glow)]",
+  secondary: "btn-glow border border-rule bg-surface/60 text-ink hover:border-accent-hover hover:bg-surface-2",
   ghost: "text-ink hover:text-accent-text",
   /* On a solid accent block. */
-  inverse: "bg-on-accent text-accent-hover shadow-[0_10px_30px_-14px_var(--shadow)] hover:bg-on-accent/90",
-  inverseOutline: "border border-on-accent/45 text-on-accent hover:bg-on-accent/10",
+  /* On a solid accent block: the pulse ring is white so it shows on violet. */
+  inverse: "btn-pulse btn-pulse-inverse bg-on-accent text-accent-hover shadow-[0_10px_30px_-14px_var(--shadow)] hover:bg-on-accent/90",
+  inverseOutline: "btn-glow btn-glow-inverse border border-on-accent/45 text-on-accent hover:bg-on-accent/10",
 };
 
 /* The trailing arrow sits in its own circle, flush with the button's inner edge. */

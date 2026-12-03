@@ -155,7 +155,7 @@ export default async function ProductPage({ params }: PageProps<"/offers/[slug]"
 
       {endings && <Endings endings={endings} />}
 
-      <section aria-labelledby="get-title" className={`border-y border-rule bg-surface ${sectionPad}`}>
+      <section aria-labelledby="get-title" className={`bg-grid border-y border-rule bg-surface ${sectionPad}`}>
         <Container>
           {members.length > 0 ? (
             <>

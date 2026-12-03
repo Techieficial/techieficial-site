@@ -160,7 +160,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
         </section>
       )}
 
-      <section aria-labelledby="team-title" className={`border-y border-rule bg-surface ${pad}`}>
+      <section aria-labelledby="team-title" className={`bg-grid border-y border-rule bg-surface ${pad}`}>
         <Container>
           <Head id="team-title" title={ui.industryTeamTitle} intro={ui.industryTeamIntro} />
           <ul className="mt-12 grid gap-4 md:grid-cols-2">

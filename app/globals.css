@@ -231,6 +231,84 @@ main > .section-raised + .section {
   border-bottom: 1px solid var(--rule);
 }
 
+/* ---------- Grid layer and button glow (design/page-system) ---------- */
+
+/* Grid line colour: white hairlines in dark mode, violet on light backgrounds. */
+:root {
+  --grid-line: rgba(109, 74, 255, 0.08);
+}
+:root[data-theme="dark"] {
+  --grid-line: rgba(255, 255, 255, 0.045);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --grid-line: rgba(255, 255, 255, 0.045);
+  }
+}
+
+/* Grid background on its own layer, so the section's content is never masked. */
+.bg-grid {
+  position: relative;
+  isolation: isolate;
+}
+.bg-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 120px 120px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
+}
+/* For a light section (bg #F4F3F8) in either theme. */
+.bg-grid-light {
+  --grid-line: rgba(109, 74, 255, 0.08);
+}
+
+/* Button glow. Keyframes are named btn-pulse, not "pulse", so Tailwind's animate-pulse (hero demo) is untouched.
+   Primary pulses until hover or focus; outline buttons glow on hover. */
+@keyframes btn-pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--pulse-ring, rgba(109, 74, 255, 0.6));
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 16px var(--pulse-fade, rgba(109, 74, 255, 0));
+  }
+}
+.btn-pulse-inverse {
+  --pulse-ring: rgba(255, 255, 255, 0.5);
+  --pulse-fade: rgba(255, 255, 255, 0);
+}
+.btn-glow {
+  transition: box-shadow 0.25s ease, background-color 0.3s, border-color 0.3s, color 0.3s, transform 0.3s;
+}
+.btn-glow:hover {
+  box-shadow: 0 0 24px rgba(109, 74, 255, 0.35);
+}
+.btn-glow-inverse:hover {
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.35);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-pulse {
+    animation: btn-pulse 2.2s ease-out infinite;
+  }
+  .btn-pulse:hover,
+  .btn-pulse:focus-visible {
+    animation: none;
+  }
+  /* The homepage hero pop-up stays as it is. */
+  #top .btn-pulse {
+    animation: none;
+  }
+}
+
 /* ---------- AI employee pages (docs/design/PAGE_SYSTEM_V4.md) ---------- */
 
 /* Dark text for the few places something sits on the signal cyan. */
