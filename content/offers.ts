@@ -4,6 +4,7 @@
  * upgrade credit) are left out until the owner confirms them; they are listed in content/_missing.md.
  */
 import type { OfferSlug } from "./pricing";
+import type { AgentPhone, AgentStory, TeamSlug } from "./team";
 
 export type ProductBlock = { title: string; items?: { title?: string; body: string }[]; text?: string };
 
@@ -21,6 +22,12 @@ export type ProductPage = {
   /** Extra blocks some products have (quick-start, support, not included, niches). */
   extra?: ProductBlock[];
   faqs?: { q: string; a: string }[];
+  /** AI employees in this offer, shown as a roster linking to their pages (Page System v4). */
+  team?: TeamSlug[];
+  /** Hero phone and "two endings". With one AI employee in `team`, that employee's are used when these are absent. */
+  phone?: AgentPhone;
+  endings?: AgentStory["endings"];
+  cta?: { title: string; body: string };
 };
 
 /** Niches with a ready AI Receptionist knowledge base (owner's Drive, Nov 22, 2026). */
@@ -58,6 +65,48 @@ export const productPages: ProductPage[] = [
       { title: "Your CRM, set up", body: "Full pipeline (new lead to won or lost), owner dashboard, website chat widget, lead-source tracking, calendar and social page connections." },
       { title: "Team onboarding", body: "60-minute training, mobile app setup, recorded guides." },
     ],
+    team: ["receptionist", "lead-responder", "follow-up-agent", "reviews-agent"],
+    phone: {
+      day: "This week",
+      alt: "Example week: the AI Receptionist books a repair from a call at 7:43 PM, the AI Lead Responder books a visit from a web enquiry at 9:16 PM, and the AI Follow-up Agent gets a quote accepted at 9:05 AM.",
+      notes: [
+        { icon: "Phone", app: "AI Receptionist", time: "Mon 7:43 PM", title: "Job booked", body: "AC repair, tomorrow at 8:00 AM. Picked up while you were on a job." },
+        { icon: "ChatText", app: "AI Lead Responder", time: "Tue 9:16 PM", title: "Visit booked", body: "Replied to a website enquiry and booked a quote visit." },
+        { icon: "ArrowsClockwise", app: "AI Follow-up Agent", time: "Thu 9:05 AM", title: "Quote accepted", body: "Checked in on Monday's open quote. The customer said yes." },
+      ],
+    },
+    endings: {
+      title: "Same week. Two endings.",
+      intro: "Most weeks don't lose one big job. They lose a call here, a slow reply there and a quote nobody chased.",
+      note: "Example scenario. Times and jobs are made up.",
+      lanes: [
+        {
+          label: "No one on shift",
+          outcome: "Week leaks",
+          total: "Friday: open quotes, nothing new booked",
+          won: false,
+          events: [
+            { time: "Mon 7:42 PM", text: "A homeowner calls about a broken AC. You're on a job." },
+            { time: "Mon 7:43 PM", gap: "1 min later", text: "Voicemail. They call the next company." },
+            { time: "Tue 9:15 PM", gap: "1 day later", text: "A website enquiry waits until morning, then goes quiet." },
+            { time: "Fri", gap: "3 days later", long: true, text: "Monday's quote is still open. Nobody followed up." },
+          ],
+        },
+        {
+          label: "AI Front Office on shift",
+          outcome: "Week handled",
+          total: "Friday: three jobs booked",
+          won: true,
+          events: [
+            { time: "Mon 7:42 PM", text: "A homeowner calls about a broken AC. You're on a job." },
+            { time: "Mon 7:43 PM", gap: "1 min later", text: "The AI Receptionist picks up and books the repair." },
+            { time: "Tue 9:16 PM", gap: "1 day later", text: "The AI Lead Responder replies to a web enquiry and books a visit." },
+            { time: "Thu 9:05 AM", gap: "2 days later", text: "The AI Follow-up Agent checks in on an open quote. It's accepted." },
+          ],
+        },
+      ],
+    },
+    cta: { title: "Your front office could be on shift by the end of the month.", body: "Interview the AI team first. If it's a fit, book a call and we'll map what to build." },
     timeline: "Live in 14 to 21 days. Week 1: audit and build. Week 2: training and testing. Week 3: launch.",
     monthlyCovers: "Weekly review of AI conversations, ongoing tuning, workflow optimization plus 1 small new automation each month, a quarterly reactivation campaign (texts billed at cost), a monthly 30-minute strategy call, a monthly report, and same-business-day support.",
     faqs: [
@@ -105,6 +154,8 @@ export const productPages: ProductPage[] = [
       { body: "A 20-scenario test before go-live" },
       { body: "A 30-minute handover plus a recorded guide" },
     ],
+    team: ["receptionist"],
+    cta: { title: "Your next call could be answered tonight.", body: "Interview the AI first, then pick up the Starter when you're ready." },
     timeline: "Live in 7 to 10 business days.",
     monthlyCovers: "CRM hosting and AI plan, weekly review of call transcripts, up to 5 script or knowledge-base updates a month, a monthly report, support within 1 business day.",
   },
@@ -191,6 +242,13 @@ export const offersPage = {
     faqTitle: "Questions",
     callFirst: "Call the AI first",
     ctaTitle: "Your next lead is calling. Who's answering?",
+    ctaBody: "Interview the AI team first. If it's a fit, book a call and we'll map what to build.",
+    seeIncluded: "See what's included",
+    teamTitle: "Your AI team",
+    teamIntro: "Each one has its own page that follows one example customer from first message to booked job.",
+    seeHow: "See how it works",
+    alsoTitle: "Also included",
+    priceSectionTitle: "Price and timeline",
   },
 };
 
