@@ -25,5 +25,7 @@ export function qualify(answers: InterviewAnswers) {
       if (q.id === "timeline" && points === 0) exploring = true;
     }
   }
-  return { score, pain, qualified: score >= QUALIFIED_SCORE && pain >= 1 && !exploring };
+  const fit = score >= QUALIFIED_SCORE && pain >= 1;
+  // Hot but "just exploring": no calendar, but tagged as a hot lead for an intensive nurture (owner decision, Dec 3).
+  return { score, pain, qualified: fit && !exploring, hotNurture: fit && exploring };
 }

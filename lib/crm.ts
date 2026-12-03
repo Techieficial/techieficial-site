@@ -23,7 +23,10 @@ const crmSource: Record<LeadSource, string> = {
 /** One CRM tag per submission, from the allowed list in docs/CRM_SETUP.md. */
 function crmTag(lead: LeadOutput) {
   // Worked out again on the server from the answers, so the tag can't be set by the browser.
-  if (lead.source === "interview-result") return qualify(lead.answers ?? {}).qualified ? "lead-qualified" : "lead-nurture";
+  if (lead.source === "interview-result") {
+    const r = qualify(lead.answers ?? {});
+    return r.qualified ? "lead-qualified" : r.hotNurture ? "lead-hot-nurture" : "lead-nurture";
+  }
   if (lead.source === "contact") return lead.selection?.size || lead.selection?.goal ? "engine-builder" : "contact-form";
   return crmSource[lead.source];
 }
@@ -37,7 +40,7 @@ export function toCrmPayload(lead: LeadOutput, ctx: { pageUrl?: string; utm?: Re
   const { first, last } = splitName(lead.name);
   const extra = Object.entries(lead.answers ?? {}).map(([q, a]) => `${q}: ${a}`);
   const result = lead.source === "interview-result" ? qualify(lead.answers ?? {}) : undefined;
-  const scoreLine = result ? `Qualification score: ${result.score}/10, ${result.qualified ? "qualified" : "nurture"}` : "";
+  const scoreLine = result ? `Qualification score: ${result.score}/10, ${result.qualified ? "qualified" : result.hotNurture ? "hot, just exploring" : "nurture"}` : "";
   const message = [lead.message, ...extra, scoreLine].filter(Boolean).join("\n");
   const sel = lead.selection ?? {};
   const utm = ctx.utm ?? {};

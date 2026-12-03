@@ -51,7 +51,7 @@ describe("toCrmPayload", () => {
     expect(p.sms_consent).toBe("false");
   });
   it("uses only tags from the CRM allowed list", () => {
-    const allowed = ["lead-qualified", "lead-nurture", "demo-interview", "contact-form", "demo-callme", "test-build", "newsletter", "academy-waitlist", "agency-partner", "engine-builder", "audit", "calculator"];
+    const allowed = ["lead-qualified", "lead-hot-nurture", "lead-nurture", "demo-interview", "contact-form", "demo-callme", "test-build", "newsletter", "academy-waitlist", "agency-partner", "engine-builder", "audit", "calculator"];
     for (const source of Object.keys(leadSources)) {
       const p = toCrmPayload(parse({ source, company: "Test Co" }), {});
       expect(allowed).toContain(p.tag);
@@ -73,7 +73,10 @@ describe("toCrmPayload", () => {
     // Same score but no pain ticked: nurture, never qualified.
     const noPain = { ...hot, "Where are leads slipping away today?": "None of these", "What could you invest each month to fix this?": "Over $2,500", "When do you want this fixed?": "This month" };
     expect(toCrmPayload(parse({ source: "interview-result", answers: noPain }), {}).tag).toBe("lead-nurture");
-    expect(toCrmPayload(parse({ source: "interview-result", answers: { ...hot, "When do you want this fixed?": "Just exploring" } }), {}).tag).toBe("lead-nurture");
+    // Hot score but "just exploring": no calendar, tagged as a hot lead for the intensive nurture.
+    const exploring = toCrmPayload(parse({ source: "interview-result", answers: { ...hot, "When do you want this fixed?": "Just exploring" } }), {});
+    expect(exploring.tag).toBe("lead-hot-nurture");
+    expect(exploring.message).toContain("hot, just exploring");
   });
   it("adds answers to the message and copies UTM values", () => {
     const p = toCrmPayload(parse({ message: "Hi", answers: { "Calls a week": "40" } }), { pageUrl: "https://techieficial.com/audit", utm: { utm_source: "meta" } });

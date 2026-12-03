@@ -5,6 +5,7 @@
  *
  * Questions and points reuse the approved assessment (T2 v3.2, section 4.1): business type, volume,
  * pain, budget and timeline. Qualified = 7 or more out of 10 AND at least one pain point AND not "Just exploring".
+ * A lead that would qualify but is "Just exploring" gets no calendar and is tagged lead-hot-nurture (intensive nurture).
  * Status: needs-review.
  */
 
