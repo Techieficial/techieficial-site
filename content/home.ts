@@ -128,7 +128,7 @@ export const home = {
       { q: "Do I need a new CRM?", a: "No. If you already use our CRM, we build inside it. If not, we host one for you." },
       { q: "How long until it's live?", a: "The AI Receptionist Starter goes live in 7 to 10 business days. The full AI Front Office takes 14 to 21 days." },
       { q: "What does the monthly fee cover?", a: "The CRM platform and AI plan, monitoring of every AI employee, ongoing tuning, workflow fixes, support and a monthly report. Phone, SMS and email usage is billed at cost." },
-      { q: "Am I locked in?", a: "The AI Front Office has a 3-month minimum so the team has time to learn your business. After that it's month to month." },
+      { q: "Am I locked in?", a: "No. Every plan is month to month. Cancel with 30 days' notice." },
     ],
   },
   finalCta: {

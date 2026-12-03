@@ -767,7 +767,7 @@ export const growthAddOns = {
   short: "Add-ons",
   icon: "Megaphone",
   line: "Paid ads and AI video that bring more leads to your AI team.",
-  skills: ["Paid ads with leads sent straight to your CRM", "AI video ad creatives", "Included in the AI Growth Team"],
+  skills: ["Paid ads with leads sent straight to your CRM", "AI video ad creatives", "Included in the Booked Jobs Engine"],
   href: "/services",
   linkLabel: "See more services",
 };
