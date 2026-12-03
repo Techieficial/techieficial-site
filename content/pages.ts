@@ -78,6 +78,7 @@ export const footer = {
         { label: "Booked Jobs Engine", href: "/offers/booked-jobs-engine" },
         { label: "AI Receptionist Starter", href: "/offers/ai-receptionist-starter" },
         { label: "CRM Workspace", href: "/offers/crm-workspace" },
+        { label: "CRM Audit and Fix", href: "/offers/crm-audit-and-fix" },
         { label: "Missed-Call Text-Back", href: "/offers/missed-call-text-back" },
         { label: "Playbook", href: "/offers/ai-receptionist-playbook" },
         { label: "Pricing", href: "/offers" },

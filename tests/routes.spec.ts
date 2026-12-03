@@ -66,7 +66,7 @@ test("Pricing permanently redirects to Offers, and every product page exists", a
   const res = await request.get("/pricing", { maxRedirects: 0 });
   expect(res.status()).toBe(301);
   expect(res.headers()["location"]).toMatch(/\/offers$/);
-  for (const slug of ["ai-front-office", "booked-jobs-engine", "ai-receptionist-starter", "crm-workspace", "missed-call-text-back", "ai-receptionist-playbook"]) {
+  for (const slug of ["ai-front-office", "booked-jobs-engine", "ai-receptionist-starter", "crm-workspace", "crm-audit-and-fix", "missed-call-text-back", "ai-receptionist-playbook"]) {
     expect((await request.get(`/offers/${slug}`)).status(), slug).toBe(200);
   }
 });

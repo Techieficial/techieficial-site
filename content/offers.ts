@@ -124,6 +124,32 @@ export const productPages: ProductPage[] = [
     monthlyCovers: "CRM hosting and AI plan, weekly review of call transcripts, up to 5 script or knowledge-base updates a month, a monthly report, support within 1 business day.",
   },
   {
+    slug: "crm-audit-and-fix",
+    seo: {
+      title: "CRM Audit and Fix: Clean Up a Messy CRM | Techieficial",
+      description: "A 20-point check of your CRM, a report ranked by impact, a walkthrough call and up to 5 fixes done for you. Ready in 3 to 5 business days.",
+    },
+    h1: "Find what's broken in your CRM. Then fix the worst of it.",
+    sub: "Automations fail quietly, forms break, messages stop sending and nobody notices. We check your whole CRM, show you what is costing you leads and money, and fix the top problems for you.",
+    priceNotes: ["One-time. 1 CRM account.", "Counts toward a Launch Build or the first month of a Care Plan booked within 30 days."],
+    whoFor: "Businesses on our CRM whose account was built by different people over time, where automations, forms or messages may not be doing what everyone thinks they do.",
+    whatYouGet: [
+      { title: "A 20-point check", body: "Lead capture, follow-up, workflows, pipelines, contact data, calendars, email and text sending, phone and AI settings, reviews, reporting, users and connected tools." },
+      { title: "A written report", body: "A health score and every problem found, ranked by impact, with the time each fix takes and whether you can do it yourself." },
+      { title: "A walkthrough", body: "A recorded walkthrough of your account and a 30-minute call to agree which problems we fix first." },
+      { title: "Up to 5 fixes, done for you", body: "Up to 5 problems you approve, 3 hours in total, fixed inside what you already have. Each fix is one broken or wrongly set-up item, such as a workflow that isn't firing, a form saving to the wrong fields or a calendar that double books." },
+    ],
+    timeline: "Ready in 3 to 5 business days after you give us admin access.",
+    extra: [
+      { title: "Not included", text: "New workflows, funnels, pipelines or websites built from scratch, text registration and email domain setup, connecting outside tools, moving data from another CRM, large data clean-ups and AI agent builds. We quote these in your report." },
+    ],
+    faqs: [
+      { q: "What if a fix takes longer?", a: "A fix that needs more than about 45 minutes is quoted separately and doesn't count toward your 5. Anything we don't get to goes into your action plan with a price." },
+      { q: "What do you need from me?", a: "Admin access to your CRM within 2 business days, and 30 minutes for the walkthrough call." },
+      { q: "Which CRM do you audit?", a: "Accounts on the CRM we build with. If you use something else, book a call and we'll tell you honestly whether we can help." },
+    ],
+  },
+  {
     slug: "crm-workspace",
     seo: {
       title: "CRM Workspace: Your Own CRM, Hosted | Techieficial",

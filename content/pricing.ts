@@ -15,6 +15,7 @@ export type OfferSlug =
   | "ai-front-office"
   | "ai-receptionist-starter"
   | "crm-workspace"
+  | "crm-audit-and-fix"
   | "missed-call-text-back"
   | "ai-receptionist-playbook";
 
@@ -100,6 +101,18 @@ export const offers: Offer[] = [
     includes: ["1 AI Receptionist trained on your business", "Answers, books and transfers urgent calls", "Missed-call text-back", "Instant call summaries", "Live in 7 to 10 business days"],
     replaces: "capture",
     services: ["ai-agents", "marketing-automation"],
+  },
+  {
+    slug: "crm-audit-and-fix",
+    name: "CRM Audit and Fix",
+    tagline: "Find what's broken in your CRM, and fix the worst of it.",
+    bestFor: "A CRM that has become a mess",
+    oneTime: 397,
+    path: "checkout",
+    checkoutLabel: "Buy now",
+    draft: true,
+    includes: ["20-point check of your CRM", "Written report ranked by impact", "Recorded walkthrough and a 30-minute call", "Up to 5 fixes you approve (3 hours in total)", "Ready in 3 to 5 business days"],
+    services: ["marketing-automation"],
   },
   {
     slug: "crm-workspace",
@@ -249,7 +262,7 @@ export function servicePriceLine(slug: ServiceSlug): string | undefined {
     case "ai-video":
       return pack?.oneTime !== undefined ? `Add-on: 5-video pack, ${formatUsd(pack.oneTime)}.` : undefined;
     case "marketing-automation":
-      return "Custom CRM builds are priced by quote.";
+      return "CRM Audit and Fix, $397. Custom CRM builds are priced by quote.";
     case "training":
       return workshop?.oneTime !== undefined ? `90-minute workshop, ${formatUsd(workshop.oneTime)}. Corporate programs by quote.` : undefined;
     default:
