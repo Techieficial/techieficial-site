@@ -6,7 +6,7 @@ import { LeadForm } from "./LeadForm";
 
 const keys = ["package", "service", "services", "size", "goal", "crm"] as const;
 
-/** Contact form that carries Engine Builder choices (from the URL) as hidden fields. */
+/** Contact form (questions, support, partnerships). Carries any choices from the URL as hidden fields. */
 export function ContactForm() {
   const params = useSearchParams();
   const selection: Record<string, string> = {};
@@ -25,10 +25,10 @@ export function ContactForm() {
       )}
       <LeadForm
         source="contact"
-        fields={["name", "email", "phone", "businessType", "goal", "budget", "message"]}
+        fields={["name", "email", "phone", "message"]}
         submitLabel={contactPage.submit}
         event="form_submit"
-        redirectTo="/thank-you"
+        messageLabel={contactPage.messageLabel}
         selection={has ? selection : undefined}
       />
     </>

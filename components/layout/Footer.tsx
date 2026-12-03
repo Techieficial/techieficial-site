@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  EnvelopeSimpleIcon,
   FacebookLogoIcon,
   InstagramLogoIcon,
   LinkedinLogoIcon,
@@ -34,24 +35,10 @@ export function Footer() {
           <div>
             <Logo />
             <p className="mt-4 max-w-[40ch] leading-relaxed text-muted">{footer.bottomLine}</p>
-            <dl className="mt-5 grid gap-1 text-[15px]">
-              <div className="flex flex-wrap gap-x-2">
-                <dt className="text-muted">{footer.emailLabel}:</dt>{" "}
-                <dd>
-                  <a href={`mailto:${email}`} className="underline-offset-4 hover:text-accent-text hover:underline">
-                    {email}
-                  </a>
-                </dd>
-              </div>
-              <div className="flex flex-wrap gap-x-2">
-                <dt className="text-muted">{footer.supportLabel}:</dt>{" "}
-                <dd>
-                  <a href={`mailto:${siteConfig.contact.supportEmail}`} className="underline-offset-4 hover:text-accent-text hover:underline">
-                    {siteConfig.contact.supportEmail}
-                  </a>
-                </dd>
-              </div>
-            </dl>
+            <a href={`mailto:${email}`} className="mt-5 inline-flex items-center gap-2 text-[15px] underline-offset-4 hover:text-accent-text hover:underline">
+              <EnvelopeSimpleIcon aria-hidden weight="duotone" className="size-5 text-accent-text" />
+              {email}
+            </a>
           </div>
           <div className="lg:justify-self-end">
             <p className="font-display text-lg font-semibold">{footer.newsletter.title}</p>

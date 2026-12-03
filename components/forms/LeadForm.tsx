@@ -26,6 +26,8 @@ export function LeadForm({
   selection,
   extraAnswers,
   compact = false,
+  onSent,
+  messageLabel = forms.message,
 }: {
   source: LeadSource;
   fields: FieldKey[];
@@ -37,6 +39,9 @@ export function LeadForm({
   /** Extra answers sent with the lead (e.g. calculator results). */
   extraAnswers?: Record<string, string>;
   compact?: boolean;
+  /** Called after a successful send, with what was sent (used by the interview flow to move on). */
+  messageLabel?: string;
+  onSent?: (lead: { name?: string; email: string; phone?: string; businessType?: string }) => void;
 }) {
   const router = useRouter();
   const uid = useId();
@@ -104,6 +109,10 @@ export function LeadForm({
       });
       if (!res.ok) throw new Error(String(res.status));
       track(event, { source });
+      if (onSent) {
+        onSent(parsed.data);
+        return;
+      }
       if (redirectTo) {
         router.push(redirectTo);
         return;
@@ -176,7 +185,7 @@ export function LeadForm({
           "phone",
           forms.phone,
           <input {...aria("phone")} type="tel" autoComplete="tel" placeholder="+1 415 000 0000" className={inputClass} />,
-          source !== "contact" && source !== "demo-callme" && source !== "audit",
+          source !== "interview" && source !== "demo-callme" && source !== "audit",
         )}
       {(has("company") || has("siteUrl")) && (
         <div className="grid gap-5 sm:grid-cols-2">
@@ -245,7 +254,7 @@ export function LeadForm({
           true,
         )}
       {has("message") &&
-        field("message", forms.message, <textarea {...aria("message")} rows={4} className={`${inputClass} resize-y`} />, true)}
+        field("message", messageLabel, <textarea {...aria("message")} rows={4} className={`${inputClass} resize-y`} />, true)}
       {has("phone") && (
         <label className="flex items-start gap-3 text-sm leading-relaxed text-muted">
           <input type="checkbox" name="smsConsent" className="mt-1 size-4 shrink-0 accent-[var(--accent)]" />

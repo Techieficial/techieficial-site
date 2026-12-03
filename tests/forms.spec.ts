@@ -15,19 +15,22 @@ async function leadFor(page: Page, email: string) {
   return lead!;
 }
 
-test("contact form validates, submits to the CRM webhook and redirects", async ({ page }) => {
+test("contact form validates, submits to the CRM webhook and thanks the visitor in place", async ({ page }) => {
   await page.goto("/contact?package=convert&services=ai-agents&size=2%20to%2010&goal=Stop%20missing%20leads");
+  // No booking calendar on the contact page: calls are booked only after the interview.
+  await expect(page.locator("iframe")).toHaveCount(0);
   const form = page.locator("form").filter({ has: page.getByLabel("Your name") }).first();
-  await form.getByRole("button", { name: "Book my strategy call" }).click();
+  await form.getByRole("button", { name: "Send message" }).click();
   await expect(form.getByLabel("Your name")).toHaveAttribute("aria-invalid", "true");
   await expect(form.getByLabel("Work email")).toHaveAttribute("aria-invalid", "true");
 
   const email = `test+${Date.now()}@techieficial.com`;
   await form.getByLabel("Your name").fill("Test Lead");
   await form.getByLabel("Work email").fill(email);
-  await form.getByLabel("Mobile number").fill("+1 555 010 0199");
-  await form.getByRole("button", { name: "Book my strategy call" }).click();
-  await expect(page).toHaveURL(/\/thank-you$/);
+  await form.getByLabel(/How can we help/).fill("A question about pricing.");
+  await form.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("status")).toBeVisible();
+  await expect(page).toHaveURL(/\/contact/);
 
   const lead = await leadFor(page, email);
   expect(lead.tag).toBe("engine-builder");
@@ -71,24 +74,63 @@ test("academy waitlist is tagged academy-waitlist", async ({ page }) => {
   expect(lead.tag).toBe("academy-waitlist");
 });
 
-test("demo lab test-build tab is reachable by hash and submits", async ({ page }) => {
-  await page.goto("/demo#build");
-  const tab = page.getByRole("tab", { name: "Book a test build" });
-  await expect(tab).toHaveAttribute("aria-selected", "true");
-  const panel = page.getByRole("tabpanel");
-  await panel.getByLabel("Your name").fill("Test Build");
-  const email = `build+${Date.now()}@techieficial.com`;
-  await panel.getByLabel("Work email").fill(email);
-  await panel.getByRole("button", { name: "Send and pick a time" }).click();
-  await expect(panel.getByLabel("Business name")).toHaveAttribute("aria-invalid", "true");
-  await panel.getByLabel("Business name").fill("Test Plumbing Co");
-  await panel.getByLabel("Biggest problem").fill("Missed calls on jobs");
-  await panel.getByRole("button", { name: "Send and pick a time" }).click();
-  await expect(page).toHaveURL(/\/thank-you$/);
+/** Runs the interview on /demo up to the questions and returns the email used. */
+async function startInterview(page: Page, tag: string) {
+  // Own test address, so these two form posts don't count against the other form tests' rate limit.
+  await page.setExtraHTTPHeaders({ "cf-connecting-ip": `10.0.0.${tag === "hot" ? 1 : 2}` });
+  await page.goto("/demo?package=AI%20Front%20Office");
+  await expect(page.locator("iframe")).toHaveCount(0);
+  const email = `${tag}+${Date.now()}@techieficial.com`;
+  const main = page.getByRole("main");
+  await main.getByRole("button", { name: "Start my interview" }).click();
+  await expect(main.getByLabel("Mobile number")).toHaveAttribute("aria-invalid", "true");
+  await main.getByLabel("Your name").fill("Interview Test");
+  await main.getByLabel("Work email").fill(email);
+  await main.getByLabel("Mobile number").fill("+1 555 010 0155");
+  await main.getByRole("button", { name: "Start my interview" }).click();
   const lead = await leadFor(page, email);
-  expect(lead.tag).toBe("test-build");
-  expect(lead.company_name).toBe("Test Plumbing Co");
-  expect(lead.main_goal).toBe("Missed calls on jobs");
+  expect(lead.tag).toBe("demo-interview");
+  expect(lead.product_interest).toBe("AI Front Office");
+  // Step 2: the AI call (or the "opens soon" note until the demo line is live).
+  await page.getByRole("button", { name: /I've finished my call|Continue/ }).click();
+  await expect(page.getByRole("heading", { name: "A few quick questions." })).toBeVisible();
+  return email;
+}
+
+const pick = (page: Page, question: string, answer: string) => page.getByRole("group", { name: question }).getByText(answer, { exact: true }).click();
+
+test("interview: a qualified lead gets the strategy-call calendar", async ({ page }) => {
+  const email = await startInterview(page, "hot");
+  await page.getByRole("button", { name: "See my next step" }).click();
+  await expect(page.getByText("Please answer this question.").first()).toBeVisible();
+  await pick(page, "What kind of business do you run?", "Home services");
+  await pick(page, "Roughly how many calls and enquiries do you get a month?", "100 to 300");
+  await pick(page, "Where are leads slipping away today? Pick all that apply.", "Calls go to voicemail");
+  await pick(page, "Where are leads slipping away today? Pick all that apply.", "We rarely ask for reviews");
+  await pick(page, "What could you invest each month to fix this?", "$1,300 to $2,500");
+  await pick(page, "When do you want this fixed?", "This month");
+  await page.getByRole("button", { name: "See my next step" }).click();
+  await expect(page.getByRole("heading", { name: "It looks like a fit. Let's talk." })).toBeVisible();
+  const results = async () => ((await (await page.request.get("http://127.0.0.1:3999/received")).json()) as Lead[]).filter((l) => l.email === email);
+  await expect.poll(async () => (await results()).map((l) => l.tag)).toContain("lead-qualified");
+  const result = (await results()).find((l) => l.tag === "lead-qualified")!;
+  expect(result.business_type).toBe("Home services");
+  expect(String(result.message)).toContain("Qualification score: 10/10, qualified");
+});
+
+test("interview: a lead who is not a fit yet gets a thank-you and no calendar", async ({ page }) => {
+  const email = await startInterview(page, "warm");
+  await pick(page, "What kind of business do you run?", "Something else");
+  await pick(page, "Roughly how many calls and enquiries do you get a month?", "Under 30");
+  await pick(page, "Where are leads slipping away today? Pick all that apply.", "None of these");
+  await pick(page, "What could you invest each month to fix this?", "Not sure yet");
+  await pick(page, "When do you want this fixed?", "Just exploring");
+  await page.getByRole("button", { name: "See my next step" }).click();
+  await expect(page.getByRole("heading", { name: "Thanks, that's everything we need." })).toBeVisible();
+  await expect(page.locator("iframe")).toHaveCount(0);
+  await expect
+    .poll(async () => ((await (await page.request.get("http://127.0.0.1:3999/received")).json()) as Lead[]).filter((l) => l.email === email).map((l) => l.tag))
+    .toContain("lead-nurture");
 });
 
 test("free audit form is tagged audit and goes to its thank-you page", async ({ page }) => {
@@ -168,10 +210,10 @@ test("Team Builder recommends an offer by the v3 rules and passes the choices to
   await run(["Not enough leads"]);
   await expect(builder.getByRole("heading", { name: /Recommended for you: AI Growth Team/ })).toBeVisible();
   await builder.getByRole("button", { name: "Start again" }).click();
-  // Two problems: AI Front Office, booked through a strategy call.
+  // Two problems: AI Front Office, through the interview first.
   await run(["Missed calls", "No follow-up"]);
   await expect(builder.getByRole("heading", { name: /Recommended for you: AI Front Office/ })).toBeVisible();
-  await builder.getByRole("link", { name: "Book a strategy call" }).click();
-  await expect(page).toHaveURL(/\/contact\?package=AI(\+|%20)Front(\+|%20)Office/);
-  await expect(page.getByText("Your choices")).toBeVisible();
+  await builder.getByRole("link", { name: "Interview the AI team" }).click();
+  await expect(page).toHaveURL(/\/demo\?package=AI(\+|%20)Front(\+|%20)Office/);
+  await expect(page.getByRole("button", { name: "Start my interview" })).toBeVisible();
 });

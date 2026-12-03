@@ -1,4 +1,5 @@
 import type { LeadOutput, LeadSource } from "./lead";
+import { qualify } from "./qualify";
 
 /**
  * Builds the flat payload the CRM workflow expects (docs/CRM_SETUP.md, section 3).
@@ -8,6 +9,8 @@ import type { LeadOutput, LeadSource } from "./lead";
 /** Site form id to the CRM `source` value ("Website: {source}" in the CRM). */
 const crmSource: Record<LeadSource, string> = {
   contact: "contact-form",
+  interview: "demo-interview",
+  "interview-result": "demo-interview",
   "demo-callme": "demo-callme",
   "test-build": "test-build",
   newsletter: "newsletter",
@@ -19,6 +22,8 @@ const crmSource: Record<LeadSource, string> = {
 
 /** One CRM tag per submission, from the allowed list in docs/CRM_SETUP.md. */
 function crmTag(lead: LeadOutput) {
+  // Worked out again on the server from the answers, so the tag can't be set by the browser.
+  if (lead.source === "interview-result") return qualify(lead.answers ?? {}).qualified ? "lead-qualified" : "lead-nurture";
   if (lead.source === "contact") return lead.selection?.size || lead.selection?.goal ? "engine-builder" : "contact-form";
   return crmSource[lead.source];
 }
@@ -31,7 +36,9 @@ function splitName(name = "") {
 export function toCrmPayload(lead: LeadOutput, ctx: { pageUrl?: string; utm?: Record<string, string> }) {
   const { first, last } = splitName(lead.name);
   const extra = Object.entries(lead.answers ?? {}).map(([q, a]) => `${q}: ${a}`);
-  const message = [lead.message, ...extra].filter(Boolean).join("\n");
+  const result = lead.source === "interview-result" ? qualify(lead.answers ?? {}) : undefined;
+  const scoreLine = result ? `Qualification score: ${result.score}/10, ${result.qualified ? "qualified" : "nurture"}` : "";
+  const message = [lead.message, ...extra, scoreLine].filter(Boolean).join("\n");
   const sel = lead.selection ?? {};
   const utm = ctx.utm ?? {};
   return {

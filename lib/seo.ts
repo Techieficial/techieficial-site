@@ -55,7 +55,7 @@ export function organizationLd() {
     areaServed: siteConfig.countries,
     ...(siteConfig.socials.length ? { sameAs: siteConfig.socials.map((s) => s.href) } : {}),
     ...(siteConfig.contact.email
-      ? { contactPoint: { "@type": "ContactPoint", contactType: "sales", email: siteConfig.contact.email } }
+      ? { contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: siteConfig.contact.email } }
       : {}),
   };
 }

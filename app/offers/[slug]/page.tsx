@@ -80,10 +80,7 @@ export default async function ProductPage({ params }: PageProps<"/offers/[slug]"
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             {o.path === "call" ? (
               <>
-                <Button href={siteConfig.cta.demo.href} size="lg">
-                  {siteConfig.cta.demo.label}
-                </Button>{" "}
-                <Button href={`${siteConfig.cta.primary.href}?package=${encodeURIComponent(o.name)}`} size="lg" variant="secondary" arrow={false}>
+                <Button href={`${siteConfig.cta.primary.href}?package=${encodeURIComponent(o.name)}`} size="lg">
                   {siteConfig.cta.primary.label}
                 </Button>
               </>

@@ -75,8 +75,8 @@ export default async function ProfilePage({ params }: PageProps<"/ai-team/[slug]
                 <Button href={siteConfig.cta.primary.href} size="lg">
                   {siteConfig.cta.primary.label}
                 </Button>{" "}
-                <Button href={siteConfig.cta.demo.href} size="lg" variant="secondary" arrow={false}>
-                  {siteConfig.cta.demo.label}
+                <Button href="#hire-title" size="lg" variant="secondary" arrow={false}>
+                  {siteConfig.cta.pricing.label}
                 </Button>
               </div>
             </div>

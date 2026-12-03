@@ -34,8 +34,8 @@ export default function InsidePage() {
             <Button href={siteConfig.cta.demo.href} size="lg">
               {siteConfig.cta.demo.label}
             </Button>{" "}
-            <Button href={siteConfig.cta.primary.href} size="lg" variant="secondary" arrow={false}>
-              {siteConfig.cta.primary.label}
+            <Button href={siteConfig.cta.pricing.href} size="lg" variant="secondary" arrow={false}>
+              {siteConfig.cta.pricing.label}
             </Button>
           </div>
         </div>

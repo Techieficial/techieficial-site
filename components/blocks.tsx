@@ -193,8 +193,8 @@ export function CTABand({ title, body, id, secondary = true }: { title: string; 
               {siteConfig.cta.primary.label}
             </Button>{" "}
             {secondary && (
-              <Button href={siteConfig.cta.demo.href} size="lg" variant="secondary" arrow={false}>
-                {siteConfig.cta.demo.label}
+              <Button href={siteConfig.cta.pricing.href} size="lg" variant="secondary" arrow={false}>
+                {siteConfig.cta.pricing.label}
               </Button>
             )}
             {phone && (

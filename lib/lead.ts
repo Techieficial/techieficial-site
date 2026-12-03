@@ -2,7 +2,11 @@ import * as z from "zod/mini";
 
 /** Where a lead came from, and the CRM tag it gets. */
 export const leadSources = {
-  contact: "booked-call",
+  contact: "contact-form",
+  /** Interview flow, step 1: details before talking to the AI. */
+  interview: "demo-interview",
+  /** Interview flow, last step: answers. Tag is lead-qualified or lead-nurture (lib/crm.ts). */
+  "interview-result": "lead-qualified",
   "demo-callme": "demo-callme",
   "test-build": "test-build",
   newsletter: "newsletter",
@@ -45,7 +49,7 @@ export const leadSchema = z
       if ((data.source === "audit" || data.source === "test-build") && !data.company) {
         ctx.addIssue({ code: "custom", path: ["company"], message: "required", input: data.company });
       }
-      if ((data.source === "demo-callme" || data.source === "contact" || data.source === "audit") && !data.phone) {
+      if ((data.source === "demo-callme" || data.source === "interview" || data.source === "audit") && !data.phone) {
         ctx.addIssue({ code: "custom", path: ["phone"], message: "required", input: data.phone });
       }
     }),

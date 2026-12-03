@@ -20,8 +20,8 @@ export function AccentCTA({ title, body }: { title: string; body: string }) {
             <Button href={siteConfig.cta.primary.href} size="lg" variant="inverse">
               {siteConfig.cta.primary.label}
             </Button>{" "}
-            <Button href={siteConfig.cta.demo.href} size="lg" variant="inverseOutline" arrow={false}>
-              {siteConfig.cta.demo.label}
+            <Button href={siteConfig.cta.pricing.href} size="lg" variant="inverseOutline" arrow={false}>
+              {siteConfig.cta.pricing.label}
             </Button>
           </div>
         </div>

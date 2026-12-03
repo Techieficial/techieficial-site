@@ -34,18 +34,19 @@ export const siteConfig = {
 
   /** Primary and secondary calls to action, used everywhere on the site. */
   cta: {
-    primary: { label: "Book a strategy call", href: "/contact" },
-    primaryShort: { label: "Book a call", href: "/contact" },
+    /** Owner decision (Dec 3): every buying button goes to the interview first. Calls are booked only after it, by qualified leads. */
+    primary: { label: "Interview the AI team", href: "/demo" },
+    primaryShort: { label: "Interview the AI", href: "/demo" },
     demo: { label: "Interview the AI team", href: "/demo" },
+    pricing: { label: "See pricing", href: "/offers" },
     callAi: { label: "Call the AI" },
     partner: { label: "Book a partner call", href: "/agencies#partner" },
     waitlist: { label: "Join the waitlist", href: "/academy#waitlist" },
   },
 
   contact: {
-    /** General business email (footer, contact page, Organization schema). */
-    email: env(process.env.NEXT_PUBLIC_CONTACT_EMAIL) ?? "hello@techieficial.com",
-    /** Existing-client support email. */
+    /** The one public email, shown with an icon and no label (owner decision, Dec 3: hello@ is not shown on the site). */
+    email: "support@techieficial.com",
     supportEmail: "support@techieficial.com",
     /** Phone number of the live AI receptionist demo, in international format, e.g. +14155550100. */
     demoPhone: env(process.env.NEXT_PUBLIC_DEMO_PHONE) as string | undefined,

@@ -14,13 +14,19 @@ export type ConversionEvent =
   | "assessment_complete"
   | "chat_started"
   | "chat_qualified"
-  | "purchase";
+  | "purchase"
+  // Interview flow on /demo (Dec 3).
+  | "interview_started"
+  | "interview_qualified"
+  | "interview_nurture";
 
 /** Meta standard events for the conversions that have one; the rest are sent as custom events. */
 export const metaStandardEvent: Partial<Record<ConversionEvent, string>> = {
   book_call: "Schedule",
   test_build_booked: "Schedule",
   form_submit: "Lead",
+  interview_started: "Lead",
+  interview_qualified: "Schedule",
   callme_submit: "Lead",
   newsletter_signup: "Subscribe",
   purchase: "Purchase",

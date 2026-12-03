@@ -12,7 +12,7 @@ export const nav = {
     href: "/ai-team",
     menuToggle: "Show the AI team menu",
     cards: [
-      { name: "AI Receptionist", line: "Answers every call, books jobs, transfers emergencies.", icon: "Phone", href: "/ai-team/receptionist" },
+      { name: "AI Receptionist", line: "Picks up when you can't, books jobs, transfers emergencies.", icon: "Phone", href: "/ai-team/receptionist" },
       { name: "AI Lead Responder", line: "Replies to web, ad and social leads within minutes.", icon: "ChatCircle", href: "/ai-team/lead-responder" },
       { name: "AI Follow-up Agent", line: "Chases unbooked leads, open quotes and no-shows.", icon: "ArrowsClockwise", href: "/ai-team/follow-up-agent" },
       { name: "AI Reviews Agent", line: "Asks for reviews after every job.", icon: "Star", href: "/ai-team/reviews-agent" },
@@ -123,8 +123,6 @@ export const footer = {
       ],
     },
   ] as { title: string; links: NavLinkDef[] }[],
-  emailLabel: "General",
-  supportLabel: "Client support",
   bottomLine: "AI teams for service businesses. Set up, trained and managed for you inside your CRM.",
   rights: "All rights reserved.",
   legalLinks: [
@@ -296,17 +294,19 @@ export const aboutPage = {
 
 export const contactPage = {
   seo: {
-    title: "Book a Strategy Call | Techieficial",
-    description: "Book a strategy call with Techieficial. We look at how leads reach you today and show you what we would build first.",
+    title: "Contact Techieficial",
+    description: "Questions, support or partnerships: send Techieficial a message. To see the AI team at work, interview it in the Demo Lab.",
   },
-  title: "Let's map your AI team.",
-  intro: "Book a 30-minute strategy call. You'll leave with a clear plan for where your leads are slipping, whether or not we work together.",
-  supportLabel: "Existing clients",
-  formTitle: "Tell us about your business",
-  calendarTitle: "Pick a time",
-  otherWays: "Other ways to reach us",
+  title: "Send us a message.",
+  intro: "Questions, support or partnerships. Want to see the AI team at work? Interview it first.",
+  formTitle: "Your message",
+  calendarTitle: "Pick a time for your strategy call",
+  otherWays: "Email us",
   selectionTitle: "Your choices",
-  submit: "Book my strategy call",
+  submit: "Send message",
+  messageLabel: "How can we help?",
+  interviewTitle: "Thinking of hiring the AI team?",
+  interviewBody: "Talk to it first. It takes about 5 minutes, and if it looks like a fit you can book a call with us straight after.",
 };
 
 export const faqPage = {
@@ -315,7 +315,7 @@ export const faqPage = {
     description: "Answers about Techieficial's services, pricing, process, AI and data, and contracts.",
   },
   title: "Frequently asked questions",
-  intro: "Cannot find your answer? Book a strategy call and ask us directly.",
+  intro: "Cannot find your answer? Send us a message from the contact page.",
 };
 
 export const blogPage = {
@@ -368,7 +368,7 @@ export const notFoundPage = {
     { label: "Services", href: "/services" },
     { label: "Demo Lab", href: "/demo" },
     { label: "Offers", href: "/offers" },
-    { label: "Book a strategy call", href: "/contact" },
+    { label: "Interview the AI team", href: "/demo" },
   ],
 };
 

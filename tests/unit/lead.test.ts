@@ -19,7 +19,8 @@ describe("leadSchema", () => {
     expect(leadSchema.safeParse({ ...base, phone: "call me" }).success).toBe(false);
   });
   it("requires name and phone where the form asks for them", () => {
-    expect(leadSchema.safeParse({ ...base, phone: undefined }).success).toBe(false);
+    expect(leadSchema.safeParse({ ...base, source: "interview", phone: undefined }).success).toBe(false);
+    expect(leadSchema.safeParse({ ...base, phone: undefined }).success).toBe(true);
     expect(leadSchema.safeParse({ ...base, name: undefined }).success).toBe(false);
     expect(leadSchema.safeParse({ source: "newsletter", email: "a@b.org" }).success).toBe(true);
   });
@@ -50,13 +51,29 @@ describe("toCrmPayload", () => {
     expect(p.sms_consent).toBe("false");
   });
   it("uses only tags from the CRM allowed list", () => {
-    const allowed = ["booked-call", "contact-form", "demo-callme", "test-build", "newsletter", "academy-waitlist", "agency-partner", "engine-builder", "audit", "calculator"];
+    const allowed = ["lead-qualified", "lead-nurture", "demo-interview", "contact-form", "demo-callme", "test-build", "newsletter", "academy-waitlist", "agency-partner", "engine-builder", "audit", "calculator"];
     for (const source of Object.keys(leadSources)) {
       const p = toCrmPayload(parse({ source, company: "Test Co" }), {});
       expect(allowed).toContain(p.tag);
     }
     expect(toCrmPayload(parse({ selection: { size: "2 to 10" } }), {}).tag).toBe("engine-builder");
     expect(toCrmPayload(parse({}), {}).tag).toBe("contact-form");
+  });
+  it("tags interview results from the answers, worked out on the server", () => {
+    const hot = {
+      "What kind of business do you run?": "Home services",
+      "Roughly how many calls and enquiries do you get a month?": "100 to 300",
+      "Where are leads slipping away today?": "Calls go to voicemail; Slow replies to website and social enquiries",
+      "What could you invest each month to fix this?": "$300 to $1,299",
+      "When do you want this fixed?": "In the next 3 months",
+    };
+    const p = toCrmPayload(parse({ source: "interview-result", answers: hot }), {});
+    expect(p.tag).toBe("lead-qualified");
+    expect(p.message).toContain("Qualification score: 8/10, qualified");
+    // Same score but no pain ticked: nurture, never qualified.
+    const noPain = { ...hot, "Where are leads slipping away today?": "None of these", "What could you invest each month to fix this?": "Over $2,500", "When do you want this fixed?": "This month" };
+    expect(toCrmPayload(parse({ source: "interview-result", answers: noPain }), {}).tag).toBe("lead-nurture");
+    expect(toCrmPayload(parse({ source: "interview-result", answers: { ...hot, "When do you want this fixed?": "Just exploring" } }), {}).tag).toBe("lead-nurture");
   });
   it("adds answers to the message and copies UTM values", () => {
     const p = toCrmPayload(parse({ message: "Hi", answers: { "Calls a week": "40" } }), { pageUrl: "https://techieficial.com/audit", utm: { utm_source: "meta" } });
