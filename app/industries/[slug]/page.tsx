@@ -1,4 +1,3 @@
-import { CheckIcon } from "@phosphor-icons/react/dist/ssr";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ui } from "@/content/pages";
@@ -7,6 +6,7 @@ import { getCaseStudies, getIndustries, getIndustry, serviceBySlug } from "@/lib
 import { pageMetadata } from "@/lib/seo";
 import { CaseStudyCard, CTABand, FAQAccordion, PageHero, PricingCard, ServiceCard } from "@/components/blocks";
 import { Button, Section, SectionHeader } from "@/components/ui";
+import { ModuleCard } from "@/components/ui/ModuleCard";
 import { siteConfig } from "@/site.config";
 
 export const dynamicParams = false;
@@ -51,37 +51,20 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
         </div>
       </Section>
 
-      <Section tone="raised" labelledBy="workflow-title">
-        <SectionHeader id="workflow-title" title={ui.workflowTitle} />
-        <ol className="relative grid gap-4">
-          {ind.workflow.map((w, i) => (
-            <li key={w.title} className="grid gap-4 rounded-2xl border border-rule bg-bg p-6 md:grid-cols-[3rem_minmax(0,1fr)] md:items-start">
-              <span className="grid size-10 place-items-center rounded-full bg-electric font-display font-bold text-on-accent">{i + 1}</span>
-              <div>
-                <h3 className="text-lg font-semibold">{w.title}</h3>
-                <p className="mt-1 leading-relaxed text-muted">{w.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+      <Section tone="grid" labelledBy="workflow-title">
+        <ModuleCard
+          titleId="workflow-title"
+          eyebrow={ind.name}
+          title={ui.workflowTitle}
+          rows={[
+            ...ind.workflow.map((w) => ({ title: w.title, description: w.body })),
+            ...(ind.builtFor ? [{ title: ind.builtFor.title, checklist: ind.builtFor.items, link: { href: "/demo", label: ui.seeHowItWorks } }] : []),
+          ]}
+        />
       </Section>
 
-      {ind.builtFor && (
-        <Section labelledBy="built-for-title">
-          <SectionHeader id="built-for-title" title={ind.builtFor.title} />
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {ind.builtFor.items.map((b) => (
-              <li key={b} className="flex gap-3 rounded-2xl border border-rule bg-surface p-5">
-                <CheckIcon weight="bold" aria-hidden className="mt-1 size-5 shrink-0 text-accent-text" />
-                {b}
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
-
       {pkg && (
-        <Section tone={ind.builtFor ? "raised" : undefined} labelledBy="pkg-title">
+        <Section tone="raised" labelledBy="pkg-title">
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div>
               <h2 id="pkg-title" className="text-[length:var(--text-h2)] font-bold leading-[1.05] tracking-[-0.03em]">
@@ -109,7 +92,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
         </Section>
       )}
 
-      <Section tone="raised" labelledBy="services-title">
+      <Section tone={study ? "raised" : undefined} labelledBy="services-title">
         <SectionHeader id="services-title" title={`${ui.servicesForTitle} ${ind.name.toLowerCase()}`} />
         <div className="grid gap-5 md:grid-cols-3">
           {services.map((s) => (
@@ -118,7 +101,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
         </div>
       </Section>
 
-      <Section labelledBy="faq-title">
+      <Section tone={study ? undefined : "raised"} labelledBy="faq-title">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <h2 id="faq-title" className="text-[length:var(--text-h2)] font-bold leading-[1.05] tracking-[-0.03em]">
             {ui.faqTitle} {ind.name.toLowerCase()}

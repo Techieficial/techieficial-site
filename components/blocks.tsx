@@ -182,7 +182,7 @@ export function CTABand({ title, body, id, secondary = true }: { title: string; 
   return (
     <section id={id} aria-labelledby={id ? `${id}-title` : undefined} className="py-16 md:py-24">
       <Container>
-        <div className="relative overflow-hidden rounded-[28px] border border-rule bg-surface px-6 py-14 text-center md:px-16 md:py-20">
+        <div className="bg-grid relative overflow-hidden rounded-[28px] border border-rule bg-surface px-6 py-14 text-center md:px-16 md:py-20">
           <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-72 w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,var(--glow),transparent)]" />
           <h2 id={id ? `${id}-title` : undefined} className="relative mx-auto max-w-[18ch] text-[length:var(--text-h2)] font-bold leading-[1.05] tracking-[-0.03em]">
             {title}

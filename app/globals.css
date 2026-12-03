@@ -220,15 +220,158 @@ details > summary::-webkit-details-marker {
   }
 }
 
-/* Section rhythm (Page System v4): a hairline between neighbouring sections and a raised tone that
-   stays visible in dark mode, so sections never run into each other. */
-main > .section + .section:not(.section-raised),
-main > .section-raised + .section {
-  border-top: 1px solid var(--rule);
+/* ---------- Page system: section rhythm, grid layer, glows (design/page-system) ---------- */
+
+/* Theme-aware helpers. Dark values follow the brand (bg #0A0B14, surface #12131F); light values keep
+   the same intent with enough contrast on white. */
+:root {
+  --section-line: rgba(11, 12, 20, 0.08);
+  --grid-line: rgba(109, 74, 255, 0.08);
+  /* Cyan text: the brand cyan in dark mode, a deeper cyan on light backgrounds (AA on white). */
+  --cyan-text: #0e7490;
+  --cyan-tick: #0e7490;
 }
-.section-raised {
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
+:root[data-theme="dark"] {
+  --section-line: rgba(255, 255, 255, 0.06);
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --cyan-text: #22d3ee;
+  --cyan-tick: #22d3ee;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --section-line: rgba(255, 255, 255, 0.06);
+    --grid-line: rgba(255, 255, 255, 0.045);
+    --cyan-text: #22d3ee;
+    --cyan-tick: #22d3ee;
+  }
+}
+
+/* Section rhythm: plain bg, grid, surface. A hairline between neighbouring sections so they never run
+   into each other. */
+main > section + section {
+  border-top: 0.5px solid var(--section-line);
+}
+
+/* Grid background on its own layer, so the section's content is never masked. */
+.bg-grid {
+  position: relative;
+  isolation: isolate;
+}
+.bg-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 120px 120px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
+}
+/* For a light section (bg #F4F3F8) in either theme. */
+.bg-grid-light {
+  --grid-line: rgba(109, 74, 255, 0.08);
+}
+
+/* Section header eyebrow. */
+.eyebrow {
+  color: var(--cyan-text);
+}
+
+/* Footer glow orbs. */
+.footer-orb {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 9999px;
+  filter: blur(40px);
+}
+.footer-orb-a {
+  width: 520px;
+  height: 520px;
+  left: -160px;
+  top: -220px;
+  background: rgba(109, 74, 255, 0.2);
+}
+.footer-orb-b {
+  width: 380px;
+  height: 380px;
+  right: 8%;
+  bottom: -200px;
+  background: rgba(34, 211, 238, 0.12);
+}
+@keyframes drift {
+  to {
+    transform: translate(70px, 50px) scale(1.12);
+  }
+}
+
+/* Button glow. Keyframes are named btn-pulse, not "pulse", so Tailwind's animate-pulse (hero demo) is untouched.
+   Primary pulses until hover or focus; outline buttons glow on hover. */
+@keyframes btn-pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--pulse-ring, rgba(109, 74, 255, 0.6));
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 16px var(--pulse-fade, rgba(109, 74, 255, 0));
+  }
+}
+.btn-pulse-inverse {
+  --pulse-ring: rgba(255, 255, 255, 0.5);
+  --pulse-fade: rgba(255, 255, 255, 0);
+}
+.btn-glow {
+  transition: box-shadow 0.25s ease, background-color 0.3s, border-color 0.3s, color 0.3s, transform 0.3s;
+}
+.btn-glow:hover {
+  box-shadow: 0 0 24px rgba(109, 74, 255, 0.35);
+}
+.btn-glow-inverse:hover {
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.35);
+}
+
+/* Checklist reveal: items slide in once the list is in view (Checklist adds .in). */
+.reveal-list.armed > li {
+  opacity: 0;
+  transform: translateX(14px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--i, 0) * 0.18s + 0.1s);
+}
+.reveal-list.armed.in > li {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .footer-orb-a {
+    animation: drift 16s ease-in-out infinite alternate;
+  }
+  .footer-orb-b {
+    animation: drift 20s ease-in-out infinite alternate-reverse;
+  }
+  .btn-pulse {
+    animation: btn-pulse 2.2s ease-out infinite;
+  }
+  .btn-pulse:hover,
+  .btn-pulse:focus-visible {
+    animation: none;
+  }
+  /* The homepage hero pop-up stays as it is. */
+  #top .btn-pulse {
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-list.armed > li {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ---------- AI employee pages (docs/design/PAGE_SYSTEM_V4.md) ---------- */

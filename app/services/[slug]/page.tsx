@@ -117,7 +117,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       </Section>
 
       {/* Process */}
-      <Section tone="raised" labelledBy="process-title">
+      <Section tone="grid" labelledBy="process-title">
         <SectionHeader id="process-title" title={ui.processTitle} />
         <ol className="grid gap-5 md:grid-cols-4">
           {s.process.map((p, i) => (

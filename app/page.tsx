@@ -152,7 +152,7 @@ export default function HomePage() {
       </Section>
 
       {/* 7. How it works */}
-      <Section id="process" labelledBy="process-title">
+      <Section id="process" tone="grid" labelledBy="process-title">
         <SectionHeader id="process-title" title={home.process.title} intro={home.process.intro || undefined} />
         <ol className="relative grid gap-10 md:grid-cols-4 md:gap-6">
           <span aria-hidden className="absolute left-[19px] top-2 h-[calc(100%-1rem)] w-px bg-rule md:left-0 md:top-[19px] md:h-px md:w-full" />
