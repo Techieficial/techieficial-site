@@ -76,7 +76,7 @@ export const offers: Offer[] = [
     slug: "ai-front-office",
     name: "AI Front Office",
     tagline: "The full 4-person AI team.",
-    bestFor: "Every lead answered, followed up and booked",
+    bestFor: "Leads answered, followed up and booked, managed for you",
     setup: 3500,
     monthly: 1297,
     minimumTerm: "3-month minimum",
@@ -91,7 +91,7 @@ export const offers: Offer[] = [
   {
     slug: "ai-receptionist-starter",
     name: "AI Receptionist Starter",
-    tagline: "Never miss a call again.",
+    tagline: "Picks up when you can't.",
     bestFor: "Owners who miss calls but aren't ready for the full team",
     setup: 1497,
     monthly: 497,

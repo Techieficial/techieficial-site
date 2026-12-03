@@ -85,7 +85,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Will customers know they are speaking to an AI?",
-        a: "We recommend AI agents introduce themselves as virtual assistants. They hand over to a person whenever needed.",
+        a: "Yes. Our AI agents tell every caller they're an AI assistant at the start of the call. They hand over to a person whenever needed.",
         home: true,
       },
       {

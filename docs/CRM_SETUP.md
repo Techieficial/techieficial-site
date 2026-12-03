@@ -34,7 +34,7 @@
 Send flat key/value fields (JSON or form-encoded). The CRM workflow maps these exact keys:
 
 - **Contact:** `first_name`, `last_name`, `email`, `phone`, `company_name`
-- **Routing:** `source` (which form, e.g. `contact-form`, `newsletter`, `demo-callme`, `audit`, `calculator`) and `tag` (one of: `booked-call`, `contact-form`, `demo-callme`, `test-build`, `newsletter`, `academy-waitlist`, `agency-partner`, `engine-builder`, `audit`, `calculator`)
+- **Routing:** `source` (which form, e.g. `contact-form`, `newsletter`, `demo-callme`, `audit`, `calculator`) and `tag` (one of: `booked-call`, `contact-form`, `demo-callme`, `test-build`, `newsletter`, `academy-waitlist`, `agency-partner`, `engine-builder`, `audit`, `calculator`, `founding-client`). `founding-client` comes from the /founding application (W-T2 6.6); add it to the CRM workflow before the founding offer opens.
 - **Answers:** `business_type`, `business_size`, `main_goal`, `budget_range`, `message`, `product_interest`, `selected_services`, `sms_consent` (`true`/`false`)
 - **Tracking:** `page_url`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`
 

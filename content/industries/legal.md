@@ -1,36 +1,40 @@
 ---
 slug: legal
-name: Legal
-navName: Legal
-headline: Answer every potential client before another firm does.
-intro: People looking for a lawyer often contact several firms at once. We build the system that responds fast, screens enquiries and books consultations, so your team spends time on qualified matters.
-seoTitle: Marketing and AI for Law Firms | Techieficial
-description: Respond to every enquiry fast, screen potential clients and book consultations. CRM automation, AI intake and training for law firms.
+name: Law firms
+navName: Law firms
+headline: Fewer enquiries lost to voicemail. Consultations booked on your rules.
+# Sub line hidden until the owner names the practice areas (W-T2 6.4, section 8):
+# "For small firms in [practice areas]."
+answerFirst: Techieficial gives small law firms an AI receptionist that answers calls, takes contact details and basic matter type, books consultations under your rules and routes urgent matters to your team. It never gives legal advice and tells callers at the start that it's an AI assistant.
+cta: strategy
+seoTitle: Law Firm Answering Service with AI | Techieficial
+description: A law firm answering service with AI. Answer more enquiries, capture intake basics and book consultations. It never gives legal advice. Managed for you.
 pains:
-  - title: Enquiries arrive out of hours
-    body: Many people search for legal help in the evening. Enquiries that wait until morning often go elsewhere.
-  - title: Intake takes up fee-earner time
-    body: Lawyers and paralegals spend hours on calls with people whose matters are not a fit.
-  - title: Follow-up is inconsistent
-    body: Potential clients who do not book right away rarely hear from the firm again.
+  - title: Potential clients call other firms when you don't pick up
+  - title: Intake takes up paralegal time
+  - title: After-hours calls go to voicemail
 workflow:
-  - title: Potential client gets in touch
-    body: The AI intake agent answers by phone or chat, any time of day.
-  - title: Screening questions
-    body: The agent asks your intake questions and records the answers in the CRM.
-  - title: Consultation booked
-    body: Qualified enquiries book a consultation straight into the right calendar.
-  - title: Follow-up
-    body: People who do not book get polite follow-ups until they decide.
+  - title: A call comes in
+    body: The AI says it's an AI assistant at the start of the call.
+  - title: Intake basics
+    body: It takes contact details and basic matter type only, no case facts.
+  - title: Consultation booked or held
+    body: It books a consultation or, if your firm runs conflict checks, holds the booking until your team clears it.
+  - title: Urgent matters routed
+    body: Urgent matters transfer to the on-call contact.
+neverDoes:
+  - Give legal advice
+  - Assess a case
+  - Collect case facts beyond what you approve
+  - Quote fees you haven't approved
+  - Promise outcomes
 packageKey: convert
-packageWhy: The AI Front Office adds AI intake and follow-up, so every enquiry gets a fast, consistent response.
-services: [ai-agents, marketing-automation, training]
+packageWhy: The AI Front Office answers, takes intake basics, books consultations on your rules and routes urgent matters, built and managed for you.
+services: [ai-agents, marketing-automation]
 faqs:
-  - q: Will the AI give legal advice?
-    a: No. The agent collects information and books consultations. It is set up to never give legal advice.
-  - q: Can intake questions differ by practice area?
-    a: Yes. We set up separate intake flows for each practice area you want to cover.
-  - q: Can you train our staff to use AI safely?
-    a: Yes. Our training covers practical use of AI tools and the limits your firm sets for them.
-status: needs-review
+  - q: Is client information confidential?
+    a: Only the basics you approve are collected, and they're stored in the CRM account we manage for you. Call audio and messages are processed by the CRM's phone and AI providers to run the service. Check your own professional obligations before go-live; we'll set what the AI may and may not ask.
+  - q: Can it screen out matters we don't take?
+    a: Yes. You list the matter types you accept and it politely refers out the rest.
+status: approved
 ---

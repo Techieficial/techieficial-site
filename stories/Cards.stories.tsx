@@ -49,12 +49,10 @@ const sample = {
   client: "Sample",
   industry: "Sample industry",
   country: "Sample country",
-  results: [
-    { value: "00", label: "Sample metric one" },
-    { value: "00", label: "Sample metric two" },
-  ],
+  tags: ["Sample tag one", "Sample tag two", "Sample tag three"],
+  videos: [{ title: "Sample video", url: "https://www.loom.com/share/00000000000000000000000000000000" }],
 } as unknown as CaseStudy;
-export const CaseStudy_: Story = { name: "Case study (sample data)", render: () => <div className="max-w-md"><CaseStudyCard study={sample} /></div> };
+export const CaseStudy_: Story = { name: "Project story card (sample data)", render: () => <div className="max-w-md"><CaseStudyCard study={sample} /></div> };
 
 export const Steps: Story = {
   render: () => (

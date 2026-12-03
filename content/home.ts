@@ -2,14 +2,14 @@
 
 export const home = {
   seo: {
-    title: "AI Team for Service Businesses | Techieficial",
+    title: "AI Receptionist and Follow-up | Techieficial",
     description:
-      "Hire an AI team that answers every call, replies to every lead, follows up and books jobs 24/7. Built, trained and managed for you.",
+      "AI receptionist and follow-up for service businesses: an AI team that picks up when you can't, replies within minutes and books jobs. Managed for you.",
   },
   hero: {
     tag: "AI teams for service businesses",
     titleStart: "Hire an AI team that",
-    titleHighlight: "answers every lead",
+    titleHighlight: "picks up when you can't",
     titleEnd: ".",
     sub: "Your AI Receptionist, Lead Responder, Follow-up Agent and Reviews Agent work 24/7 inside your CRM. Calls get answered, leads get booked and reviews keep coming in. We build, train and manage the team for you.",
     /** Hero button (goes to the Demo Lab) and the small line under it. */
@@ -20,15 +20,18 @@ export const home = {
     /** Real numbers only. Leave empty to hide the stat chips. */
     stats: [] as { value: number; suffix?: string; label: string }[],
   },
+  /** Plain "what we sell today" line under the hero sub (W-T2 section 2, edit 4). */
+  whatWeDo: "We set up, run and improve AI agents inside your CRM, starting with answering, follow-up and reviews.",
+  /** Founder track record under the hero buttons (W-T2 section 2, edit 3). Not a claim about Techieficial clients. */
   trust: {
-    lead: "Trusted by service businesses in",
+    lead: "Built by a CRM architect who has delivered 13+ client systems across",
     countries: ["the US", "UK", "Canada", "Australia", "New Zealand"],
   },
   story: {
     title: "Follow one lead through your AI team.",
     intro: "Here is what happens when a homeowner calls your business after hours.",
     steps: [
-      { time: "7:42 PM", title: "The call.", story: "A homeowner's AC stops working. They call three companies. Yours is the only one that answers.", ai: "Your AI Receptionist picks up on the first ring, asks what's wrong and checks if it's an emergency." },
+      { time: "7:42 PM", title: "The call.", story: "A homeowner's AC stops working. They call three companies. Yours is the only one that answers.", ai: "Your AI Receptionist picks up, asks what's wrong and checks if it's an emergency." },
       { time: "7:45 PM", title: "The booking.", story: "The caller picks a slot for 8 AM.", ai: "The booking goes straight into your calendar, and the caller gets a text confirmation." },
       { time: "7:46 PM", title: "You are in the loop.", story: "", ai: "You get a short summary: name, address, problem, booked time. The contact is logged and tagged in your pipeline." },
       { time: "Meanwhile", title: "A web lead.", story: "Someone fills in your website form and never books.", ai: "Your AI Lead Responder replies within minutes and the Follow-up Agent follows up on a set schedule until they book, reply or opt out." },
@@ -73,6 +76,8 @@ export const home = {
     demoLine: "And our demo line is answered by the same AI Receptionist we build for clients.",
     close: "If it's good enough to run our business, it's ready to run yours.",
     button: "Look inside Techieficial",
+    /** Shown once project stories are live. */
+    workButton: "See builds we've done",
   },
   demo: {
     title: "Don't take our word for it. Call it.",
@@ -123,7 +128,7 @@ export const home = {
     title: "Questions, answered.",
     link: "See all questions",
     items: [
-      { q: "Will callers know they're talking to AI?", a: "The AI Receptionist sounds natural, and it can introduce itself as your virtual assistant. We recommend being upfront; most callers care more about getting booked than who answers." },
+      { q: "Will callers know they're talking to AI?", a: "Yes. The AI Receptionist tells every caller it's an AI assistant at the start of the call. Most callers care more about getting booked than who answers." },
       { q: "What if a call is an emergency or too complex?", a: "It transfers the call to you or your on-call number, following rules you set." },
       { q: "Do I need a new CRM?", a: "No. If you already use our CRM, we build inside it. If not, we host one for you." },
       { q: "How long until it's live?", a: "The AI Receptionist Starter goes live in 7 to 10 business days. The full AI Front Office takes 14 to 21 days." },

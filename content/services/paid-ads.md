@@ -71,4 +71,4 @@ industries: [home-services, legal]
 status: needs-review
 ---
 
-Paid ads work best when they are one part of a system. We plan ads together with your CRM and your creative, so every lead gets answered and every dollar can be traced.
+Paid ads work best when they are one part of a system. We plan ads together with your CRM and your creative, so leads get answered fast and every dollar can be traced.

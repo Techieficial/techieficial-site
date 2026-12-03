@@ -1,7 +1,7 @@
 ---
 slug: speed-to-lead
-title: "Speed to lead: why replying in a minute beats replying in an hour"
-seoTitle: "Speed to Lead: Reply in a Minute, Not an Hour"
+title: "Speed to lead: why replying in minutes beats replying in an hour"
+seoTitle: "Speed to Lead: Reply in Minutes, Not Hours"
 description: Why the first business to reply to a web or ad lead often wins the job, and how to reply within minutes without staring at your phone.
 date: 2026-11-25
 author: Techieficial team

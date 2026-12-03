@@ -36,6 +36,11 @@ describe("buildCsp", () => {
     expect(directive(csp, "img-src")).toContain("https://i.ytimg.com");
     expect(directive(csp, "connect-src")).toContain("https://chat.example.org");
   });
+  it("allows Loom frames only when a published project story has a walkthrough", () => {
+    expect(directive(buildCsp(base), "frame-src")).not.toContain("loom.com");
+    expect(directive(buildCsp({ ...base, loom: true }), "frame-src")).toContain("https://www.loom.com");
+  });
+
   it("uses frame-src 'none' when nothing may be framed, and origin() ignores bad URLs", () => {
     expect(directive(buildCsp({ ...base, calendarOrigins: [""] }), "frame-src")).toBe("frame-src 'none'");
     expect(origin("not a url")).toBe("");

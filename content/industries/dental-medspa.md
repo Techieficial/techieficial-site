@@ -1,5 +1,6 @@
 ---
 slug: dental-medspa
+draft: true
 name: Dental and med spa
 navName: Dental and med spa
 headline: Fill the chair without adding front desk staff.

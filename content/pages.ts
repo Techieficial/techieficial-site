@@ -23,9 +23,11 @@ export const nav = {
   byIndustry: "By industry",
   industries: [
     { label: "Home services", href: "/industries/home-services" },
-    { label: "Dental and med spa", href: "/industries/dental-medspa" },
-    { label: "Legal", href: "/industries/legal" },
-    { label: "Agencies", href: "/agencies" },
+    { label: "Tradies and contractors", href: "/industries/trades" },
+    { label: "Rental agents", href: "/industries/rental-agents" },
+    { label: "Gyms and studios", href: "/industries/gyms" },
+    { label: "Law firms", href: "/industries/legal" },
+    { label: "Agencies (white label)", href: "/agencies" },
   ] as NavLinkDef[],
   moreServices: "More services",
   services: [
@@ -97,8 +99,10 @@ export const footer = {
       title: "Industries",
       links: [
         { label: "Home services", href: "/industries/home-services" },
-        { label: "Dental and med spa", href: "/industries/dental-medspa" },
-        { label: "Legal", href: "/industries/legal" },
+        { label: "Tradies and contractors", href: "/industries/trades" },
+        { label: "Rental agents", href: "/industries/rental-agents" },
+        { label: "Gyms and studios", href: "/industries/gyms" },
+        { label: "Law firms", href: "/industries/legal" },
       ],
     },
     {
@@ -107,7 +111,9 @@ export const footer = {
         { label: "Demo Lab", href: "/demo" },
         { label: "Missed-call calculator", href: "/tools/missed-call-calculator" },
         { label: "Free audit", href: "/audit" },
-        { label: "Work", href: "/work" },
+        { label: "AI team assessment", href: "/assessment" },
+        { label: "ROI calculator", href: "/tools/roi-calculator" },
+        { label: "Project stories", href: "/work" },
         { label: "Blog", href: "/blog" },
         { label: "FAQ", href: "/faq" },
       ],
@@ -144,7 +150,7 @@ export const servicesHub = {
   title: "More ways we grow your business.",
   intro: "Add these to your AI team, or hire them on their own.",
   pairsTitle: "Pairs with your AI team",
-  pairsBody: "Every lead these services bring in is answered, followed up and booked by your AI team, and logged in your CRM.",
+  pairsBody: "Leads these services bring in are answered, followed up and booked by your AI team, and logged in your CRM.",
   pairsLink: "Meet the AI team",
   connectTitle: "How the services connect",
   connect: [
@@ -211,20 +217,31 @@ export const pricingPage = {
   monthly: "Monthly from",
 };
 
+/** Project stories (W-T2 6.7). */
 export const workPage = {
   seo: {
-    title: "Work | Techieficial",
-    description: "Case studies of CRM automation, AI agents, ads and video built by Techieficial, with the real results they delivered.",
+    title: "CRM Automation Case Studies | Techieficial",
+    description: "CRM automation case studies: real systems our founder built and delivered before Techieficial, with walkthrough videos. Shown with permission.",
   },
-  title: "Our work",
-  intro: "Real projects, real numbers.",
+  title: "Builds we've done.",
+  intro: "Real systems, built and delivered by our founder before Techieficial. Each one is shown with the client's permission or described without naming them.",
   filterAll: "All services",
+  label: "Founder's past work",
+  watch: "Watch the walkthrough",
+  crumb: "Project stories",
+  whoTitle: "Who",
+  beforeTitle: "Before",
+  builtTitle: "What was built",
+  changedTitle: "What changed",
+  videosTitle: "Walkthrough",
+  playVideo: "Play video",
+  forYouTitle: "What this means for you",
 };
 
 export const agenciesPage = {
   seo: {
-    title: "White-Label Fulfillment for Agencies | Techieficial",
-    description: "CRM builds, AI agents and AI video delivered under your agency's brand. Sell more services without hiring a build team.",
+    title: "White Label AI Receptionist for Agencies | Techieficial",
+    description: "White label AI receptionist and CRM automation, delivered under your agency's brand. Sell more services without hiring a build team.",
   },
   title: "Sell AI teams under your brand. We build them.",
   intro: "We deliver AI Receptionists, AI Front Offices, CRM builds and AI video under your brand, with full white-label and NDA. You own the relationship, we do the fulfillment.",
@@ -253,8 +270,8 @@ export const agenciesPage = {
 
 export const academyPage = {
   seo: {
-    title: "Academy: Train Your Humans | Techieficial",
-    description: "Courses, mentorship and corporate training on running a business with AI employees, from the people who build them. Join the waitlist.",
+    title: "Learn AI Automation for Business: Academy | Techieficial",
+    description: "Learn AI automation for business: courses, mentorship and staff training on working with AI employees, from the people who build them.",
   },
   title: "Your AI team is ready. Is your human team?",
   intro: "Courses, mentorship and corporate training on running a business with AI employees, from the people who build them.",
@@ -324,7 +341,7 @@ export const blogPage = {
     description: "Practical guides on CRM automation, AI agents, ads and AI video for service businesses.",
   },
   title: "Blog",
-  intro: "Practical guides on answering every lead, automating follow-up and using AI well.",
+  intro: "Practical guides on answering leads fast, automating follow-up and using AI well.",
   toc: "On this page",
   related: "Related articles",
   minRead: "min read",
@@ -377,7 +394,11 @@ export const forms = {
   email: "Work email",
   phone: "Mobile number",
   businessType: "Type of business",
-  businessTypes: ["Home services", "Dental or med spa", "Legal", "Real estate", "Agency", "E-commerce", "Other"],
+  businessTypes: ["Home services", "Trades or contracting", "Rental or letting agency", "Gym or studio", "Law firm", "Real estate", "Agency", "E-commerce", "Other"],
+  staff: "Staff",
+  staffOptions: ["Just me", "2 to 10", "11 to 50", "Over 50"],
+  volume: "Calls or leads a month",
+  volumeOptions: ["Under 30", "30 to 99", "100 to 300", "Over 300"],
   goal: "Main goal",
   goals: ["Stop missing leads", "Get more leads", "Make more content", "Train my team", "White-label for my agency"],
   budget: "Monthly budget",
@@ -460,4 +481,80 @@ export const ui = {
   serviceCtaTitle: "Ready to see {name} working for your business?",
   serviceCtaBody: "Book a strategy call and we will show you what we would build first.",
   industryCtaTitle: "Ready to build this for your business?",
+  answerFirstLabel: "In short",
+  neverDoesTitle: "What it never does",
+  neverDoesIntro: "Those decisions stay with your team.",
+  experienceLink: "See the project story",
+  industryCtas: {
+    audit: { label: "Book a free audit", href: "/audit" },
+    tryReceptionist: { label: "Try the AI Receptionist", href: "/demo" },
+  },
+};
+
+/** Shared copy for every industry page (W-T2 section 6, "Applies to every industry page"). */
+export const industryShared = {
+  disclosure:
+    "Your AI receptionist tells every caller it's an AI assistant at the start of the call. Calls may be recorded and transcribed; callers who don't want that can ask for a callback from your team.",
+  faqs: [
+    {
+      q: "Do I have to switch software?",
+      a: "No. Your AI team runs in a CRM account we set up and manage. It can work alongside your existing calendar, job or property software; exactly what connects is confirmed before you pay, not after.",
+    },
+    {
+      q: "What if it can't help?",
+      a: "It hands the caller to your team, takes a message, or books a callback, following rules you approve. You get the details by text.",
+    },
+  ],
+};
+
+/** Founding-client offer (W-T2 6.6, copy from docs/PROOF_PACK.md section 3). Hidden until siteConfig.founding.approved. */
+export const foundingPage = {
+  seo: {
+    title: "Founding Client Offer: AI Front Office | Techieficial",
+    description: "Be one of our first 3 AI Front Office clients: the full AI team, built and managed for you, at a founding price. Limited places.",
+  },
+  crumb: "Founding offer",
+  title: "Be one of our first 3 AI Front Office clients.",
+  intro:
+    "Get the full AI Front Office, built and managed for you, at a founding price. In return, we measure the results together and, if you're happy, you tell others.",
+  body: "We're opening Techieficial with three founding clients. You get every agent: the AI Receptionist, AI Lead Responder, AI Follow-up Agent and AI Reviews Agent, trained for your trade and checked by a person every week.",
+  getTitle: "What you get",
+  get: [
+    "Setup at half price: {foundingSetup} instead of {setup}",
+    "{foundingMonthly} a month for your first {months} months instead of {monthly}",
+    "Live in 10 to 14 days",
+    "A Revenue Recovered report every week",
+  ],
+  askTitle: "What we ask",
+  ask: [
+    "Let us measure before and after",
+    "Two short feedback calls, at day 30 and day 90",
+    "If you're happy, a short testimonial and permission to share your results",
+  ],
+  button: "Apply for a founding place",
+  underButton: "3 places. Service businesses in the US, UK, Australia and New Zealand.",
+  placesLeft: "Places left: {n} of 3",
+  full: "All founding places are taken. The AI Front Office is still open at the regular price.",
+  fullLink: "See the AI Front Office",
+  terms: {
+    title: "Founding terms",
+    regular: "Regular price",
+    regularLine: "{setup} setup + {monthly}/month",
+    founding: "Founding price",
+    foundingLine: "{foundingSetup} setup + {foundingMonthly}/month for {months} months, then {monthly}/month",
+    places: "Places left",
+    qualifies: "Who qualifies",
+    qualifiesBody: "A service business with 2 to 50 staff and 100 or more calls or leads a month, in the US, UK, Australia or New Zealand.",
+    agrees: "What you agree to",
+    agreesBody:
+      "Share before and after numbers we measure together (calls answered, reply time, booked jobs), a 15-minute feedback call at day 30 and day 90, and, if you're happy, a written testimonial in your own words and permission to publish the case study, named or anonymous, after you approve the draft. You can say no to the testimonial.",
+    usage: "Phone, SMS and AI usage billed at cost.",
+    /** Hidden until the owner confirms minimum term and cancellation (W-T2 6.6 [OWNER]). */
+    termsLine: undefined as string | undefined,
+  },
+  formTitle: "Apply for a founding place",
+  /** Founding price (suggested in docs/PROOF_PACK.md; owner sets the final numbers before approving). */
+  price: { setup: 1750, monthly: 997, months: 6 },
+  homeCard: { title: "Founding offer: 3 places", body: "The AI Front Office at a founding price, in exchange for honest feedback.", link: "See the founding offer" },
+  frontOfficeCallout: "Founding offer: 3 places at a founding price.",
 };

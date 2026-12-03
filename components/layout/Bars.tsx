@@ -23,9 +23,16 @@ export function MobileBar() {
   );
 }
 
-/** Closable announcement shown only when the live demo number exists. */
+/** True while the founding offer is approved and real places remain (W-T2 1.3). */
+export const foundingOpen = () => siteConfig.founding.approved && (siteConfig.founding.placesLeft ?? 0) > 0;
+
+/**
+ * Closable announcement bar. While founding places remain it shows the founding offer;
+ * otherwise it shows the live demo line, only when the demo number exists.
+ */
 export function AnnouncementBar() {
   const phone = siteConfig.contact.demoPhone;
+  const founding = foundingOpen();
   const [hidden, setHidden] = useState(true);
   useEffect(() => {
     try {
@@ -36,12 +43,18 @@ export function AnnouncementBar() {
       setHidden(false);
     }
   }, []);
-  if (!phone || !siteConfig.announcement.enabled || hidden) return null;
+  if (hidden || (!founding && (!phone || !siteConfig.announcement.enabled))) return null;
   return (
     <div className="relative z-50 flex items-center justify-center gap-3 bg-electric px-10 py-2 text-center text-sm font-medium text-on-accent">
-      <a href={telHref(phone)} data-event="demo_call_started" className="underline-offset-2 hover:underline">
-        {siteConfig.announcement.text}
-      </a>
+      {founding ? (
+        <Link href={siteConfig.founding.href} className="underline-offset-2 hover:underline">
+          {siteConfig.founding.barText}
+        </Link>
+      ) : (
+        <a href={telHref(phone!)} data-event="demo_call_started" className="underline-offset-2 hover:underline">
+          {siteConfig.announcement.text}
+        </a>
+      )}
       <button
         type="button"
         aria-label="Close announcement"

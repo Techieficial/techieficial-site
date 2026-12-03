@@ -51,7 +51,7 @@ describe("toCrmPayload", () => {
     expect(p.sms_consent).toBe("false");
   });
   it("uses only tags from the CRM allowed list", () => {
-    const allowed = ["lead-qualified", "lead-hot-nurture", "lead-nurture", "demo-interview", "contact-form", "demo-callme", "test-build", "newsletter", "academy-waitlist", "agency-partner", "engine-builder", "audit", "calculator"];
+    const allowed = ["lead-qualified", "lead-hot-nurture", "lead-nurture", "demo-interview", "contact-form", "demo-callme", "test-build", "newsletter", "academy-waitlist", "agency-partner", "engine-builder", "audit", "calculator", "founding-client"];
     for (const source of Object.keys(leadSources)) {
       const p = toCrmPayload(parse({ source, company: "Test Co" }), {});
       expect(allowed).toContain(p.tag);

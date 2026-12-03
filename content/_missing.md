@@ -72,3 +72,16 @@ Supplied on Nov 24, 2026 (docs/CRM_SETUP.md): business emails (hello@, support@)
 ## Later pages
 
 - [ ] Real estate industry page (menu link hidden until the page exists).
+
+## W-T2 v3.2 (Dec 2, 2026): hidden until you answer
+
+- [ ] **Project stories: client naming.** Confirm which of ARC London, SBG Atlanta, Elite Property Marketing and Artillery Philippines can be named (or should be anonymous), check each Loom for visible client data, then set `draft: false` in `content/work/<story>.md`. Until at least one story is live, `/work`, the homepage "See builds we've done" button, the footer "Project stories" link and the "Founder's past work" lines on the gyms and rental pages stay hidden.
+- [ ] **Stories, "Before" line:** SBG Atlanta, Elite Property Marketing and Artillery use your general note "The work was done manually." Confirm or give the specifics.
+- [ ] **Elite Property Marketing: country** (left out until you say).
+- [ ] **Trades page experience line** (Queensland builder) links to the DJ Development Group story, which needs a "before" line and one confirmed result first. Hidden until that story is published.
+- [ ] **Founding offer: approve the discount** (suggested $1,750 setup, $997/month for 6 months) in `content/pages.ts` (`foundingPage.price`), then set `siteConfig.founding.approved: true` and the real `placesLeft`. Until then `/founding`, its announcement bar and the homepage card stay hidden. The CRM also needs the tag `founding-client` (new form source `founding`).
+- [ ] **Founding offer: minimum term and cancellation** for the terms box (`foundingPage.terms.termsLine`). Hidden until filled.
+- [ ] **Founding copy conflicts to settle before approving:** the Proof Pack says "Live in 10 to 14 days" but the homepage FAQ says the AI Front Office takes 14 to 21 days; it promises "A Revenue Recovered report every week" but the monthly fee covers "a monthly report".
+- [ ] **Law firms: practice areas** for the sub line (W-T2 6.4). Hidden until named.
+- [ ] **Rental agents: tenant data FAQ** needs you to confirm who owns the CRM account and data export on cancellation (W-T2 6.2). Hidden until confirmed.
+

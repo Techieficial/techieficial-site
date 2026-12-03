@@ -217,3 +217,21 @@ test("Team Builder recommends an offer by the v3 rules and passes the choices to
   await expect(page).toHaveURL(/\/demo\?package=AI(\+|%20)Front(\+|%20)Office/);
   await expect(page.getByRole("button", { name: "Start my interview" })).toBeVisible();
 });
+
+test("founding application is tagged founding-client", async ({ page }) => {
+  // Its own client address, so the earlier form tests don't use up the per-address rate limit.
+  await page.setExtraHTTPHeaders({ "x-forwarded-for": "203.0.113.9" });
+  const res = await page.goto("/founding");
+  test.skip(res?.status() === 404, "Founding offer not approved yet (siteConfig.founding)");
+  const form = page.locator("#apply form");
+  const email = `founding+${Date.now()}@techieficial.com`;
+  await form.getByLabel("Your name").fill("Founding Test");
+  await form.getByLabel("Work email").fill(email);
+  await form.getByLabel(/Business name/).fill("Founding Plumbing");
+  await form.getByLabel(/Staff/).selectOption("2 to 10");
+  await form.getByLabel(/Calls or leads a month/).selectOption("100 to 300");
+  await form.getByRole("button", { name: "Apply for a founding place" }).click();
+  const lead = await leadFor(page, email);
+  expect(lead.tag).toBe("founding-client");
+  expect(String(lead.message)).toContain("Staff: 2 to 10");
+});

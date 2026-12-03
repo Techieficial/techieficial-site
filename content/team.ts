@@ -274,7 +274,7 @@ export const team: TeamMember[] = [
     cardSkills: ["Replies within minutes on SMS, web chat, Facebook and Instagram", "Qualifies leads", "Books them into your calendar"],
     replaces: "Leads waiting hours for a reply.",
     seo: {
-      title: "AI Lead Responder | Techieficial",
+      title: "Speed to Lead Automation: AI Lead Responder | Techieficial",
       description: "Web, ad and social leads get a reply within minutes, day or night. The AI Lead Responder qualifies them and books them into your calendar.",
     },
     h1: "Leads answered in minutes, not hours.",
@@ -440,7 +440,7 @@ export const team: TeamMember[] = [
     cardSkills: ["Chases unbooked leads and open quotes", "Invites no-shows to rebook", "Wakes up old customers"],
     replaces: "The follow-up nobody has time for.",
     seo: {
-      title: "AI Follow-up and Reactivation Agent | Techieficial",
+      title: "Automated Lead Follow-up: AI Follow-up Agent | Techieficial",
       description: "Follow-up for unbooked leads, quiet quotes and no-shows, on a set schedule until they book, reply or opt out. Built and managed for you.",
     },
     h1: "The follow-up you never have time for.",
@@ -600,7 +600,7 @@ export const team: TeamMember[] = [
     cardSkills: ["Asks for a review after every job", "Drafts replies for you to approve", "Passes problems straight to you"],
     replaces: "\"We should really ask for reviews.\"",
     seo: {
-      title: "AI Reviews Agent | Techieficial",
+      title: "Automated Google Review Requests | Techieficial",
       description: "Automated Google review requests after every completed job. Every customer gets the same link, and replies are drafted for you to approve.",
     },
     h1: "Every job ends with a review request.",
@@ -788,7 +788,7 @@ export const teamPage = {
     description: "AI Receptionist, Lead Responder, Follow-up Agent and Reviews Agent. Hire one or the whole team, built and managed for you.",
   },
   title: "Four AI employees. One front office that never closes.",
-  intro: "Hire one to fix your biggest leak, or hire the whole team and let every lead get answered, followed up and booked.",
+  intro: "Hire one to fix your biggest leak, or hire the whole team and let your leads get answered, followed up and booked.",
   cardsTitle: "The team",
   includedIn: "Included in AI Front Office",
   alsoAlone: "Also sold alone as the AI Receptionist Starter",

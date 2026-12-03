@@ -9,7 +9,7 @@ services: [ai-agents, marketing-automation]
 status: needs-review
 ---
 
-## Two ways to never miss a call
+## Two ways to answer calls when you can't
 
 If you are missing calls, the two most common fixes are a traditional answering service, where people answer on your behalf, and an AI receptionist, where an AI voice agent answers. Both can work. The right choice depends on what you need the call to achieve.
 
@@ -17,7 +17,7 @@ If you are missing calls, the two most common fixes are a traditional answering 
 
 **An answering service** takes messages and, depending on the plan, can follow simple scripts. A person answers, which some callers prefer. Most services send you the message and leave the follow-up to you.
 
-**An AI receptionist** answers every call, day and night, using the information and rules you give it. It can answer common questions, capture details, and book appointments directly into your calendar. It can also send details straight into your CRM and trigger a follow-up text.
+**An AI receptionist** picks up when you can't, day or night, using the information and rules you give it. It can answer common questions, capture details, and book appointments directly into your calendar. It can also send details straight into your CRM and trigger a follow-up text.
 
 ## How they compare
 

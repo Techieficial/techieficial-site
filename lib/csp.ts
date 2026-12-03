@@ -16,6 +16,8 @@ export type CspInput = {
   chatOrigin?: string;
   /** True when Demo Lab videos (YouTube or Vimeo) exist. */
   videos: boolean;
+  /** True when a published project story has a Loom walkthrough. */
+  loom?: boolean;
 };
 
 export const origin = (url?: string) => {
@@ -37,6 +39,7 @@ export function buildCsp(i: CspInput): string {
   const meta = metaPixel ? ["https://connect.facebook.net"] : [];
   const metaData = metaPixel ? ["https://www.facebook.com"] : [];
   const videoFrames = i.videos ? ["https://www.youtube-nocookie.com", "https://player.vimeo.com"] : [];
+  const loomFrames = i.loom ? ["https://www.loom.com"] : [];
   const videoImages = i.videos ? ["https://i.ytimg.com", "https://i.vimeocdn.com"] : [];
 
   const directives: [string, string[]][] = [
@@ -46,7 +49,7 @@ export function buildCsp(i: CspInput): string {
     ["img-src", ["'self'", "data:", "blob:", ...googleData, ...clarityHosts, ...metaData, ...videoImages]],
     ["font-src", ["'self'", "data:"]],
     ["connect-src", ["'self'", ...turnstile, ...googleData, ...clarityHosts, ...metaData, ...chat]],
-    ["frame-src", [...turnstile, ...videoFrames, ...i.calendarOrigins, ...chat]],
+    ["frame-src", [...turnstile, ...videoFrames, ...loomFrames, ...i.calendarOrigins, ...chat]],
     ["media-src", ["'self'"]],
     ["object-src", ["'none'"]],
     ["base-uri", ["'self'"]],

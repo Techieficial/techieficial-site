@@ -34,8 +34,6 @@ export const playbookNiches = [
   "Automotive repair shops",
   "Property management companies",
   "Real estate agencies",
-  "Dental clinics",
-  "Med spas and aesthetic clinics",
   "Law firms and legal intake",
   "Fitness centers and martial arts academies",
   "Education and training providers",
@@ -45,11 +43,11 @@ export const productPages: ProductPage[] = [
   {
     slug: "ai-front-office",
     seo: {
-      title: "AI Front Office: Your 4-Person AI Team | Techieficial",
-      description: "Four AI employees answer every call, reply to new leads within minutes, follow up until they book and collect reviews. Managed for you.",
+      title: "Done-for-You AI Receptionist and Follow-up | Techieficial",
+      description: "A done-for-you AI receptionist and follow-up team: picks up when you can't, replies within minutes, follows up and asks for reviews. Managed for you.",
     },
-    h1: "Hire a full front office that never misses a lead.",
-    sub: "Four AI employees answer every call, reply to new leads within minutes, follow up until they book and collect reviews after every job. Built on your CRM, trained on your business, managed every month.",
+    h1: "Hire a full front office that picks up when you can't.",
+    sub: "Four AI employees pick up when you can't, reply to leads within minutes, follow up on a set schedule until they book, reply or opt out, and ask every customer for a review after a completed job. Built on your CRM, trained on your business, managed every month.",
     priceNotes: ["3-month minimum.", "Phone, SMS and email usage billed at cost."],
     whoFor: "Service businesses that get leads every day and lose some to missed calls, slow replies or no follow-up. Especially home services and trades.",
     whatYouGet: [
@@ -74,7 +72,7 @@ export const productPages: ProductPage[] = [
       title: "AI Growth Team: More Leads, All Handled | Techieficial",
       description: "Everything in the AI Front Office, plus paid ads, AI video creatives and a custom AI agent for your back office.",
     },
-    h1: "More leads in, every lead handled.",
+    h1: "More leads in, all handled by your AI team.",
     sub: "Everything in the AI Front Office, plus paid ads, AI video creatives and a custom AI agent for your back office.",
     priceNotes: ["Ad spend is paid directly by you.", "3-month minimum.", "Phone, SMS and email usage billed at cost."],
     whatYouGet: [
@@ -90,11 +88,11 @@ export const productPages: ProductPage[] = [
   {
     slug: "ai-receptionist-starter",
     seo: {
-      title: "AI Receptionist Starter: Never Miss a Call | Techieficial",
-      description: "An AI Receptionist that answers every call 24/7, books callers into your calendar and texts back anyone who hangs up. Live in 7 to 10 days.",
+      title: "AI Receptionist for Small Business: Starter | Techieficial",
+      description: "An AI receptionist for small business that picks up when you can't, books callers into your calendar and texts back anyone who hangs up.",
     },
-    h1: "Never miss another call.",
-    sub: "An AI Receptionist that answers every call 24/7, books callers into your calendar and texts back anyone who hangs up. Live in 7 to 10 business days.",
+    h1: "An AI Receptionist that picks up when you can't.",
+    sub: "It picks up when you can't, day or night, books callers into your calendar and texts back anyone who hangs up. Live in 7 to 10 business days.",
     priceNotes: ["Phone, SMS and email usage billed at cost."],
     whatYouGet: [
       { body: "CRM workspace setup" },
@@ -136,8 +134,8 @@ export const productPages: ProductPage[] = [
   {
     slug: "missed-call-text-back",
     seo: {
-      title: "Missed-Call Text-Back Setup | Techieficial",
-      description: "Every missed call gets an instant text, so the caller talks to you instead of calling the next business. Live in 3 business days.",
+      title: "Missed Call Text Back Setup | Techieficial",
+      description: "Missed call text back: a missed call gets an instant text, so the caller talks to you instead of the next business. Live in 3 business days.",
     },
     h1: "Turn missed calls into conversations.",
     sub: "Every missed call gets an instant text, so the caller talks to you instead of calling the next business on the list. Live in 3 business days.",

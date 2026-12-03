@@ -16,7 +16,7 @@ export default function WorkPage() {
     .map((s) => ({ slug: s.slug, name: s.navName }));
   return (
     <>
-      <PageHero title={workPage.title} intro={workPage.intro} crumbs={[{ name: "Work", path: "/work" }]} />
+      <PageHero title={workPage.title} intro={workPage.intro} crumbs={[{ name: workPage.crumb, path: "/work" }]} />
       <Section className="!pt-4">
         <WorkGrid studies={studies} services={services} allLabel={workPage.filterAll} />
       </Section>

@@ -55,7 +55,7 @@ process:
 pricingKey: convert
 faqs:
   - q: Will customers know they are talking to an AI?
-    a: We recommend the agent introduces itself as a virtual assistant. It can hand over to a person whenever needed.
+    a: Yes. The agent tells every caller it's an AI assistant at the start of the call. It can hand over to a person whenever needed.
   - q: What happens with calls the AI cannot handle?
     a: The agent takes a message or transfers the call to your team, based on rules you choose.
   - q: Can it book appointments into my calendar?
@@ -65,7 +65,7 @@ faqs:
   - q: Which tools do you use to build agents?
     a: We use AI voice and chat platforms connected to your CRM, and workflow tools such as n8n and Make for custom automations.
 related: [marketing-automation, training]
-industries: [home-services, dental-medspa]
+industries: [home-services, legal]
 status: needs-review
 ---
 

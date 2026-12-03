@@ -1,9 +1,12 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ui } from "@/content/pages";
+import { ArrowRightIcon, CheckIcon } from "@phosphor-icons/react/dist/ssr";
+import { ui, workPage } from "@/content/pages";
 import { getCaseStudies, getCaseStudy, serviceBySlug } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
-import { CTABand, PageHero, Prose, ServiceCard } from "@/components/blocks";
+import { CTABand, PageHero, ServiceCard } from "@/components/blocks";
+import { LoomEmbed } from "@/components/LoomEmbed";
 import { Section, SectionHeader } from "@/components/ui";
 
 export const dynamicParams = false;
@@ -15,67 +18,76 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const c = getCaseStudy((await params).slug);
   if (!c) return {};
-  return pageMetadata({ title: `${c.title} | Techieficial`.slice(0, 60), description: c.summary, path: c.url, type: "article" });
+  return pageMetadata({ title: c.seoTitle, description: c.summary, path: c.url, type: "article" });
 }
 
-export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
+/** Project story (W-T2 6.7): label, who, before, what was built, what changed, walkthrough, what it means for you. */
+export default async function ProjectStoryPage({ params }: PageProps<"/work/[slug]">) {
   const c = getCaseStudy((await params).slug);
   if (!c) notFound();
   return (
     <>
       <PageHero
-        title={c.title}
-        intro={`${c.client}. ${c.industry}, ${c.country}.`}
+        title={
+          <>
+            <span className="mb-5 block w-fit rounded-full border border-rule bg-surface px-3.5 py-1.5 text-sm font-medium tracking-normal">{workPage.label}</span>
+            {c.title}
+          </>
+        }
+        intro={`${workPage.whoTitle}: ${c.client}. ${[c.industry, c.country].filter(Boolean).join(", ")}.`}
         crumbs={[
-          { name: "Work", path: "/work" },
+          { name: workPage.crumb, path: "/work" },
           { name: c.client, path: c.url },
         ]}
       />
-      <Section className="!pt-4" labelledBy="results-title">
-        <h2 id="results-title" className="sr-only">
-          {ui.results}
-        </h2>
-        <dl className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {c.results.map((r) => (
-            <div key={r.label} className="rounded-[20px] border border-rule bg-surface p-6">
-              <dd className="font-display text-4xl font-bold text-electric">{r.value}</dd>
-              <dt className="mt-2 text-muted">{r.label}</dt>
-            </div>
-          ))}
-        </dl>
-      </Section>
-      <Section tone="raised" labelledBy="problem-title">
-        <SectionHeader id="problem-title" title={ui.problem} />
-        <p className="max-w-[65ch] text-[length:var(--text-lead)] leading-relaxed text-muted">{c.problem}</p>
-      </Section>
-      <Section labelledBy="built-title">
-        <SectionHeader id="built-title" title={ui.whatWeBuilt} />
-        <ol className="grid gap-4 md:grid-cols-2">
-          {c.steps.map((s, i) => (
-            <li key={s.title} className="rounded-2xl border border-rule bg-surface p-6">
-              <span className="font-display text-sm font-bold text-accent-text">{String(i + 1).padStart(2, "0")}</span>{" "}
-              <h3 className="mt-2 text-lg font-semibold">{s.title}</h3>
-              <p className="mt-1 leading-relaxed text-muted">{s.body}</p>
-            </li>
-          ))}
-        </ol>
-        {c.body && (
-          <div className="mt-12">
-            <Prose html={c.body} />
-          </div>
-        )}
-      </Section>
-      {c.testimonial && (
-        <Section tone="raised">
-          <figure className="mx-auto max-w-3xl text-center">
-            <blockquote className="font-display text-[length:var(--text-h3)] font-semibold leading-snug">&ldquo;{c.testimonial.quote}&rdquo;</blockquote>
-            <figcaption className="mt-6 text-muted">
-              {c.testimonial.name}, {c.testimonial.role}
-            </figcaption>
-          </figure>
+      {c.before && (
+        <Section className="!pt-4" labelledBy="before-title">
+          <SectionHeader id="before-title" title={workPage.beforeTitle} />
+          <p className="max-w-[65ch] text-[length:var(--text-lead)] leading-relaxed text-muted">{c.before}</p>
         </Section>
       )}
-      <Section labelledBy="used-title">
+      <Section tone="raised" labelledBy="built-title">
+        <SectionHeader id="built-title" title={workPage.builtTitle} intro={c.automationVsAi} />
+        <ul className="grid gap-3 md:grid-cols-2">
+          {c.built.map((b) => (
+            <li key={b} className="flex gap-3 rounded-2xl border border-rule bg-bg p-5">
+              <CheckIcon weight="bold" aria-hidden className="mt-1 size-5 shrink-0 text-accent-text" />
+              {b}
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <Section labelledBy="changed-title">
+        <SectionHeader id="changed-title" title={workPage.changedTitle} />
+        <ul className="grid max-w-[65ch] gap-3 text-[length:var(--text-lead)] leading-relaxed text-muted">
+          {c.changed.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ul>
+      </Section>
+      {c.videos.length > 0 && (
+        <Section tone="raised" labelledBy="videos-title">
+          <SectionHeader id="videos-title" title={workPage.videosTitle} />
+          <div className="grid gap-5 md:grid-cols-2">
+            {c.videos.map((v) => (
+              <LoomEmbed key={v.url} title={v.title} url={v.url} playLabel={workPage.playVideo} />
+            ))}
+          </div>
+        </Section>
+      )}
+      <Section labelledBy="for-you-title">
+        <SectionHeader id="for-you-title" title={workPage.forYouTitle} intro={c.forYou.body} />
+        <ul className="flex flex-wrap gap-x-8 gap-y-3">
+          {c.forYou.links.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} className="inline-flex items-center gap-1.5 font-medium text-accent-text hover:text-ink">
+                {l.label} <ArrowRightIcon aria-hidden className="size-4" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <Section tone="raised" labelledBy="used-title">
         <SectionHeader id="used-title" title={ui.servicesUsed} />
         <div className="grid gap-5 md:grid-cols-3">
           {c.services.map((s) => (

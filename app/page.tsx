@@ -6,7 +6,8 @@ import { featuredOffers } from "@/content/pricing";
 import { team } from "@/content/team";
 import { heroDemo } from "@/content/hero-demo";
 import { recordedCallAudio } from "@/content/gallery";
-import { getCaseStudies } from "@/lib/content";
+import { foundingPage } from "@/content/pages";
+import { getCaseStudies, hasWork } from "@/lib/content";
 import { liveHref } from "@/lib/nav";
 import { pageMetadata } from "@/lib/seo";
 import { CaseStudyCard, CTABand, DemoCallBlock, FAQAccordion, PricingCard, TrustLine } from "@/components/blocks";
@@ -31,6 +32,8 @@ export default function HomePage() {
   const wholeTeamHref = "/offers/ai-front-office";
   const offersHref = "/offers";
   const insideHref = liveHref({ href: "/inside" });
+  const workHref = hasWork() ? "/work" : null;
+  const founding = siteConfig.founding.approved && (siteConfig.founding.placesLeft ?? 0) > 0;
 
   return (
     <>
@@ -122,11 +125,18 @@ export default function HomePage() {
             {home.proof.body}
             {phone && ` ${home.proof.demoLine}`} {home.proof.close}
           </p>
-          {insideHref && (
-            <Button href={insideHref} variant="secondary" arrow={false} className="mt-8">
-              {home.proof.button}
-            </Button>
-          )}
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            {insideHref && (
+              <Button href={insideHref} variant="secondary" arrow={false}>
+                {home.proof.button}
+              </Button>
+            )}{" "}
+            {workHref && (
+              <Button href={workHref} variant="secondary" arrow={false}>
+                {home.proof.workButton}
+              </Button>
+            )}
+          </div>
         </div>
       </Section>
 
@@ -144,10 +154,23 @@ export default function HomePage() {
             )
           }
         />
-        <div className="grid gap-5 pt-3 md:grid-cols-3">
+        <div className={`grid gap-5 pt-3 md:grid-cols-2 ${founding ? "xl:grid-cols-4" : "lg:grid-cols-3"}`}>
           {featuredOffers.map((o) => (
             <PricingCard key={o.slug} offer={o} compact />
           ))}
+          {/* Fourth card while founding places remain (W-T2 section 2, edit 2). */}
+          {founding && (
+            <Link
+              href={siteConfig.founding.href}
+              className="group flex h-full flex-col rounded-[20px] border border-accent bg-surface p-7 transition-colors hover:border-accent-hover"
+            >
+              <h3 className="text-xl font-semibold tracking-[-0.02em]">{foundingPage.homeCard.title}</h3>
+              <p className="mt-3 leading-relaxed text-muted">{foundingPage.homeCard.body}</p>
+              <span className="mt-auto inline-flex items-center gap-1.5 pt-6 font-medium text-accent-text">
+                {foundingPage.homeCard.link} <ArrowRightIcon aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </Link>
+          )}
         </div>
       </Section>
 

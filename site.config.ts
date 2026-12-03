@@ -77,6 +77,19 @@ export const siteConfig = {
   /** Countries served, from real delivery history. */
   countries: ["United States", "United Kingdom", "Canada", "Australia", "New Zealand"],
 
+  /**
+   * Founding-client offer (W-T2 1.3 and 6.6, docs/PROOF_PACK.md section 3). Everything founding-related
+   * (the /founding page, its announcement bar, the homepage card) stays hidden until the owner approves
+   * the discount (`approved: true`) and sets the real number of places left. The count must be real and
+   * never reset; at 0 the bar and card hide and the page says the places are taken.
+   */
+  founding: {
+    approved: false,
+    placesLeft: undefined as number | undefined,
+    barText: "Founding offer: 3 businesses get the AI Front Office at half the setup price. Apply.",
+    href: "/founding",
+  },
+
   announcement: {
     /** Shown only when a demo phone number exists. */
     enabled: true,

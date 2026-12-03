@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { ArrowRightIcon, CaretRightIcon, CheckIcon, PhoneCallIcon, PlusIcon } from "@phosphor-icons/react/dist/ssr";
 import { accentText, formatPhone, isPreviewBuild, siteConfig, telHref, type ServiceSlug } from "@/site.config";
 import { priceParts, pricesFinal, usageNote, type Offer } from "@/content/pricing";
-import { pricingPage, ui } from "@/content/pages";
+import { pricingPage, ui, workPage } from "@/content/pages";
 import type { CaseStudy, Service } from "@/lib/content";
 import { breadcrumbLd, faqLd } from "@/lib/seo";
 import { ContentIcon } from "./icons";
@@ -135,21 +135,17 @@ export function PricingCard({ offer, compact = false }: { offer: Offer; compact?
 export function CaseStudyCard({ study }: { study: CaseStudy }) {
   return (
     <Link href={study.url} className="group flex h-full flex-col rounded-[20px] border border-rule bg-surface p-7 transition-colors hover:border-accent-hover">
-      <p className="text-sm text-muted">
-        {study.industry}, {study.country}
-      </p>
+      <p className="text-sm text-muted">{[study.industry, study.country].filter(Boolean).join(", ")}</p>
       <h3 className="mt-3 text-xl font-semibold tracking-[-0.02em]">{study.title}</h3>
-      <dl className="mt-6 grid grid-cols-2 gap-4">
-        {study.results.slice(0, 2).map((r) => (
-          <div key={r.label}>
-            <dt className="sr-only">{r.label}</dt>
-            <dd className="font-display text-3xl font-bold text-electric">{r.value}</dd>
-            <dd className="mt-1 text-sm text-muted">{r.label}</dd>
-          </div>
+      <ul className="mt-5 flex flex-wrap gap-2">
+        {study.tags.map((t) => (
+          <li key={t} className="rounded-full border border-rule px-3 py-1 text-sm">
+            {t}
+          </li>
         ))}
-      </dl>
+      </ul>
       <span className="mt-auto inline-flex items-center gap-1.5 pt-6 font-medium text-accent-text">
-        {ui.readCaseStudy} <ArrowRightIcon aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
+        {study.videos.length ? workPage.watch : ui.readCaseStudy} <ArrowRightIcon aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
       </span>
     </Link>
   );

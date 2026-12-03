@@ -43,7 +43,7 @@ test("homepage has the 12 v3 sections in order", async ({ page }) => {
   await page.goto("/");
   const headings = await page.locator("main h1, main h2").allInnerTexts();
   const order = [
-    "Hire an AI team that answers every lead.",
+    "Hire an AI team that picks up when you can't.",
     "Follow one lead through your AI team.",
     "Most service businesses",
     "Meet your AI team.",
