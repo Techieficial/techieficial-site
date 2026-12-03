@@ -385,3 +385,24 @@ main > .section-raised + .section {
     transform: none;
   }
 }
+
+/* Industry pages (Page System v4): the trade's workflow plays step by step in the hero. */
+@media (prefers-reduced-motion: no-preference) {
+  .flow li {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(0.3s + var(--i) * 0.45s);
+  }
+  .flow .flow-line {
+    transform: scaleY(0);
+    transform-origin: top center;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(0.6s + var(--i) * 0.45s);
+  }
+  .flow[data-inview] li,
+  .flow[data-inview] .flow-line {
+    opacity: 1;
+    transform: none;
+  }
+}

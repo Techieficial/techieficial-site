@@ -65,7 +65,8 @@ test("W-T2 1.4: case-study and tradies URLs redirect; dental and med spa is unpu
 test("industry pages: answer-first summary, AI disclosure and the 2 shared FAQs", async ({ page }) => {
   for (const slug of ["home-services", "trades", "rental-agents", "gyms", "legal"]) {
     await page.goto(`/industries/${slug}`);
-    await expect(page.getByText("In short:"), slug).toBeVisible();
+    // The answer-first summary is the hero's lead line (Page System v4).
+    await expect(page.locator("main p").filter({ hasText: /^Techieficial gives/ }).first(), slug).toBeVisible();
     await expect(page.getByText("tells every caller it's an AI assistant at the start of the call"), slug).toBeVisible();
     await expect(page.getByText("Do I have to switch software?"), slug).toBeVisible();
     await expect(page.getByText("What if it can't help?"), slug).toBeVisible();
