@@ -29,11 +29,8 @@ export function Footer() {
   const columns = footer.columns.map((c) => ({ title: c.title, links: liveLinks(c.links) })).filter((c) => c.links.length);
 
   return (
-    <footer className="relative overflow-hidden border-t border-rule bg-surface/40 pb-28 pt-16 lg:pb-10">
-      {/* Two soft glow orbs drifting behind the content (still with reduced motion). */}
-      <span aria-hidden className="footer-orb footer-orb-a" />
-      <span aria-hidden className="footer-orb footer-orb-b" />
-      <Container className="relative z-10">
+    <footer className="border-t border-rule bg-surface/40 pb-28 pt-16 lg:pb-10">
+      <Container>
         <div className="grid gap-10 border-b border-rule pb-12 lg:grid-cols-2 lg:gap-16">
           <div>
             <Logo />

@@ -231,7 +231,7 @@ main > .section-raised + .section {
   border-bottom: 1px solid var(--rule);
 }
 
-/* ---------- Grid layer, footer glow, button glow (design/page-system) ---------- */
+/* ---------- Grid layer and button glow (design/page-system) ---------- */
 
 /* Grid line colour: white hairlines in dark mode, violet on light backgrounds. */
 :root {
@@ -270,34 +270,6 @@ main > .section-raised + .section {
   --grid-line: rgba(109, 74, 255, 0.08);
 }
 
-/* Footer glow orbs. */
-.footer-orb {
-  position: absolute;
-  z-index: 0;
-  pointer-events: none;
-  border-radius: 9999px;
-  filter: blur(40px);
-}
-.footer-orb-a {
-  width: 520px;
-  height: 520px;
-  left: -160px;
-  top: -220px;
-  background: rgba(109, 74, 255, 0.2);
-}
-.footer-orb-b {
-  width: 380px;
-  height: 380px;
-  right: 8%;
-  bottom: -200px;
-  background: rgba(34, 211, 238, 0.12);
-}
-@keyframes drift {
-  to {
-    transform: translate(70px, 50px) scale(1.12);
-  }
-}
-
 /* Button glow. Keyframes are named btn-pulse, not "pulse", so Tailwind's animate-pulse (hero demo) is untouched.
    Primary pulses until hover or focus; outline buttons glow on hover. */
 @keyframes btn-pulse {
@@ -324,12 +296,6 @@ main > .section-raised + .section {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .footer-orb-a {
-    animation: drift 16s ease-in-out infinite alternate;
-  }
-  .footer-orb-b {
-    animation: drift 20s ease-in-out infinite alternate-reverse;
-  }
   .btn-pulse {
     animation: btn-pulse 2.2s ease-out infinite;
   }
