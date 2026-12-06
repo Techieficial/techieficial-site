@@ -12,7 +12,7 @@ export function ProblemSection() {
       <div className="grid gap-5 md:grid-cols-3">
         {home.problem.cards.map((c, i) => (
           <Reveal key={c.title} delay={i * 0.08}>
-            <article className="flex h-full flex-col rounded-[20px] border border-rule bg-surface p-7">
+            <article className="fx-card fx-tilt fx-sweep flex h-full flex-col rounded-[20px] border border-rule bg-surface p-7">
               {c.stat && (
                 <>
                   <p className="font-display text-5xl font-bold tracking-[-0.03em] text-electric">{c.stat}</p>

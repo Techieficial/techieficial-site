@@ -484,3 +484,173 @@ main > .section-raised + .section {
     transform: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   Motion layer (components/MotionFx.tsx): scroll, hover and cursor effects.
+   Scroll effects use CSS scroll-driven animations: no JS, no scroll-jacking,
+   ignored by browsers that do not support them. All off with reduced motion.
+   ------------------------------------------------------------------ */
+
+/* Film grain over the whole page, very faint. */
+.fx-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"] .fx-grain {
+  opacity: 0.06;
+}
+
+/* Reading progress line under the navbar. */
+.fx-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 61;
+  height: 2px;
+  pointer-events: none;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+/* Soft violet light that follows the cursor behind the content. */
+.fx-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(520px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%);
+}
+:root[data-fx="on"] .fx-cursor {
+  opacity: 1;
+}
+
+/* Cards: spotlight that follows the cursor, a brighter edge, an optional 3D tilt. */
+.fx-card {
+  position: relative;
+  isolation: isolate;
+}
+.fx-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s;
+  background: radial-gradient(420px circle at var(--px, 50%) var(--py, 50%), color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%);
+}
+.fx-card[data-fx-hover]::after {
+  opacity: 1;
+}
+.fx-card[data-fx-hover] {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--rule));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fx-tilt {
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+    transition:
+      transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.3s,
+      box-shadow 0.4s;
+    will-change: transform;
+  }
+  .fx-tilt[data-fx-hover] {
+    transition-duration: 0.12s, 0.3s, 0.4s;
+    box-shadow: 0 30px 70px -35px color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+
+  /* Light sweep across a card when the cursor arrives. */
+  .fx-sweep {
+    overflow: hidden;
+  }
+  .fx-sweep::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    border-radius: inherit;
+    background: linear-gradient(115deg, transparent 40%, rgb(255 255 255 / 0.1) 50%, transparent 60%) 150% 0 / 250% 100% no-repeat;
+  }
+  .fx-sweep[data-fx-hover]::before {
+    background-position: -50% 0;
+    transition: background-position 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .fx-progress {
+      animation: fx-grow linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    /* Hero eases back and dims as the page scrolls past it. */
+    .fx-hero-exit {
+      animation: fx-hero-out linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100svh;
+    }
+
+    /* Each section rises and straightens into place as it enters the screen. */
+    .section > div {
+      animation: fx-section-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+
+    /* Section headings come into focus. */
+    .section h2 {
+      animation: fx-focus-in linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 30%;
+    }
+  }
+}
+
+@keyframes fx-grow {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes fx-hero-out {
+  to {
+    transform: translateY(-6svh) scale(0.92);
+    opacity: 0.25;
+    filter: blur(2px);
+  }
+}
+@keyframes fx-section-in {
+  from {
+    transform: perspective(1400px) translateY(70px) rotateX(9deg) scale(0.95);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes fx-focus-in {
+  from {
+    filter: blur(8px);
+    letter-spacing: 0.02em;
+    transform: translateY(0.35em);
+  }
+  to {
+    filter: none;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  .fx-cursor,
+  .fx-grain {
+    display: none;
+  }
+}

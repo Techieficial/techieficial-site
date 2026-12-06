@@ -40,7 +40,7 @@ export default function HomePage() {
       {/* 1. Hero: the AI team demo fills the screen. The message card (headline and demo button) appears when the demo's last scene ends. */}
       <section id="top" className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden pb-10 pt-24 md:pb-14 md:pt-28">
         <div aria-hidden className="pointer-events-none absolute -top-64 left-1/2 -z-10 size-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,var(--glow),transparent)]" />
-        <Container className="flex flex-col items-center text-center">
+        <Container className="fx-hero-exit flex flex-col items-center text-center">
           <h1 className="sr-only">
             {hero.titleStart} {hero.titleHighlight}
             {hero.titleEnd}

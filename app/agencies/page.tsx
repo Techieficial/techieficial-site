@@ -36,7 +36,7 @@ export default function AgenciesPage() {
           </h2>
           <ul className="grid gap-3">
             {agenciesPage.promise.map((p) => (
-              <li key={p} className="flex items-start gap-3 rounded-2xl border border-rule bg-surface p-5">
+              <li key={p} className="fx-card flex items-start gap-3 rounded-2xl border border-rule bg-surface p-5">
                 <ShieldCheckIcon aria-hidden weight="duotone" className="size-6 shrink-0 text-accent-2" />
                 {p}
               </li>

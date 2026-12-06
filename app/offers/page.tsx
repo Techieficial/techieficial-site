@@ -75,7 +75,7 @@ export default function OffersPage() {
           </div>
           <ul className="grid gap-3">
             {monthlyCovers.map((c) => (
-              <li key={c} className="flex items-center gap-3 rounded-2xl border border-rule bg-surface p-5">
+              <li key={c} className="fx-card flex items-center gap-3 rounded-2xl border border-rule bg-surface p-5">
                 <CheckIcon aria-hidden weight="bold" className="size-5 shrink-0 text-accent-text" />
                 {c}
               </li>

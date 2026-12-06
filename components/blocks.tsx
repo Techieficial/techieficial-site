@@ -19,7 +19,7 @@ export function ServiceCard({ service, size = "md" }: { service: Service; size?:
   return (
     <Link
       href={service.url}
-      className="group relative flex h-full flex-col overflow-hidden rounded-[20px] border border-rule bg-surface p-6 transition-colors duration-300 hover:border-[color:var(--c)] md:p-7"
+      className="fx-card fx-tilt fx-sweep group relative flex h-full flex-col overflow-hidden rounded-[20px] border border-rule bg-surface p-6 transition-colors duration-300 hover:border-[color:var(--c)] md:p-7"
       style={{ ["--c" as string]: color }}
     >
       <div
@@ -58,7 +58,7 @@ export function PricingCard({ offer, compact = false }: { offer: Offer; compact?
   const checkoutOpen = offer.path === "checkout" && siteConfig.checkoutLive && offer.paymentLink;
   return (
     <div
-      className={`relative flex h-full flex-col rounded-[20px] border p-7 ${offer.popular ? "border-accent bg-surface-2 shadow-[0_30px_80px_-40px_var(--glow)]" : "border-rule bg-surface"}`}
+      className={`fx-card relative flex h-full flex-col rounded-[20px] border p-7 ${offer.popular ? "border-accent bg-surface-2 shadow-[0_30px_80px_-40px_var(--glow)]" : "border-rule bg-surface"}`}
     >
       {offer.popular && (
         <span className="absolute -top-3 left-7 rounded-full bg-electric px-3 py-1 text-xs font-semibold text-on-accent">
@@ -134,7 +134,7 @@ export function PricingCard({ offer, compact = false }: { offer: Offer; compact?
 
 export function CaseStudyCard({ study }: { study: CaseStudy }) {
   return (
-    <Link href={study.url} className="group flex h-full flex-col rounded-[20px] border border-rule bg-surface p-7 transition-colors hover:border-accent-hover">
+    <Link href={study.url} className="fx-card fx-tilt fx-sweep group flex h-full flex-col rounded-[20px] border border-rule bg-surface p-7 transition-colors hover:border-accent-hover">
       <p className="text-sm text-muted">{[study.industry, study.country].filter(Boolean).join(", ")}</p>
       <h3 className="mt-3 text-xl font-semibold tracking-[-0.02em]">{study.title}</h3>
       <ul className="mt-5 flex flex-wrap gap-2">

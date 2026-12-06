@@ -39,7 +39,7 @@ export default function ServicesHubPage() {
             const from = serviceBySlug(c.from as ServiceSlug);
             const to = serviceBySlug(c.to as ServiceSlug);
             return (
-              <li key={c.label} className="rounded-2xl border border-rule bg-bg p-6">
+              <li key={c.label} className="fx-card rounded-2xl border border-rule bg-bg p-6">
                 <p className="flex flex-wrap items-center gap-2 font-display text-lg font-semibold">
                   <span style={{ color: accentText }}>{from.navName}</span>{" "}
                   <ArrowRightIcon aria-hidden className="size-5 text-muted" />

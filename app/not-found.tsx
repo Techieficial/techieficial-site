@@ -16,7 +16,7 @@ export default function NotFound() {
         <ul className="mt-10 grid max-w-2xl gap-3 sm:grid-cols-2">
           {notFoundPage.links.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} className="group flex items-center justify-between rounded-2xl border border-rule bg-surface p-5 font-medium hover:border-accent-hover">
+              <Link href={l.href} className="fx-card group flex items-center justify-between rounded-2xl border border-rule bg-surface p-5 font-medium hover:border-accent-hover">
                 {l.label}
                 <ArrowRightIcon aria-hidden className="size-5 text-accent-text transition-transform group-hover:translate-x-1" />
               </Link>

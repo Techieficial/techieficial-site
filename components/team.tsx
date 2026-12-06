@@ -14,7 +14,7 @@ export function TeamCards({ hire }: { hire?: (m: TeamMember) => string | undefin
       {team.map((m, i) => (
         <li key={m.slug}>
           <Reveal delay={i * 0.06} className="h-full">
-            <article className="flex h-full flex-col rounded-[20px] border border-rule bg-surface p-6">
+            <article className="fx-card fx-tilt fx-sweep flex h-full flex-col rounded-[20px] border border-rule bg-surface p-6">
               <ServiceGlyph service={{ icon: m.icon }} />
               <h3 className="mt-5 text-xl font-semibold tracking-[-0.02em]">{m.name}</h3>
               <p className="mt-1 text-sm text-muted">

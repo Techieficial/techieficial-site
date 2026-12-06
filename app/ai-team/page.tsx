@@ -39,7 +39,7 @@ export default function AiTeamPage() {
         <SectionHeader id="flow-title" title={teamPage.flowTitle} />
         <ol className="grid gap-4 md:grid-cols-5">
           {teamPage.flow.map((step, i) => (
-            <li key={step} className="relative rounded-2xl border border-rule bg-bg p-5">
+            <li key={step} className="fx-card relative rounded-2xl border border-rule bg-bg p-5">
               <span className="grid size-8 place-items-center rounded-full bg-surface-2 font-display text-sm font-bold">{i + 1}</span>
               <p className="mt-3 leading-relaxed">{step}</p>
             </li>
@@ -52,7 +52,7 @@ export default function AiTeamPage() {
         <SectionHeader id="comes-title" title={teamPage.comesWithTitle} />
         <ul className="grid gap-4 sm:grid-cols-2">
           {teamPage.comesWith.map((c) => (
-            <li key={c.title} className="flex gap-4 rounded-2xl border border-rule bg-surface p-6">
+            <li key={c.title} className="fx-card flex gap-4 rounded-2xl border border-rule bg-surface p-6">
               <CheckIcon weight="bold" aria-hidden className="mt-1 size-5 shrink-0 text-accent-text" />
               <span>
                 <span className="block font-semibold">{c.title}</span>{" "}

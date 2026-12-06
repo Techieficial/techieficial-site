@@ -10,6 +10,7 @@ import { Footer } from "@/components/layout/Footer";
 import { MobileBar } from "@/components/layout/Bars";
 import { ConsentManager, UtmCapture } from "@/components/consent/Consent";
 import { JsonLd } from "@/components/JsonLd";
+import { MotionFx } from "@/components/MotionFx";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MobileBar />
         <ConsentManager />
         <UtmCapture />
+        <MotionFx />
         <JsonLd data={[organizationLd(), websiteLd()]} />
       </body>
     </html>

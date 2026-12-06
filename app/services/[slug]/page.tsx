@@ -71,7 +71,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         <SectionHeader id="build-title" title={ui.buildTitle} intro={s.body ? <span dangerouslySetInnerHTML={{ __html: s.body.replace(/<\/?p>/g, "") }} /> : undefined} />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {s.deliverables.map((d) => (
-            <div key={d.title} className="rounded-2xl border border-rule bg-bg p-6">
+            <div key={d.title} className="fx-card rounded-2xl border border-rule bg-bg p-6">
               <CheckIcon weight="bold" aria-hidden className="size-5" style={{ color: text }} />
               <h3 className="mt-4 text-lg font-semibold">{d.title}</h3>
               <p className="mt-2 leading-relaxed text-muted">{d.body}</p>
@@ -121,7 +121,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         <SectionHeader id="process-title" title={ui.processTitle} />
         <ol className="grid gap-5 md:grid-cols-4">
           {s.process.map((p, i) => (
-            <li key={p.title} className="rounded-2xl border border-rule bg-bg p-6">
+            <li key={p.title} className="fx-card rounded-2xl border border-rule bg-bg p-6">
               <p className="text-sm font-medium" style={{ color: text }}>
                 {i + 1}. {p.when}
               </p>
