@@ -26,19 +26,19 @@
     "images": "node scripts/build-images.mjs"
   },
   "dependencies": {
-    "@opennextjs/cloudflare": "^1.20.6",
+    "@opennextjs/cloudflare": "^1.20.20",
     "@phosphor-icons/react": "^2.1.10",
     "motion": "^13.4.2",
-    "next": "16.3.6",
-    "react": "19.2.8",
-    "react-dom": "19.2.8",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "velite": "^0.4.0",
-    "zod": "^4.6.5"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.13.0",
-    "@lhci/cli": "^0.15.1",
-    "@playwright/test": "^1.63.0",
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.65.2",
     "@storybook/addon-a11y": "10.6.7",
     "@storybook/addon-docs": "10.6.7",
     "@storybook/addon-themes": "10.6.7",
@@ -48,16 +48,16 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.3.6",
+    "eslint-config-next": "16.5.0",
     "http-server": "14.1.1",
     "linkinator": "^8.1.0",
     "rehype-slug": "^6.0.0",
-    "sharp": "0.35.4",
+    "sharp": "0.35.6",
     "storybook": "10.6.7",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vite": "7.3.8",
-    "vitest": "5.1.0",
+    "vitest": "5.1.2",
     "wrangler": "^4.137.0"
   }
 }
