@@ -21,8 +21,8 @@
     { "name": "CALLME_PHONE_LIMITER", "namespace_id": "1002", "simple": { "limit": 2, "period": 60 } }
   ],
   // Demo limits store (lib/demoLimits.ts): one demo per phone and email for 30 days, daily cap.
-  // No id: the deploy creates the namespace on first run and keeps it after that.
-  "kv_namespaces": [{ "binding": "DEMO_KV" }],
+  // Namespace techieficial-site-demo-kv (created by the first deploy; id pinned so dashboard deploys keep it).
+  "kv_namespaces": [{ "binding": "DEMO_KV", "id": "a3e45659e2b14a5a86ba6293dc189532" }],
   "observability": {
     "enabled": true
   }
