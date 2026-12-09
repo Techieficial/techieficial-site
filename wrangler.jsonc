@@ -20,6 +20,9 @@
     { "name": "LEAD_IP_LIMITER", "namespace_id": "1001", "simple": { "limit": 4, "period": 60 } },
     { "name": "CALLME_PHONE_LIMITER", "namespace_id": "1002", "simple": { "limit": 2, "period": 60 } }
   ],
+  // Demo limits store (lib/demoLimits.ts): one demo per phone and email for 30 days, daily cap.
+  // No id: the deploy creates the namespace on first run and keeps it after that.
+  "kv_namespaces": [{ "binding": "DEMO_KV" }],
   "observability": {
     "enabled": true
   }
