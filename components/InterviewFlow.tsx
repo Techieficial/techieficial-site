@@ -3,17 +3,19 @@
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { ArrowLeftIcon, CheckCircleIcon, PhoneCallIcon } from "@phosphor-icons/react";
-import { interviewPage as t, interviewQuestions } from "@/content/interview";
+import { afterQuestions, interviewPage as t, screenQuestions, type Question } from "@/content/interview";
 import { formatPhone, siteConfig, telHref } from "@/site.config";
 import { track } from "@/lib/analytics";
 import { leadSchema } from "@/lib/lead";
+import { forms } from "@/content/pages";
 import { qualify, type InterviewAnswers } from "@/lib/qualify";
 import { CalendarEmbed } from "./CalendarEmbed";
-import { LeadForm } from "./forms/LeadForm";
 import { Turnstile } from "./forms/Turnstile";
 
-type Contact = { name?: string; email: string; phone?: string };
-type State = { step: 0 | 1 | 2 | 3; contact?: Contact; qualified?: boolean };
+type Contact = { name?: string; email: string; phone?: string; company?: string };
+type DeclineReason = keyof typeof t.declined.reasons;
+/** `line`: the live demo number, sent by the server only to approved visitors. `declined`: why there is no live demo. */
+type State = { step: 0 | 1 | 2 | 3; contact?: Contact; screen?: InterviewAnswers; line?: string; soon?: boolean; declined?: DeclineReason; qualified?: boolean };
 
 const STORE = "tf_interview";
 const card = "rounded-[24px] border border-rule bg-surface p-6 md:p-9";
@@ -84,7 +86,7 @@ export function InterviewFlow() {
     headingRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   }, [state.step]);
 
-  const phone = siteConfig.contact.demoPhone;
+  const phone = state.line;
 
   return (
     <div className="mx-auto grid max-w-3xl gap-8">
@@ -110,13 +112,13 @@ export function InterviewFlow() {
             {t.details.title}
           </h2>
           <p className="mb-7 mt-2 text-muted">{t.details.body}</p>
-          <LeadForm
-            source="interview"
-            fields={["name", "email", "phone"]}
-            submitLabel={t.details.submit}
-            event="interview_started"
+          <ScreenForm
             selection={selection}
-            onSent={(lead) => go({ step: 1, contact: { name: lead.name, email: lead.email, phone: lead.phone } })}
+            onDone={(r) =>
+              r.declined
+                ? go({ step: 3, contact: r.contact, screen: r.screen, declined: r.declined, qualified: false })
+                : go({ step: 1, contact: r.contact, screen: r.screen, line: r.line, soon: !r.line })
+            }
           />
         </section>
       )}
@@ -157,7 +159,9 @@ export function InterviewFlow() {
         </section>
       )}
 
-      {state.step === 2 && <Questions headingRef={headingRef} contact={state.contact} selection={selection} onDone={(qualified) => go({ ...state, step: 3, qualified })} />}
+      {state.step === 2 && (
+        <Questions headingRef={headingRef} contact={state.contact} screen={state.screen} selection={selection} onDone={(qualified) => go({ ...state, step: 3, qualified })} />
+      )}
 
       {state.step === 3 &&
         (state.qualified ? (
@@ -174,9 +178,14 @@ export function InterviewFlow() {
           <section className={card} aria-labelledby="step-title">
             <CheckCircleIcon aria-hidden weight="duotone" className="size-10 text-brand-cyan" />
             <h2 id="step-title" ref={headingRef} tabIndex={-1} className="mt-4 text-2xl font-bold outline-none md:text-3xl">
-              {t.warm.title}
+              {state.declined ? t.declined.title : t.warm.title}
             </h2>
-            <p className="mt-2 max-w-[56ch] text-muted">{t.warm.body}</p>
+            <p className="mt-2 max-w-[56ch] text-muted">{state.declined ? t.declined.reasons[state.declined].body : t.warm.body}</p>
+            {state.declined && (
+              <Link href={t.declined.reasons[state.declined].link.href} className="mt-6 inline-flex h-12 items-center rounded-full bg-electric px-6 font-semibold text-on-accent">
+                {t.declined.reasons[state.declined].link.label}
+              </Link>
+            )}
             <h3 className="mt-8 font-semibold">{t.warm.linksTitle}</h3>
             <ul className="mt-3 flex flex-wrap gap-3">
               {t.warm.links.map((l) => (
@@ -196,11 +205,13 @@ export function InterviewFlow() {
 function Questions({
   headingRef,
   contact,
+  screen,
   selection,
   onDone,
 }: {
   headingRef: React.RefObject<HTMLHeadingElement | null>;
   contact?: Contact;
+  screen?: InterviewAnswers;
   selection?: Record<string, string>;
   onDone: (qualified: boolean) => void;
 }) {
@@ -213,9 +224,9 @@ function Questions({
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
-    const answers: InterviewAnswers = {};
+    const answers: InterviewAnswers = { ...screen };
     const gaps: string[] = [];
-    for (const q of interviewQuestions) {
+    for (const q of afterQuestions) {
       const picked = fd.getAll(q.id).map(String).filter(Boolean);
       if (!picked.length) gaps.push(q.id);
       else answers[q.label] = q.multi ? picked.filter((p) => p !== q.none).join("; ") || (q.none ?? "") : picked[0];
@@ -226,11 +237,12 @@ function Questions({
       return;
     }
     const result = qualify(answers);
-    const byId = (id: string) => answers[interviewQuestions.find((q) => q.id === id)!.label];
+    const byId = (id: string) => answers[[...screenQuestions, ...afterQuestions].find((q) => q.id === id)!.label];
     const parsed = leadSchema.safeParse({
       source: "interview-result",
       name: contact?.name,
       email: contact?.email ?? "",
+      company: contact?.company,
       phone: contact?.phone ?? "",
       businessType: byId("business"),
       goal: byId("pain"),
@@ -266,33 +278,9 @@ function Questions({
       </h2>
       <p className="mt-2 text-muted">{t.questions.body}</p>
       <form noValidate onSubmit={onSubmit} className="mt-8 grid gap-8">
-        {interviewQuestions.map((q) => {
-          const err = missing.includes(q.id);
-          const options = q.none ? [...q.options.map((o) => o.label), q.none] : q.options.map((o) => o.label);
-          return (
-            <fieldset key={q.id} aria-describedby={err ? `${uid}-${q.id}-err` : undefined} className="grid gap-3">
-              <legend className="mb-3 font-semibold">
-                {q.label} {q.hint && <span className="font-normal text-muted">{q.hint}</span>}
-              </legend>
-              <div className="flex flex-wrap gap-2">
-                {options.map((label, i) => (
-                  <label
-                    key={label}
-                    className="cursor-pointer rounded-full border border-rule bg-bg px-4 py-2.5 text-[15px] transition-colors hover:bg-surface-2 has-[:checked]:border-accent has-[:checked]:bg-accent has-[:checked]:text-on-accent has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent-text"
-                  >
-                    <input id={i === 0 ? `${uid}-${q.id}` : undefined} type={q.multi ? "checkbox" : "radio"} name={q.id} value={label} className="sr-only" />
-                    {label}
-                  </label>
-                ))}
-              </div>
-              {err && (
-                <p id={`${uid}-${q.id}-err`} className="text-sm text-accent-3">
-                  {t.questions.required}
-                </p>
-              )}
-            </fieldset>
-          );
-        })}
+        {afterQuestions.map((q) => (
+          <ChoiceQuestion key={q.id} q={q} uid={uid} error={missing.includes(q.id)} message={t.questions.required} />
+        ))}
         <Turnstile onToken={onToken} />
         <div aria-live="polite">
           {status === "error" && (
@@ -310,5 +298,160 @@ function Questions({
         </button>
       </form>
     </section>
+  );
+}
+
+/** One question as a row of choice chips (radio, or checkboxes when `multi`). */
+function ChoiceQuestion({ q, uid, error, message }: { q: Question; uid: string; error: boolean; message: string }) {
+  const options = q.none ? [...q.options.map((o) => o.label), q.none] : q.options.map((o) => o.label);
+  return (
+    <fieldset aria-describedby={error ? `${uid}-${q.id}-err` : undefined} className="grid gap-3">
+      <legend className="mb-3 font-semibold">
+        {q.label} {q.hint && <span className="font-normal text-muted">{q.hint}</span>}
+      </legend>
+      <div className="flex flex-wrap gap-2">
+        {options.map((label, i) => (
+          <label
+            key={label}
+            className="cursor-pointer rounded-full border border-rule bg-bg px-4 py-2.5 text-[15px] transition-colors hover:bg-surface-2 has-[:checked]:border-accent has-[:checked]:bg-accent has-[:checked]:text-on-accent has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent-text"
+          >
+            <input id={i === 0 ? `${uid}-${q.id}` : undefined} type={q.multi ? "checkbox" : "radio"} name={q.id} value={label} className="sr-only" />
+            {label}
+          </label>
+        ))}
+      </div>
+      {error && (
+        <p id={`${uid}-${q.id}-err`} className="text-sm text-accent-3">
+          {message}
+        </p>
+      )}
+    </fieldset>
+  );
+}
+
+const inputClass =
+  "w-full rounded-xl border border-rule bg-bg px-4 py-3 text-[15px] text-ink placeholder:text-muted transition-colors focus:border-accent-hover focus:outline-none aria-[invalid=true]:border-accent-3";
+
+/**
+ * Step 1: contact details plus the screening questions. The server decides whether the visitor gets the
+ * live AI line (lib/demoGate.ts, lib/demoLimits.ts) and sends the number back only when they do.
+ */
+function ScreenForm({
+  selection,
+  onDone,
+}: {
+  selection?: Record<string, string>;
+  onDone: (r: { contact: Contact; screen: InterviewAnswers; line?: string; declined?: DeclineReason }) => void;
+}) {
+  const uid = useId();
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
+  const [token, setToken] = useState("");
+  const onToken = useCallback((v: string) => setToken(v), []);
+  const id = (k: string) => `${uid}-${k}`;
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const get = (k: string) => {
+      const v = fd.get(k);
+      return typeof v === "string" && v.trim() ? v.trim() : undefined;
+    };
+    const screen: InterviewAnswers = {};
+    const next: Record<string, string> = {};
+    for (const q of screenQuestions) {
+      const v = get(q.id);
+      if (v) screen[q.label] = v;
+      else next[q.id] = t.details.required;
+    }
+    const site = get("siteUrl");
+    const answers: InterviewAnswers = { ...screen, ...(site ? { [t.details.siteUrl]: site } : {}) };
+    const payload = {
+      source: "interview" as const,
+      name: get("name"),
+      email: get("email") ?? "",
+      phone: get("phone") ?? "",
+      company: get("company"),
+      businessType: screen[screenQuestions.find((q) => q.id === "business")!.label],
+      answers,
+      selection,
+      page: window.location.pathname,
+      website: (fd.get("website") as string) || undefined,
+      turnstileToken: token || undefined,
+    };
+    const parsed = leadSchema.safeParse(payload);
+    if (!parsed.success) {
+      for (const issue of parsed.error.issues) {
+        const key = String(issue.path[0]);
+        next[key] = issue.message === "email" ? forms.errorEmail : issue.message === "phone" ? forms.errorPhone : forms.errorRequired;
+      }
+    }
+    if (!payload.company) next.company = forms.errorRequired;
+    setErrors(next);
+    const first = Object.keys(next)[0];
+    if (first || !parsed.success) {
+      document.getElementById(id(first ?? "name"))?.focus();
+      return;
+    }
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(parsed.data) });
+      if (!res.ok) throw new Error(String(res.status));
+      const body = (await res.json().catch(() => ({}))) as { demo?: { phone?: string; reason?: string } };
+      const contact = { name: parsed.data.name, email: parsed.data.email, phone: parsed.data.phone, company: parsed.data.company };
+      const reason = body.demo?.reason;
+      track("interview_started", { demo: body.demo?.phone ? "live" : reason ?? "unknown" });
+      if (body.demo?.phone) onDone({ contact, screen, line: body.demo.phone });
+      else if (reason && reason !== "soon" && reason in t.declined.reasons) onDone({ contact, screen, declined: reason as DeclineReason });
+      else onDone({ contact, screen });
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  const aria = (k: string) => ({ id: id(k), name: k, "aria-invalid": Boolean(errors[k]), "aria-describedby": errors[k] ? `${id(k)}-err` : undefined });
+  const field = (k: string, label: string, input: React.ReactNode, optional = false) => (
+    <div className="grid gap-2">
+      <label htmlFor={id(k)} className="text-sm font-medium">
+        {label} {optional && <span className="font-normal text-muted">({forms.optional})</span>}
+      </label>
+      {input}
+      {errors[k] && (
+        <p id={`${id(k)}-err`} className="text-sm text-accent-3">
+          {errors[k]}
+        </p>
+      )}
+    </div>
+  );
+
+  return (
+    <form noValidate onSubmit={onSubmit} className="grid gap-6">
+      <div className="grid gap-5 sm:grid-cols-2">
+        {field("name", forms.name, <input {...aria("name")} autoComplete="name" className={inputClass} />)}
+        {field("email", forms.email, <input {...aria("email")} type="email" autoComplete="email" className={inputClass} />)}
+        {field("phone", forms.phone, <input {...aria("phone")} type="tel" autoComplete="tel" placeholder="+1 415 000 0000" className={inputClass} />)}
+        {field("company", t.details.company, <input {...aria("company")} autoComplete="organization" className={inputClass} />)}
+      </div>
+      {field("siteUrl", t.details.siteUrl, <input {...aria("siteUrl")} type="url" inputMode="url" autoComplete="url" placeholder="https://" className={inputClass} />, true)}
+      {screenQuestions.map((q) => (
+        <ChoiceQuestion key={q.id} q={q} uid={uid} error={Boolean(errors[q.id])} message={t.details.required} />
+      ))}
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+      <Turnstile onToken={onToken} />
+      <div aria-live="polite">
+        {status === "error" && (
+          <p role="alert" className="rounded-xl border border-accent-3/40 px-4 py-3 text-sm text-accent-3">
+            {t.error}
+          </p>
+        )}
+      </div>
+      <button
+        type="submit"
+        disabled={status === "sending"}
+        className="inline-flex h-14 items-center justify-center rounded-full bg-electric px-7 font-semibold text-on-accent active:scale-[0.98] disabled:cursor-wait disabled:opacity-70"
+      >
+        {status === "sending" ? t.sending : t.details.submit}
+      </button>
+    </form>
   );
 }

@@ -48,8 +48,12 @@ export const siteConfig = {
     /** The one public email, shown with an icon and no label (owner decision, Dec 3: hello@ is not shown on the site). */
     email: "support@techieficial.com",
     supportEmail: "support@techieficial.com",
-    /** Phone number of the live AI receptionist demo, in international format, e.g. +14155550100. */
-    demoPhone: env(process.env.NEXT_PUBLIC_DEMO_PHONE) as string | undefined,
+    /**
+     * Not shown publicly (owner decision, Dec 9, 2026): every demo call costs money, so the live AI line is
+     * only given to screened visitors in the interview on /demo. The server reads it from DEMO_PHONE
+     * (lib/demoLimits.ts). Pages that showed the number now point to the interview instead.
+     */
+    demoPhone: undefined as string | undefined,
     /** CRM booking calendars (public widget links, docs/CRM_SETUP.md). An env var overrides each. */
     calendarUrl: env(process.env.NEXT_PUBLIC_CALENDAR_URL) ?? "https://api.leadconnectorhq.com/widget/booking/vanlKYhT08mnXvYIySry",
     testBuildCalendarUrl: env(process.env.NEXT_PUBLIC_TESTBUILD_CALENDAR_URL) ?? "https://api.leadconnectorhq.com/widget/booking/lLQv2kiaIh5gGxwypAky",

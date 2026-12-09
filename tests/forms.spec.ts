@@ -74,6 +74,26 @@ test("academy waitlist is tagged academy-waitlist", async ({ page }) => {
   expect(lead.tag).toBe("academy-waitlist");
 });
 
+const pick = (page: Page, question: string, answer: string) => page.getByRole("group", { name: question }).getByText(answer, { exact: true }).click();
+
+/** Fills the interview's first step (details and screening questions). */
+async function fillDetails(page: Page, email: string, screen: Record<string, string>) {
+  const main = page.getByRole("main");
+  await main.getByLabel("Your name").fill("Interview Test");
+  await main.getByLabel("Work email").fill(email);
+  await main.getByLabel("Mobile number").fill("+1 555 010 0155");
+  await main.getByLabel("Business name").fill("Test Plumbing Co");
+  for (const [q, a] of Object.entries(screen)) await pick(page, q, a);
+  await main.getByRole("button", { name: "Start my interview" }).click();
+}
+
+const owner = {
+  "What kind of business do you run?": "Home services",
+  "What is your role in the business?": "Owner or partner",
+  "Roughly how many calls and enquiries do you get a month?": "100 to 300",
+  "When do you want this fixed?": "This month",
+};
+
 /** Runs the interview on /demo up to the questions and returns the email used. */
 async function startInterview(page: Page, tag: string) {
   // Own test address, so these two form posts don't count against the other form tests' rate limit.
@@ -84,31 +104,25 @@ async function startInterview(page: Page, tag: string) {
   const main = page.getByRole("main");
   await main.getByRole("button", { name: "Start my interview" }).click();
   await expect(main.getByLabel("Mobile number")).toHaveAttribute("aria-invalid", "true");
-  await main.getByLabel("Your name").fill("Interview Test");
-  await main.getByLabel("Work email").fill(email);
-  await main.getByLabel("Mobile number").fill("+1 555 010 0155");
-  await main.getByRole("button", { name: "Start my interview" }).click();
+  await expect(main.getByText("Please answer this question.").first()).toBeVisible();
+  await fillDetails(page, email, owner);
   const lead = await leadFor(page, email);
-  expect(lead.tag).toBe("demo-interview");
+  // Screened in: the live line is offered (or "opens soon" while no demo line is set up).
+  expect(lead.tag).toBe("demo-approved");
   expect(lead.product_interest).toBe("AI Front Office");
-  // Step 2: the AI call (or the "opens soon" note until the demo line is live).
+  expect(lead.company_name).toBe("Test Plumbing Co");
   await page.getByRole("button", { name: /I've finished my call|Continue/ }).click();
   await expect(page.getByRole("heading", { name: "A few quick questions." })).toBeVisible();
   return email;
 }
 
-const pick = (page: Page, question: string, answer: string) => page.getByRole("group", { name: question }).getByText(answer, { exact: true }).click();
-
 test("interview: a qualified lead gets the strategy-call calendar", async ({ page }) => {
   const email = await startInterview(page, "hot");
   await page.getByRole("button", { name: "See my next step" }).click();
   await expect(page.getByText("Please answer this question.").first()).toBeVisible();
-  await pick(page, "What kind of business do you run?", "Home services");
-  await pick(page, "Roughly how many calls and enquiries do you get a month?", "100 to 300");
   await pick(page, "Where are leads slipping away today? Pick all that apply.", "Calls go to voicemail");
   await pick(page, "Where are leads slipping away today? Pick all that apply.", "We rarely ask for reviews");
   await pick(page, "What could you invest each month to fix this?", "$1,300 to $2,500");
-  await pick(page, "When do you want this fixed?", "This month");
   await page.getByRole("button", { name: "See my next step" }).click();
   await expect(page.getByRole("heading", { name: "It looks like a fit. Let's talk." })).toBeVisible();
   const results = async () => ((await (await page.request.get("http://127.0.0.1:3999/received")).json()) as Lead[]).filter((l) => l.email === email);
@@ -118,19 +132,28 @@ test("interview: a qualified lead gets the strategy-call calendar", async ({ pag
   expect(String(result.message)).toContain("Qualification score: 10/10, qualified");
 });
 
-test("interview: a lead who is not a fit yet gets a thank-you and no calendar", async ({ page }) => {
+test("interview: a screened-in lead who is not a fit yet gets a thank-you and no calendar", async ({ page }) => {
   const email = await startInterview(page, "warm");
-  await pick(page, "What kind of business do you run?", "Something else");
-  await pick(page, "Roughly how many calls and enquiries do you get a month?", "Under 30");
   await pick(page, "Where are leads slipping away today? Pick all that apply.", "None of these");
   await pick(page, "What could you invest each month to fix this?", "Not sure yet");
-  await pick(page, "When do you want this fixed?", "Just exploring");
   await page.getByRole("button", { name: "See my next step" }).click();
   await expect(page.getByRole("heading", { name: "Thanks, that's everything we need." })).toBeVisible();
   await expect(page.locator("iframe")).toHaveCount(0);
   await expect
     .poll(async () => ((await (await page.request.get("http://127.0.0.1:3999/received")).json()) as Lead[]).filter((l) => l.email === email).map((l) => l.tag))
     .toContain("lead-nurture");
+});
+
+test("interview: someone just exploring never sees the live AI line", async ({ page }) => {
+  await page.setExtraHTTPHeaders({ "cf-connecting-ip": "10.0.0.3" });
+  await page.goto("/demo");
+  const email = `explore+${Date.now()}@techieficial.com`;
+  await fillDetails(page, email, { ...owner, "When do you want this fixed?": "Just exploring" });
+  await expect(page.getByRole("heading", { name: "Thanks, here is your best next step." })).toBeVisible();
+  await expect(page.getByRole("link", { name: /^\+?1|tel:/ })).toHaveCount(0);
+  const lead = await leadFor(page, email);
+  expect(lead.tag).toBe("demo-declined");
+  expect(String(lead.message)).toContain("Live demo: not offered (exploring)");
 });
 
 test("free audit form is tagged audit and goes to its thank-you page", async ({ page }) => {

@@ -37,12 +37,12 @@ function splitName(name = "") {
   return { first: parts[0] ?? "", last: parts.slice(1).join(" ") };
 }
 
-export function toCrmPayload(lead: LeadOutput, ctx: { pageUrl?: string; utm?: Record<string, string> }) {
+export function toCrmPayload(lead: LeadOutput, ctx: { pageUrl?: string; utm?: Record<string, string>; tag?: string; note?: string }) {
   const { first, last } = splitName(lead.name);
   const extra = Object.entries(lead.answers ?? {}).map(([q, a]) => `${q}: ${a}`);
   const result = lead.source === "interview-result" ? qualify(lead.answers ?? {}) : undefined;
   const scoreLine = result ? `Qualification score: ${result.score}/10, ${result.qualified ? "qualified" : result.hotNurture ? "hot, just exploring" : "nurture"}` : "";
-  const message = [lead.message, ...extra, scoreLine].filter(Boolean).join("\n");
+  const message = [lead.message, ...extra, scoreLine, ctx.note].filter(Boolean).join("\n");
   const sel = lead.selection ?? {};
   const utm = ctx.utm ?? {};
   return {
@@ -52,7 +52,7 @@ export function toCrmPayload(lead: LeadOutput, ctx: { pageUrl?: string; utm?: Re
     phone: lead.phone ?? "",
     company_name: lead.company ?? "",
     source: crmSource[lead.source],
-    tag: crmTag(lead),
+    tag: ctx.tag ?? crmTag(lead),
     business_type: lead.businessType ?? "",
     business_size: sel.size ?? "",
     main_goal: lead.goal ?? sel.goal ?? "",

@@ -1,5 +1,7 @@
 import { leadSchema } from "./lead";
 import { toCrmPayload } from "./crm";
+import { gateDemo } from "./demoGate";
+import { claimDemo, demoLine } from "./demoLimits";
 
 /**
  * Receives every form on the site, checks it, and forwards it to the CRM webhook.
@@ -110,9 +112,40 @@ export async function handleLead(request: Request, kind: "lead" | "callme") {
     return json({ error: "not_configured" }, 503);
   }
 
+  // Interview step 1: decide on the server whether this visitor gets the live AI line (and within the limits).
+  let demo: { phone: string } | { reason: string } | undefined;
+  let demoTag: string | undefined;
+  let demoNote: string | undefined;
+  if (lead.source === "interview") {
+    const gate = gateDemo(lead.answers ?? {});
+    const phone = demoLine();
+    if (!gate.pass) {
+      demo = { reason: gate.reason };
+      demoTag = gate.reason === "agency" ? "agency-partner" : "demo-declined";
+      demoNote = `Live demo: not offered (${gate.reason})`;
+    } else if (!phone) {
+      demo = { reason: "soon" };
+      demoTag = "demo-approved";
+      demoNote = "Live demo: approved, demo line not switched on yet";
+    } else {
+      const claim = await claimDemo({ phone: lead.phone, email: lead.email, ip });
+      if (claim.ok) {
+        demo = { phone };
+        demoTag = "demo-approved";
+        demoNote = "Live demo: approved, demo line shown";
+      } else {
+        demo = { reason: claim.reason };
+        demoTag = claim.reason === "used" ? "demo-used" : "demo-waitlist";
+        demoNote = claim.reason === "used" ? "Live demo: already used (one per person every 30 days)" : "Live demo: daily limit reached, waiting for a slot";
+      }
+    }
+  }
+
   const payload = toCrmPayload(lead, {
     pageUrl: request.headers.get("referer") ?? lead.page,
     utm: readUtm(request.headers.get("cookie")),
+    tag: demoTag,
+    note: demoNote,
   });
 
   const res = await fetch(webhook, {
@@ -124,5 +157,5 @@ export async function handleLead(request: Request, kind: "lead" | "callme") {
     console.error("CRM webhook responded with", res.status);
     return json({ error: "delivery_failed" }, 502);
   }
-  return json({ ok: true });
+  return json(demo ? { ok: true, demo } : { ok: true });
 }

@@ -10,25 +10,46 @@
  */
 
 export type Option = { label: string; points: number };
-export type Question = { id: string; label: string; hint?: string; multi?: boolean; options: Option[]; none?: string };
+/**
+ * `stage`: "screen" questions are asked with the contact details, before the live demo, so the live AI
+ * line is only shown to real prospects (owner decision, Dec 9, 2026: every demo call costs money).
+ * "after" questions are asked once the visitor has talked to the AI.
+ */
+export type Question = { id: string; label: string; hint?: string; multi?: boolean; options: Option[]; none?: string; stage: "screen" | "after" };
 
 export const interviewQuestions: Question[] = [
   {
     id: "business",
     label: "What kind of business do you run?",
+    stage: "screen",
+    // Niche line-up of Dec 3, 2026 (legal, dental and med spa on hold).
     options: [
       { label: "Home services", points: 2 },
-      { label: "Trades or contracting", points: 2 },
-      { label: "Rental or letting agency", points: 2 },
-      { label: "Gym or studio", points: 2 },
-      { label: "Law firm", points: 2 },
+      { label: "Trades or building", points: 2 },
+      { label: "Property: sales, rentals or management", points: 2 },
+      { label: "Gym, studio or fitness", points: 2 },
+      { label: "Auto services", points: 2 },
       { label: "Other local service business", points: 1 },
       { label: "Something else", points: 0 },
     ],
   },
   {
+    id: "role",
+    label: "What is your role in the business?",
+    stage: "screen",
+    // Not scored: used only to decide who gets the live demo (lib/demoGate.ts).
+    options: [
+      { label: "Owner or partner", points: 0 },
+      { label: "Manager", points: 0 },
+      { label: "Staff member", points: 0 },
+      { label: "Agency or freelancer", points: 0 },
+      { label: "Student or just curious about AI", points: 0 },
+    ],
+  },
+  {
     id: "volume",
     label: "Roughly how many calls and enquiries do you get a month?",
+    stage: "screen",
     options: [
       { label: "Under 30", points: 0 },
       { label: "30 to 99", points: 1 },
@@ -39,6 +60,7 @@ export const interviewQuestions: Question[] = [
   {
     id: "pain",
     label: "Where are leads slipping away today?",
+    stage: "after",
     hint: "Pick all that apply.",
     multi: true,
     // Points for this question come from how many are ticked: 2 or more = 2, one = 1 (see qualify()).
@@ -53,6 +75,7 @@ export const interviewQuestions: Question[] = [
   {
     id: "budget",
     label: "What could you invest each month to fix this?",
+    stage: "after",
     options: [
       { label: "Under $300", points: 0 },
       { label: "$300 to $1,299", points: 1 },
@@ -64,6 +87,7 @@ export const interviewQuestions: Question[] = [
   {
     id: "timeline",
     label: "When do you want this fixed?",
+    stage: "screen",
     options: [
       { label: "This month", points: 2 },
       { label: "In the next 3 months", points: 1 },
@@ -74,20 +98,51 @@ export const interviewQuestions: Question[] = [
 
 export const QUALIFIED_SCORE = 7;
 
+export const screenQuestions = interviewQuestions.filter((q) => q.stage === "screen");
+export const afterQuestions = interviewQuestions.filter((q) => q.stage === "after");
+
+/**
+ * Who gets the live AI demo line (lib/demoGate.ts). Everyone else gets a next step that costs nothing.
+ * Daily cap and one-demo-per-person limits are set on the server (DEMO_DAILY_CAP, default 25).
+ */
+export const demoGate = {
+  /** Roles that may run a live demo. */
+  roles: ["Owner or partner", "Manager"],
+  /** Lowest score on the business question that may run a live demo (1 = other local service business). */
+  minBusinessPoints: 1,
+  /** Volume answers that do not get a live demo. */
+  blockedVolume: ["Under 30"],
+};
+
 export const interviewPage = {
   seo: {
     title: "Interview the AI Team | Techieficial",
     description: "Talk to the AI team before you hire it. Leave your details, interview the AI, answer 5 quick questions and see if it fits your business.",
   },
   title: "Interview your AI team before you hire it.",
-  intro: "Leave your details, talk to the AI, then answer 5 quick questions. If it looks like a fit, you can book a call with us straight after.",
+  intro: "Tell us about your business, talk to the AI, then answer 2 quick questions. If it looks like a fit, you can book a call with us straight after.",
   back: "Back to the page you were on",
   stepsLabel: "Interview steps",
   steps: ["Your details", "Talk to the AI", "A few questions", "Next step"],
   details: {
-    title: "First, who are we talking to?",
-    body: "We use them only for this interview and to follow up with you.",
+    title: "First, tell us about your business.",
+    body: "The live AI line is for business owners and managers who want to see it handle their customers. We use your details only for this interview and to follow up with you.",
+    company: "Business name",
+    siteUrl: "Business website",
     submit: "Start my interview",
+    required: "Please answer this question.",
+  },
+  /** Shown instead of the live line when the visitor does not get a live demo. Keyed by lib/demoGate.ts reasons. */
+  declined: {
+    title: "Thanks, here is your best next step.",
+    reasons: {
+      agency: { body: "The live demo line is set up for service businesses. For agencies and freelancers we have a white-label partner program.", link: { label: "See the partner program", href: "/agencies" } },
+      curious: { body: "The live demo line is reserved for business owners testing it for their own customers. You can still see how the AI team works and read our practical guides.", link: { label: "Meet the AI team", href: "/ai-team" } },
+      fit: { body: "From your answers, the live line is not the best fit for your business right now. We'll email you a short walkthrough and practical ideas instead, and you can reply any time.", link: { label: "Meet the AI team", href: "/ai-team" } },
+      exploring: { body: "Since you're still exploring, we'll email you a short walkthrough of the AI team at work. When you're ready to fix it, come back and the live line will be waiting.", link: { label: "Meet the AI team", href: "/ai-team" } },
+      used: { body: "You've already had a live demo with this phone number or email. If you'd like to go further, reply to our email and we'll set up a call.", link: { label: "See pricing", href: "/offers" } },
+      full: { body: "Today's live demo slots are all taken. We'll text or email you as soon as a slot opens, usually the next business day.", link: { label: "Meet the AI team", href: "/ai-team" } },
+    },
   },
   call: {
     title: "Now, interview the AI.",
@@ -103,7 +158,7 @@ export const interviewPage = {
   },
   questions: {
     title: "A few quick questions.",
-    body: "So we know whether the AI team fits your business. About a minute.",
+    body: "Two more, so we know what to show you next. About 30 seconds.",
     submit: "See my next step",
     required: "Please answer this question.",
   },
