@@ -46,6 +46,7 @@ test("contact form validates, submits to the CRM webhook and thanks the visitor 
     [
       "first_name", "last_name", "email", "phone", "company_name", "source", "tag",
       "business_type", "business_size", "main_goal", "budget_range", "message", "product_interest", "selected_services", "sms_consent",
+      "lead_timeline", "decision_maker",
       "page_url", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term",
     ].sort(),
   );
@@ -202,7 +203,7 @@ test("call-me requests go to the call-me webhook only", async ({ request }) => {
   expect(got).toHaveLength(1);
   expect(got[0]._path).toBe("/callme");
   expect(got[0].tag).toBe("demo-callme");
-  expect(got[0].sms_consent).toBe("true");
+  expect(got[0].sms_consent).toBe("Yes");
 });
 
 test("honeypot submissions are dropped silently", async ({ request }) => {
