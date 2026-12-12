@@ -42,13 +42,14 @@ describe("toCrmPayload", () => {
     expect(Object.keys(p).sort()).toEqual(
       [
         "first_name", "last_name", "email", "phone", "company_name", "source", "tag",
-        "business_type", "business_size", "main_goal", "budget_range", "message", "product_interest",
+        "business_type", "business_size", "lead_timeline", "decision_maker", "main_goal", "budget_range", "message", "product_interest",
         "selected_services", "sms_consent", "page_url", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term",
       ].sort(),
     );
     expect(p.first_name).toBe("Test");
     expect(p.last_name).toBe("Person");
-    expect(p.sms_consent).toBe("false");
+    expect(p.sms_consent).toBe("No");
+    expect(toCrmPayload(parse({ smsConsent: true }), {}).sms_consent).toBe("Yes");
   });
   it("uses only tags from the CRM allowed list", () => {
     const allowed = ["lead-qualified", "lead-hot-nurture", "lead-nurture", "demo-interview", "contact-form", "demo-callme", "test-build", "newsletter", "academy-waitlist", "agency-partner", "engine-builder", "audit", "calculator", "founding-client"];
@@ -77,6 +78,44 @@ describe("toCrmPayload", () => {
     const exploring = toCrmPayload(parse({ source: "interview-result", answers: { ...hot, "When do you want this fixed?": "Just exploring" } }), {});
     expect(exploring.tag).toBe("lead-hot-nurture");
     expect(exploring.message).toContain("hot, just exploring");
+  });
+  it("sends interview answers in the wording the CRM lead scoring reads", () => {
+    const answers = {
+      "What kind of business do you run?": "Property: sales, rentals or management",
+      "What is your role in the business?": "Owner or partner",
+      "Roughly how many calls and enquiries do you get a month?": "100 to 300",
+      "Where are leads slipping away today?": "Calls go to voicemail; Slow replies to website and social enquiries",
+      "What could you invest each month to fix this?": "Over $2,500",
+      "When do you want this fixed?": "In the next 3 months",
+    };
+    const p = toCrmPayload(
+      parse({ source: "interview-result", answers, businessType: answers["What kind of business do you run?"], budget: "Over $2,500" }),
+      {},
+    );
+    expect(p.business_type).toBe("Property");
+    expect(p.business_size).toBe("30 or more leads or calls a month");
+    expect(p.lead_timeline).toBe("Next 3 months");
+    expect(p.budget_range).toBe("$1,300 or more");
+    expect(p.decision_maker).toBe("Owner or manager");
+    // The visitor's own wording stays in the note.
+    expect(p.message).toContain("What kind of business do you run?: Property: sales, rentals or management");
+    expect(p.message).not.toContain("Business type picked");
+  });
+  it("maps contact form answers and leaves unknown answers empty", () => {
+    const p = toCrmPayload(
+      parse({ businessType: "Law firm", budget: "$300 to $1,299", answers: { "Calls or leads a month": "Under 30", "I'm a...": "Employee" } }),
+      {},
+    );
+    expect(p.business_type).toBe("Legal");
+    expect(p.business_size).toBe("Under 30 leads or calls a month");
+    expect(p.budget_range).toBe("$300 to $1,299");
+    expect(p.decision_maker).toBe("No");
+    expect(p.lead_timeline).toBe("");
+    expect(p.message).toContain("Business type picked: Law firm");
+    const blank = toCrmPayload(parse({ businessType: "Agency" }), {});
+    expect(blank.business_type).toBe("Agency");
+    expect(blank.decision_maker).toBe("");
+    expect(blank.business_size).toBe("");
   });
   it("adds answers to the message and copies UTM values", () => {
     const p = toCrmPayload(parse({ message: "Hi", answers: { "Calls a week": "40" } }), { pageUrl: "https://techieficial.com/audit", utm: { utm_source: "meta" } });

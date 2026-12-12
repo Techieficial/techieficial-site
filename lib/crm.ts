@@ -1,5 +1,6 @@
 import type { LeadOutput, LeadSource } from "./lead";
 import { qualify } from "./qualify";
+import { scoringFields } from "./scoring";
 
 /**
  * Builds the flat payload the CRM workflow expects (docs/CRM_SETUP.md, section 3).
@@ -42,7 +43,14 @@ export function toCrmPayload(lead: LeadOutput, ctx: { pageUrl?: string; utm?: Re
   const extra = Object.entries(lead.answers ?? {}).map(([q, a]) => `${q}: ${a}`);
   const result = lead.source === "interview-result" ? qualify(lead.answers ?? {}) : undefined;
   const scoreLine = result ? `Qualification score: ${result.score}/10, ${result.qualified ? "qualified" : result.hotNurture ? "hot, just exploring" : "nurture"}` : "";
-  const message = [lead.message, ...extra, scoreLine, ctx.note].filter(Boolean).join("\n");
+  const score = scoringFields(lead);
+  // Keep the visitor's own wording in the note wherever the scoring value differs from it.
+  const inAnswers = (v: string) => Object.values(lead.answers ?? {}).includes(v);
+  const original = [
+    lead.businessType && lead.businessType !== score.business_type && !inAnswers(lead.businessType) ? `Business type picked: ${lead.businessType}` : "",
+    lead.budget && lead.budget !== score.budget_range && !inAnswers(lead.budget) ? `Budget picked: ${lead.budget}` : "",
+  ];
+  const message = [lead.message, ...extra, ...original, scoreLine, ctx.note].filter(Boolean).join("\n");
   const sel = lead.selection ?? {};
   const utm = ctx.utm ?? {};
   return {
@@ -53,14 +61,17 @@ export function toCrmPayload(lead: LeadOutput, ctx: { pageUrl?: string; utm?: Re
     company_name: lead.company ?? "",
     source: crmSource[lead.source],
     tag: ctx.tag ?? crmTag(lead),
-    business_type: lead.businessType ?? "",
-    business_size: sel.size ?? "",
+    business_type: score.business_type,
+    business_size: score.business_size,
+    lead_timeline: score.lead_timeline,
+    decision_maker: score.decision_maker,
     main_goal: lead.goal ?? sel.goal ?? "",
-    budget_range: lead.budget ?? "",
+    budget_range: score.budget_range,
     message,
     product_interest: sel.package ?? sel.service ?? "",
     selected_services: sel.services ?? "",
-    sms_consent: lead.smsConsent ? "true" : "false",
+    // The CRM's consent checks look for SMS Consent = Yes.
+    sms_consent: lead.smsConsent ? "Yes" : "No",
     page_url: ctx.pageUrl ?? "",
     utm_source: utm.utm_source ?? "",
     utm_medium: utm.utm_medium ?? "",

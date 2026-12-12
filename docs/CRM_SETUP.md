@@ -35,7 +35,14 @@ Send flat key/value fields (JSON or form-encoded). The CRM workflow maps these e
 
 - **Contact:** `first_name`, `last_name`, `email`, `phone`, `company_name`
 - **Routing:** `source` (which form, e.g. `contact-form`, `newsletter`, `demo-callme`, `audit`, `calculator`) and `tag` (one of: `booked-call`, `contact-form`, `demo-callme`, `test-build`, `newsletter`, `academy-waitlist`, `agency-partner`, `engine-builder`, `audit`, `calculator`, `founding-client`). `founding-client` comes from the /founding application (W-T2 6.6); add it to the CRM workflow before the founding offer opens.
-- **Answers:** `business_type`, `business_size`, `main_goal`, `budget_range`, `message`, `product_interest`, `selected_services`, `sms_consent` (`true`/`false`)
+- **Answers:** `business_type`, `business_size`, `lead_timeline`, `decision_maker`, `main_goal`, `budget_range`, `message`, `product_interest`, `selected_services`, `sms_consent` (`Yes`/`No`)
+- **Scoring values (Dec 12, 2026):** the site sends these in the exact wording the CRM lead scoring reads (`lib/scoring.ts`). The visitor's own wording stays in the note.
+  - `business_type`: Home services, Trades or building, Property, Fitness, Auto, Legal, or the visitor's own pick when none fits
+  - `business_size`: "30 or more leads or calls a month" or "Under 30 leads or calls a month" (from the volume question)
+  - `lead_timeline`: This month, Next 3 months, Just exploring (empty when the form doesn't ask)
+  - `budget_range`: Under $300, $300 to $1,299, $1,300 or more (or "Not sure yet")
+  - `decision_maker`: Owner or manager, No (empty when the form doesn't ask; scoring counts empty as Unknown)
+  - Map `lead_timeline` to Lead Timeline and `decision_maker` to Decision Maker in the CRM intake workflow.
 - **Tracking:** `page_url`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`
 
 What the CRM does with it: creates or updates the contact, sets Contact source to "Website: {source}", adds the `tag` value as a tag, and saves all answers as a note on the contact.

@@ -402,7 +402,8 @@ export const forms = {
   goal: "Main goal",
   goals: ["Stop missing leads", "Get more leads", "Make more content", "Train my team", "White-label for my agency"],
   budget: "Monthly budget",
-  budgets: ["Under $1,000", "$1,000 to $3,000", "$3,000 to $10,000", "$10,000+"],
+  // Same bands as the interview and the CRM lead scoring (lib/scoring.ts).
+  budgets: ["Under $300", "$300 to $1,299", "$1,300 to $2,500", "Over $2,500"],
   message: "Anything else we should know?",
   smsConsent:
     "I agree to receive text messages from Techieficial about my enquiry. Message frequency varies. Message and data rates may apply. Reply STOP to cancel, HELP for help.",
