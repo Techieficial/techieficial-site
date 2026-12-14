@@ -27,7 +27,7 @@ describe("gateDemo", () => {
 });
 
 const post = (body: unknown) => new Request("http://localhost/api/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-const LEAD = { source: "interview", name: "Test Owner", email: "owner@shop.test", phone: "+14155550100", company: "Test Plumbing", answers: fit, callConsent: true };
+const LEAD = { source: "interview", name: "Test Owner", email: "owner@shop.test", phone: "+14155550100", company: "Test Plumbing", answers: fit, callConsent: true, localHour: 10 };
 
 describe("screenTier", () => {
   it("is Hot for a core niche that wants it soon with real volume, Warm otherwise", () => {
@@ -77,6 +77,15 @@ describe("live demo on /api/lead", () => {
     expect(body).toEqual({ ok: true, demo: { reason: "exploring" } });
     expect(JSON.stringify(body)).not.toContain("6015550100");
     expect(sentTag(fetchMock)).toBe("demo-declined");
+  });
+  it("shows the demo line instead of calling at night or for a non-US number", async () => {
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response("ok"));
+    const h = await handler();
+    const night = await h(post({ ...LEAD, localHour: 22 }), "lead");
+    expect(await night.json()).toEqual({ ok: true, demo: { phone: "+16015550100", afterHours: true } });
+    expect(sentTag(fetchMock)).toBe("demo-approved");
+    const uk = await h(post({ ...LEAD, email: "uk@shop.test", phone: "+447700900123" }), "lead");
+    expect(await uk.json()).toEqual({ ok: true, demo: { phone: "+16015550100", afterHours: true } });
   });
   it("stops at the daily cap", async () => {
     vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response("ok"));

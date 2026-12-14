@@ -122,6 +122,11 @@ export const demoGate = {
    * founder can test Mira again and again. Techieficial's own numbers only, never a lead's.
    */
   testPhones: ["+15103407230"],
+  /**
+   * Outbound AI calls only go out 8 AM to 8 PM in the visitor's time zone, and only to US numbers (CRM and US
+   * calling rules). Outside that, approved visitors are shown the demo line to call Mira themselves, 24/7.
+   */
+  callHours: { from: 8, to: 20 },
 };
 
 /** The demo AI's name (owner decision, Dec 14, 2026). Also set in the CRM agent's greeting and prompt. */
@@ -192,6 +197,8 @@ export const interviewPage = {
     tips: ["Ask for a booking tomorrow morning.", "Say it's an emergency.", "Ask a price question.", "Ask if it's a robot."],
     done: "I've finished my call",
     // Shown until the demo line is live (siteConfig.contact.demoPhone is empty).
+    afterHoursTitle: "Call Mira now. She answers 24/7.",
+    afterHoursBody: "It's outside calling hours where you are, so Mira can't call you right now. Call her instead, from the number you just gave us, and talk to her like a customer would.",
     soonTitle: "The live AI interview opens soon.",
     soonBody: "We're switching the demo line on now. Answer the next questions and we'll text you the number as soon as it's live.",
     soonNext: "Continue",

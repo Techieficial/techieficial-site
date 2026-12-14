@@ -3,6 +3,16 @@ import { toCrmPayload } from "./crm";
 import { gateDemo, screenTier } from "./demoGate";
 import { claimDemo, demoLine } from "./demoLimits";
 import { newSessionId, startSession } from "./demoCall";
+import { demoGate } from "@/content/interview";
+
+/** Mira may call out only to US numbers, between 8 AM and 8 PM the visitor's time (CRM and US calling rules). */
+function canCallOut(phone = "", localHour?: number) {
+  const digits = phone.replace(/\D/g, "");
+  const us = (digits.length === 11 && digits.startsWith("1")) || (digits.length === 10 && !phone.trim().startsWith("+"));
+  if (!us) return false;
+  if (localHour === undefined) return true;
+  return localHour >= demoGate.callHours.from && localHour < demoGate.callHours.to;
+}
 
 /**
  * Receives every form on the site, checks it, and forwards it to the CRM webhook.
@@ -115,7 +125,7 @@ export async function handleLead(request: Request, kind: "lead" | "callme") {
 
   // Interview step 1: decide on the server whether this visitor gets the live AI line (and within the limits).
   // Approved visitors now get a call from Mira instead of the number (owner decision, Dec 14, 2026).
-  let demo: { call: { session: string } } | { reason: string } | undefined;
+  let demo: { call: { session: string } } | { phone: string; afterHours: true } | { reason: string } | undefined;
   let demoTag: string | undefined;
   let demoNote: string | undefined;
   let leadTier: "Hot" | "Warm" | undefined;
@@ -133,7 +143,12 @@ export async function handleLead(request: Request, kind: "lead" | "callme") {
       demoNote = "Live demo: approved, demo line not switched on yet";
     } else {
       const claim = await claimDemo({ phone: lead.phone, email: lead.email, ip });
-      if (claim.ok) {
+      if (claim.ok && !canCallOut(lead.phone, lead.localHour)) {
+        // Night time for the visitor, or a number outside the US: show the line, Mira answers inbound 24/7.
+        demo = { phone, afterHours: true };
+        demoTag = "demo-approved";
+        demoNote = "Live demo: approved, outside calling hours or non-US number, demo line shown";
+      } else if (claim.ok) {
         leadTier = screenTier(lead.answers ?? {});
         session = newSessionId();
         demo = { call: { session } };

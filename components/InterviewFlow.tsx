@@ -22,6 +22,7 @@ type State = {
   screen?: InterviewAnswers;
   line?: string;
   session?: string;
+  afterHours?: boolean;
   soon?: boolean;
   declined?: DeclineReason;
   qualified?: boolean;
@@ -128,7 +129,7 @@ export function InterviewFlow() {
             onDone={(r) =>
               r.declined
                 ? go({ step: 3, contact: r.contact, screen: r.screen, declined: r.declined, qualified: false })
-                : go({ step: 1, contact: r.contact, screen: r.screen, line: r.line, session: r.session, soon: !r.line && !r.session })
+                : go({ step: 1, contact: r.contact, screen: r.screen, line: r.line, afterHours: r.afterHours, session: r.session, soon: !r.line && !r.session })
             }
           />
         </section>
@@ -148,9 +149,9 @@ export function InterviewFlow() {
           {phone ? (
             <>
               <h2 id="step-title" ref={headingRef} tabIndex={-1} className="text-2xl font-bold outline-none md:text-3xl">
-                {t.call.title}
+                {state.afterHours ? t.call.afterHoursTitle : t.call.title}
               </h2>
-              <p className="mt-2 text-muted">{t.call.body}</p>
+              <p className="mt-2 text-muted">{state.afterHours ? t.call.afterHoursBody : t.call.body}</p>
               <a href={telHref(phone)} data-event="demo_call_started" className="mt-7 inline-flex items-center gap-3 font-display text-[clamp(1.75rem,1.3rem+2vw,2.5rem)] font-bold text-electric">
                 <PhoneCallIcon aria-hidden weight="duotone" className="size-9 text-accent-text" />
                 {formatPhone(phone)}
@@ -382,7 +383,7 @@ function ScreenForm({
   onDone,
 }: {
   selection?: Record<string, string>;
-  onDone: (r: { contact: Contact; screen: InterviewAnswers; line?: string; session?: string; declined?: DeclineReason }) => void;
+  onDone: (r: { contact: Contact; screen: InterviewAnswers; line?: string; afterHours?: boolean; session?: string; declined?: DeclineReason }) => void;
 }) {
   const uid = useId();
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -415,6 +416,7 @@ function ScreenForm({
       company: get("company"),
       businessType: screen[screenQuestions.find((q) => q.id === "business")!.label],
       callConsent: fd.get("callConsent") === "on",
+      localHour: new Date().getHours(),
       answers,
       selection,
       page: window.location.pathname,
@@ -443,13 +445,13 @@ function ScreenForm({
         return;
       }
       if (!res.ok) throw new Error(String(res.status));
-      const body = (await res.json().catch(() => ({}))) as { demo?: { phone?: string; reason?: string; call?: { session?: string } } };
+      const body = (await res.json().catch(() => ({}))) as { demo?: { phone?: string; afterHours?: boolean; reason?: string; call?: { session?: string } } };
       const contact = { name: parsed.data.name, email: parsed.data.email, phone: parsed.data.phone, company: parsed.data.company };
       const reason = body.demo?.reason;
       const session = body.demo?.call?.session;
       track("interview_started", { demo: session ? "call" : body.demo?.phone ? "live" : reason ?? "unknown" });
       if (session) onDone({ contact, screen, session });
-      else if (body.demo?.phone) onDone({ contact, screen, line: body.demo.phone });
+      else if (body.demo?.phone) onDone({ contact, screen, line: body.demo.phone, afterHours: body.demo.afterHours });
       else if (reason && reason !== "soon" && reason in t.declined.reasons) onDone({ contact, screen, declined: reason as DeclineReason });
       else onDone({ contact, screen });
     } catch {

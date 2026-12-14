@@ -38,6 +38,8 @@ export const leadSchema = z
     smsConsent: z._default(z.boolean(), false),
     /** Interview step 1: the visitor agreed that the AI may call them for the live demo. */
     callConsent: z._default(z.boolean(), false),
+    /** Interview step 1: the visitor's local hour (0 to 23), so the server knows if Mira may call out right now. */
+    localHour: z.optional(z.number().check(z.int(), z.gte(0), z.lte(23))),
     answers: z.optional(z.record(z.string(), z.string().check(z.maxLength(1000)))),
     selection: z.optional(z.record(z.string(), z.string().check(z.maxLength(300)))),
     page: text(500),
