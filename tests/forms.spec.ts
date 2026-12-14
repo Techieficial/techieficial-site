@@ -46,6 +46,7 @@ test("contact form validates, submits to the CRM webhook and thanks the visitor 
     [
       "first_name", "last_name", "email", "phone", "company_name", "source", "tag",
       "business_type", "business_size", "main_goal", "budget_range", "message", "product_interest", "selected_services", "sms_consent",
+      "lead_tier", "call_consent", "call_consent_date",
       "page_url", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term",
     ].sort(),
   );
@@ -84,6 +85,7 @@ async function fillDetails(page: Page, email: string, screen: Record<string, str
   await main.getByLabel("Mobile number").fill("+1 555 010 0155");
   await main.getByLabel("Business name").fill("Test Plumbing Co");
   for (const [q, a] of Object.entries(screen)) await pick(page, q, a);
+  await main.getByLabel(/Call me for my live demo/).check();
   await main.getByRole("button", { name: "Start my interview" }).click();
 }
 

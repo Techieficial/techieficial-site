@@ -15,7 +15,18 @@ import { Turnstile } from "./forms/Turnstile";
 type Contact = { name?: string; email: string; phone?: string; company?: string };
 type DeclineReason = keyof typeof t.declined.reasons;
 /** `line`: the live demo number, sent by the server only to approved visitors. `declined`: why there is no live demo. */
-type State = { step: 0 | 1 | 2 | 3; contact?: Contact; screen?: InterviewAnswers; line?: string; soon?: boolean; declined?: DeclineReason; qualified?: boolean };
+/** `session`: the live demo call Mira is making (Dec 14, 2026). `booked`: Mira booked the strategy call on the demo call. */
+type State = {
+  step: 0 | 1 | 2 | 3;
+  contact?: Contact;
+  screen?: InterviewAnswers;
+  line?: string;
+  session?: string;
+  soon?: boolean;
+  declined?: DeclineReason;
+  qualified?: boolean;
+  booked?: boolean;
+};
 
 const STORE = "tf_interview";
 const card = "rounded-[24px] border border-rule bg-surface p-6 md:p-9";
@@ -117,13 +128,22 @@ export function InterviewFlow() {
             onDone={(r) =>
               r.declined
                 ? go({ step: 3, contact: r.contact, screen: r.screen, declined: r.declined, qualified: false })
-                : go({ step: 1, contact: r.contact, screen: r.screen, line: r.line, soon: !r.line })
+                : go({ step: 1, contact: r.contact, screen: r.screen, line: r.line, session: r.session, soon: !r.line && !r.session })
             }
           />
         </section>
       )}
 
-      {state.step === 1 && (
+      {state.step === 1 && state.session && (
+        <CallingStep
+          headingRef={headingRef}
+          session={state.session}
+          phone={state.contact?.phone}
+          onEnded={(booked) => go({ ...state, step: booked ? 3 : 2, booked, qualified: booked ? true : state.qualified })}
+        />
+      )}
+
+      {state.step === 1 && !state.session && (
         <section className={card} aria-labelledby="step-title">
           {phone ? (
             <>
@@ -163,7 +183,28 @@ export function InterviewFlow() {
         <Questions headingRef={headingRef} contact={state.contact} screen={state.screen} selection={selection} onDone={(qualified) => go({ ...state, step: 3, qualified })} />
       )}
 
+      {state.step === 3 && state.booked && (
+        <section className={card} aria-labelledby="step-title">
+          <CheckCircleIcon aria-hidden weight="duotone" className="size-10 text-brand-cyan" />
+          <h2 id="step-title" ref={headingRef} tabIndex={-1} className="mt-4 text-2xl font-bold outline-none md:text-3xl">
+            {t.booked.title}
+          </h2>
+          <p className="mt-2 max-w-[56ch] text-muted">{t.booked.body}</p>
+          <h3 className="mt-8 font-semibold">{t.booked.linksTitle}</h3>
+          <ul className="mt-3 flex flex-wrap gap-3">
+            {t.warm.links.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="inline-flex h-11 items-center rounded-full border border-rule px-5 font-medium hover:bg-surface-2">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {state.step === 3 &&
+        !state.booked &&
         (state.qualified ? (
           <section className="grid gap-6" aria-labelledby="step-title">
             <div className={card}>
@@ -341,7 +382,7 @@ function ScreenForm({
   onDone,
 }: {
   selection?: Record<string, string>;
-  onDone: (r: { contact: Contact; screen: InterviewAnswers; line?: string; declined?: DeclineReason }) => void;
+  onDone: (r: { contact: Contact; screen: InterviewAnswers; line?: string; session?: string; declined?: DeclineReason }) => void;
 }) {
   const uid = useId();
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -373,6 +414,7 @@ function ScreenForm({
       phone: get("phone") ?? "",
       company: get("company"),
       businessType: screen[screenQuestions.find((q) => q.id === "business")!.label],
+      callConsent: fd.get("callConsent") === "on",
       answers,
       selection,
       page: window.location.pathname,
@@ -383,7 +425,7 @@ function ScreenForm({
     if (!parsed.success) {
       for (const issue of parsed.error.issues) {
         const key = String(issue.path[0]);
-        next[key] = issue.message === "email" ? forms.errorEmail : issue.message === "phone" ? forms.errorPhone : forms.errorRequired;
+        next[key] = issue.message === "email" ? forms.errorEmail : issue.message === "phone" ? forms.errorPhone : key === "callConsent" ? t.details.callConsentError : forms.errorRequired;
       }
     }
     if (!payload.company) next.company = forms.errorRequired;
@@ -397,11 +439,13 @@ function ScreenForm({
     try {
       const res = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(parsed.data) });
       if (!res.ok) throw new Error(String(res.status));
-      const body = (await res.json().catch(() => ({}))) as { demo?: { phone?: string; reason?: string } };
+      const body = (await res.json().catch(() => ({}))) as { demo?: { phone?: string; reason?: string; call?: { session?: string } } };
       const contact = { name: parsed.data.name, email: parsed.data.email, phone: parsed.data.phone, company: parsed.data.company };
       const reason = body.demo?.reason;
-      track("interview_started", { demo: body.demo?.phone ? "live" : reason ?? "unknown" });
-      if (body.demo?.phone) onDone({ contact, screen, line: body.demo.phone });
+      const session = body.demo?.call?.session;
+      track("interview_started", { demo: session ? "call" : body.demo?.phone ? "live" : reason ?? "unknown" });
+      if (session) onDone({ contact, screen, session });
+      else if (body.demo?.phone) onDone({ contact, screen, line: body.demo.phone });
       else if (reason && reason !== "soon" && reason in t.declined.reasons) onDone({ contact, screen, declined: reason as DeclineReason });
       else onDone({ contact, screen });
     } catch {
@@ -436,6 +480,24 @@ function ScreenForm({
       {screenQuestions.map((q) => (
         <ChoiceQuestion key={q.id} q={q} uid={uid} error={Boolean(errors[q.id])} message={t.details.required} />
       ))}
+      <div className="grid gap-2">
+        <label className="flex cursor-pointer items-start gap-3 text-[15px] leading-relaxed">
+          <input
+            id={id("callConsent")}
+            name="callConsent"
+            type="checkbox"
+            aria-invalid={Boolean(errors.callConsent)}
+            aria-describedby={errors.callConsent ? `${id("callConsent")}-err` : undefined}
+            className="mt-1 size-5 shrink-0 accent-accent"
+          />
+          <span>{t.details.callConsent}</span>
+        </label>
+        {errors.callConsent && (
+          <p id={`${id("callConsent")}-err`} className="text-sm text-accent-3">
+            {errors.callConsent}
+          </p>
+        )}
+      </div>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
       <Turnstile onToken={onToken} />
       <div aria-live="polite">
@@ -453,5 +515,146 @@ function ScreenForm({
         {status === "sending" ? t.sending : t.details.submit}
       </button>
     </form>
+  );
+}
+
+/** How often the page asks whether the call is over, when the retry button appears, and when the page moves on by itself. */
+const POLL_MS = 4000;
+const RETRY_AFTER_MS = 120_000;
+const DONE_LINK_AFTER_MS = 60_000;
+const GIVE_UP_MS = 7 * 60_000;
+
+/**
+ * Step 2 when Mira calls the visitor (owner decision, Dec 14, 2026). Polls /api/demo-status until the CRM
+ * reports the call ended (or a booking), then moves on: booked = confirmation, otherwise the last questions.
+ * Safety nets: one "Call me again" after 2 minutes, an "I've finished my call" link, and a move-on after 7 minutes.
+ */
+function CallingStep({
+  headingRef,
+  session,
+  phone,
+  onEnded,
+}: {
+  headingRef: React.RefObject<HTMLHeadingElement | null>;
+  session: string;
+  phone?: string;
+  onEnded: (booked: boolean) => void;
+}) {
+  const [elapsed, setElapsed] = useState(0);
+  const [ended, setEnded] = useState(false);
+  const [retry, setRetry] = useState<"idle" | "sending" | "sent" | "used">("idle");
+  const done = useRef(false);
+  const startKey = `tf_call_start_${session}`;
+
+  const finish = useCallback(
+    (booked: boolean) => {
+      if (done.current) return;
+      done.current = true;
+      setEnded(true);
+      track(booked ? "demo_call_booked" : "demo_call_ended");
+      // A short pause so the visitor sees the status change before the page moves.
+      setTimeout(() => onEnded(booked), 1200);
+    },
+    [onEnded],
+  );
+
+  useEffect(() => {
+    let start = Date.now();
+    try {
+      const saved = Number(sessionStorage.getItem(startKey));
+      if (saved) start = saved;
+      else sessionStorage.setItem(startKey, String(start));
+    } catch {}
+    let stop = false;
+    const tick = async () => {
+      if (stop || done.current) return;
+      const ms = Date.now() - start;
+      setElapsed(ms);
+      if (ms > GIVE_UP_MS) return finish(false);
+      try {
+        const res = await fetch(`/api/demo-status?s=${session}`, { cache: "no-store" });
+        if (res.ok) {
+          const body = (await res.json()) as { status?: string; retries?: number };
+          if (body.retries && body.retries >= 1) setRetry((r) => (r === "idle" ? "sent" : r));
+          if (body.status === "booked") return finish(true);
+          if (body.status === "ended") return finish(false);
+        }
+      } catch {}
+    };
+    void tick();
+    const timer = setInterval(tick, POLL_MS);
+    return () => {
+      stop = true;
+      clearInterval(timer);
+    };
+  }, [session, startKey, finish]);
+
+  async function callAgain() {
+    setRetry("sending");
+    try {
+      const res = await fetch("/api/demo-retry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ s: session }) });
+      setRetry(res.ok ? "sent" : "used");
+      if (res.ok) track("demo_call_retry");
+    } catch {
+      setRetry("used");
+    }
+  }
+
+  return (
+    <section className={card} aria-labelledby="step-title">
+      <h2 id="step-title" ref={headingRef} tabIndex={-1} className="text-2xl font-bold outline-none md:text-3xl">
+        {t.calling.title}
+      </h2>
+      <p className="mt-2 text-muted">{t.calling.body}</p>
+
+      <p aria-live="polite" className="mt-7 inline-flex items-center gap-3 rounded-full border border-rule bg-bg px-5 py-3 font-medium">
+        <span className="relative flex size-3" aria-hidden>
+          {!ended && <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:animate-none" />}
+          <span className={`relative inline-flex size-3 rounded-full ${ended ? "bg-brand-cyan" : "bg-accent"}`} />
+        </span>
+        <PhoneCallIcon aria-hidden weight="duotone" className="size-5 text-accent-text" />
+        {ended ? t.calling.status.ended : t.calling.status.calling}
+        {phone && !ended && <span className="text-muted">{formatPhone(phone)}</span>}
+      </p>
+
+      <h3 className="mt-8 font-semibold">{t.calling.tipsTitle}</h3>
+      <ul className="mt-3 grid gap-2 text-muted sm:grid-cols-2">
+        {t.calling.tips.map((tip) => (
+          <li key={tip}>{tip}</li>
+        ))}
+      </ul>
+
+      {!ended && elapsed > RETRY_AFTER_MS && (
+        <div className="mt-8 rounded-2xl border border-rule bg-bg p-5">
+          <h3 className="font-semibold">{t.calling.retryTitle}</h3>
+          {retry === "idle" || retry === "sending" ? (
+            <>
+              <p className="mt-1 text-sm text-muted">{t.calling.retryBody}</p>
+              <button
+                type="button"
+                onClick={callAgain}
+                disabled={retry === "sending"}
+                className="mt-4 inline-flex h-12 items-center justify-center rounded-full bg-electric px-6 font-semibold text-on-accent active:scale-[0.98] disabled:cursor-wait disabled:opacity-70"
+              >
+                {retry === "sending" ? t.calling.retrying : t.calling.retry}
+              </button>
+            </>
+          ) : (
+            <p aria-live="polite" className="mt-1 text-sm text-muted">
+              {retry === "sent" ? t.calling.retried : t.calling.retryUsed}
+            </p>
+          )}
+        </div>
+      )}
+
+      {!ended && elapsed > DONE_LINK_AFTER_MS && (
+        <p className="mt-8 text-sm text-muted">
+          {t.calling.doneHint}{" "}
+          <button type="button" onClick={() => finish(false)} className="font-medium text-accent-text underline underline-offset-4">
+            {t.calling.done}
+          </button>
+        </p>
+      )}
+    </section>
   );
 }

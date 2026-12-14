@@ -112,7 +112,15 @@ export const demoGate = {
   minBusinessPoints: 1,
   /** Volume answers that do not get a live demo. */
   blockedVolume: ["Under 30"],
+  /**
+   * Hot lead at step 1 (owner decision, Dec 14, 2026): points from business + volume + timeline (max 6).
+   * Hot leads are offered a 30-minute call by Mira on the demo call; everyone else finishes on the page.
+   */
+  hotScreenPoints: 5,
 };
+
+/** The demo AI's name (owner decision, Dec 14, 2026). Also set in the CRM agent's greeting and prompt. */
+export const DEMO_AI_NAME = "Mira";
 
 export const interviewPage = {
   seo: {
@@ -131,6 +139,33 @@ export const interviewPage = {
     siteUrl: "Business website",
     submit: "Start my interview",
     required: "Please answer this question.",
+    callConsent: "Call me for my live demo. I agree that Techieficial's AI assistant may call this number about this demo. Calls may be recorded.",
+    callConsentError: "Please tick this box so Mira can call you.",
+  },
+  /** Step 2 when the AI calls the visitor (owner decision, Dec 14, 2026). */
+  calling: {
+    title: "Mira is calling you now.",
+    body: "Keep your phone close and your line open. Answer like you're picking up for your business, then play a customer: ask for a booking, say it's urgent, ask if she's a robot.",
+    status: {
+      calling: "Calling your phone...",
+      ended: "Call finished. Moving you on...",
+    },
+    tipsTitle: "Things to try",
+    tips: ["Ask for a booking tomorrow morning.", "Say it's an emergency.", "Ask a price question.", "Ask if she's a robot."],
+    retryTitle: "Didn't get the call?",
+    retryBody: "Check the number below is right and your phone can take calls, then we'll try once more.",
+    retry: "Call me again",
+    retrying: "Calling again...",
+    retried: "We're calling you again now.",
+    retryUsed: "We've already tried twice. Continue below and the team will follow up.",
+    done: "I've finished my call",
+    doneHint: "Call over and the page hasn't moved?",
+  },
+  /** Last step when the visitor booked the strategy call on the demo call. */
+  booked: {
+    title: "You're booked. Talk soon.",
+    body: "Mira booked your 30-minute strategy call. The confirmation is on its way to your email. Before the call, think about where leads slip today and what you'd want the AI to handle first.",
+    linksTitle: "While you wait",
   },
   /** Shown instead of the live line when the visitor does not get a live demo. Keyed by lib/demoGate.ts reasons. */
   declined: {

@@ -18,7 +18,11 @@ export type ConversionEvent =
   // Interview flow on /demo (Dec 3).
   | "interview_started"
   | "interview_qualified"
-  | "interview_nurture";
+  | "interview_nurture"
+  // Mira demo call (Dec 14).
+  | "demo_call_ended"
+  | "demo_call_booked"
+  | "demo_call_retry";
 
 /** Meta standard events for the conversions that have one; the rest are sent as custom events. */
 export const metaStandardEvent: Partial<Record<ConversionEvent, string>> = {

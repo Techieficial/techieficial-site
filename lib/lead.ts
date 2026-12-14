@@ -36,6 +36,8 @@ export const leadSchema = z
     budget: text(60),
     message: text(4000),
     smsConsent: z._default(z.boolean(), false),
+    /** Interview step 1: the visitor agreed that the AI may call them for the live demo. */
+    callConsent: z._default(z.boolean(), false),
     answers: z.optional(z.record(z.string(), z.string().check(z.maxLength(1000)))),
     selection: z.optional(z.record(z.string(), z.string().check(z.maxLength(300)))),
     page: text(500),
@@ -53,6 +55,7 @@ export const leadSchema = z
       if ((data.source === "demo-callme" || data.source === "interview" || data.source === "audit") && !data.phone) {
         ctx.addIssue({ code: "custom", path: ["phone"], message: "required", input: data.phone });
       }
+      if (data.source === "interview" && !data.callConsent) ctx.addIssue({ code: "custom", path: ["callConsent"], message: "required", input: data.callConsent });
     }),
   );
 

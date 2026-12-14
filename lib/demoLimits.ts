@@ -9,7 +9,7 @@
  * protects within one instance, so create the KV namespace before launch.
  */
 
-type KV = {
+export type KV = {
   get: (key: string) => Promise<string | null>;
   put: (key: string, value: string, opts?: { expirationTtl?: number }) => Promise<void>;
 };
@@ -32,7 +32,7 @@ const memKV: KV = {
   },
 };
 
-async function store(): Promise<KV> {
+export async function store(): Promise<KV> {
   try {
     const { getCloudflareContext } = await import("@opennextjs/cloudflare");
     const kv = (getCloudflareContext().env as unknown as Record<string, KV | undefined>).DEMO_KV;

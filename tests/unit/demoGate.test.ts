@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { gateDemo } from "@/lib/demoGate";
+import { gateDemo, screenTier } from "@/lib/demoGate";
 
 const fit = {
   "What kind of business do you run?": "Home services",
@@ -27,7 +27,16 @@ describe("gateDemo", () => {
 });
 
 const post = (body: unknown) => new Request("http://localhost/api/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-const LEAD = { source: "interview", name: "Test Owner", email: "owner@shop.test", phone: "+14155550100", company: "Test Plumbing", answers: fit };
+const LEAD = { source: "interview", name: "Test Owner", email: "owner@shop.test", phone: "+14155550100", company: "Test Plumbing", answers: fit, callConsent: true };
+
+describe("screenTier", () => {
+  it("is Hot for a core niche that wants it soon with real volume, Warm otherwise", () => {
+    expect(screenTier(fit)).toBe("Hot"); // 2 + 1 + 2
+    expect(screenTier({ ...fit, "When do you want this fixed?": "In the next 3 months" })).toBe("Warm"); // 2 + 1 + 1
+    expect(screenTier({ ...fit, "Roughly how many calls and enquiries do you get a month?": "100 to 300", "When do you want this fixed?": "In the next 3 months" })).toBe("Hot");
+    expect(screenTier({ ...fit, "What kind of business do you run?": "Other local service business" })).toBe("Warm");
+  });
+});
 
 async function handler() {
   vi.resetModules();
@@ -47,12 +56,16 @@ describe("live demo on /api/lead", () => {
     vi.restoreAllMocks();
   });
 
-  it("returns the demo line only to a screened visitor, once per phone and email", async () => {
+  it("starts a Mira call only for a screened visitor, once per phone and email, and never sends the number", async () => {
     const fetchMock = vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response("ok"));
     const h = await handler();
     const first = await h(post(LEAD), "lead");
-    expect(await first.json()).toEqual({ ok: true, demo: { phone: "+16015550100" } });
-    expect(sentTag(fetchMock)).toBe("demo-approved");
+    const body = (await first.json()) as { demo: { call: { session: string } } };
+    expect(body.demo.call.session).toMatch(/^[a-f0-9]{32}$/);
+    expect(JSON.stringify(body)).not.toContain("6015550100");
+    const sent = JSON.parse(String((fetchMock.mock.calls.at(-1)![1] as RequestInit).body));
+    expect(sent).toMatchObject({ tag: "demo-call-hot", lead_tier: "Hot", call_consent: "true" });
+    expect(sent.call_consent_date).not.toBe("");
     const again = await h(post({ ...LEAD, email: "other@shop.test" }), "lead");
     expect(await again.json()).toEqual({ ok: true, demo: { reason: "used" } });
     expect(sentTag(fetchMock)).toBe("demo-used");
@@ -71,5 +84,48 @@ describe("live demo on /api/lead", () => {
     for (const n of [1, 2]) await h(post({ ...LEAD, email: `o${n}@shop.test`, phone: `+1415555010${n}` }), "lead");
     const res = await h(post({ ...LEAD, email: "o3@shop.test", phone: "+14155550109" }), "lead");
     expect(await res.json()).toEqual({ ok: true, demo: { reason: "full" } });
+  });
+});
+
+describe("demo call status", () => {
+  beforeEach(() => {
+    vi.stubEnv("CRM_WEBHOOK_URL", "https://crm.test/hook");
+    vi.stubEnv("TURNSTILE_SECRET_KEY", "");
+    vi.stubEnv("DEMO_PHONE", "+16015550100");
+    vi.stubEnv("DEMO_EVENT_KEY", "k1");
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.restoreAllMocks();
+  });
+
+  async function start(phone = "+14155550177") {
+    vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response("ok"));
+    vi.resetModules();
+    (await import("@/lib/demoLimits")).resetDemoMemory();
+    const { handleLead } = await import("@/lib/leadHandler");
+    const res = await handleLead(post({ ...LEAD, email: `${phone.slice(-4)}@shop.test`, phone }), "lead");
+    const { demo } = (await res.json()) as { demo: { call: { session: string } } };
+    const status = (await import("@/app/api/demo-status/route")).GET;
+    const event = (await import("@/app/api/demo-event/route")).POST;
+    const read = async () => (await (await status(new Request(`http://localhost/api/demo-status?s=${demo.call.session}`))).json()) as { status: string };
+    const send = (q: string, body: object) => event(new Request(`http://localhost/api/demo-event?${q}`, { method: "POST", body: JSON.stringify(body) }));
+    return { read, send };
+  }
+
+  it("follows the call: calling, then ended when the CRM reports it (phone matched without the +1)", async () => {
+    const { read, send } = await start();
+    expect((await read()).status).toBe("calling");
+    expect((await send("event=ended&key=wrong", { phone: "+14155550177" })).status).toBe(403);
+    expect((await read()).status).toBe("calling");
+    await send("event=ended&key=k1", { phone: "4155550177", customData: { outcome: "Qualified follow-up" } });
+    expect((await read()).status).toBe("ended");
+  });
+  it("shows booked when the outcome is Booked, and a later ended event does not undo it", async () => {
+    const { read, send } = await start("+14155550188");
+    await send("event=ended&key=k1", { phone: "+14155550188", customData: { outcome: "Booked" } });
+    expect((await read()).status).toBe("booked");
+    await send("event=ended&key=k1", { phone: "+14155550188" });
+    expect((await read()).status).toBe("booked");
   });
 });

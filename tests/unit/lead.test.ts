@@ -19,7 +19,9 @@ describe("leadSchema", () => {
     expect(leadSchema.safeParse({ ...base, phone: "call me" }).success).toBe(false);
   });
   it("requires name and phone where the form asks for them", () => {
-    expect(leadSchema.safeParse({ ...base, source: "interview", phone: undefined }).success).toBe(false);
+    expect(leadSchema.safeParse({ ...base, source: "interview", phone: undefined, callConsent: true }).success).toBe(false);
+    expect(leadSchema.safeParse({ ...base, source: "interview" }).success).toBe(false);
+    expect(leadSchema.safeParse({ ...base, source: "interview", callConsent: true }).success).toBe(true);
     expect(leadSchema.safeParse({ ...base, phone: undefined }).success).toBe(true);
     expect(leadSchema.safeParse({ ...base, name: undefined }).success).toBe(false);
     expect(leadSchema.safeParse({ source: "newsletter", email: "a@b.org" }).success).toBe(true);
@@ -43,7 +45,7 @@ describe("toCrmPayload", () => {
       [
         "first_name", "last_name", "email", "phone", "company_name", "source", "tag",
         "business_type", "business_size", "main_goal", "budget_range", "message", "product_interest",
-        "selected_services", "sms_consent", "page_url", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term",
+        "selected_services", "sms_consent", "lead_tier", "call_consent", "call_consent_date", "page_url", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term",
       ].sort(),
     );
     expect(p.first_name).toBe("Test");
@@ -53,7 +55,7 @@ describe("toCrmPayload", () => {
   it("uses only tags from the CRM allowed list", () => {
     const allowed = ["lead-qualified", "lead-hot-nurture", "lead-nurture", "demo-interview", "contact-form", "demo-callme", "test-build", "newsletter", "academy-waitlist", "agency-partner", "engine-builder", "audit", "calculator", "founding-client"];
     for (const source of Object.keys(leadSources)) {
-      const p = toCrmPayload(parse({ source, company: "Test Co" }), {});
+      const p = toCrmPayload(parse({ source, company: "Test Co", callConsent: true }), {});
       expect(allowed).toContain(p.tag);
     }
     expect(toCrmPayload(parse({ selection: { size: "2 to 10" } }), {}).tag).toBe("engine-builder");

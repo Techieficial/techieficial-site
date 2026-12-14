@@ -37,7 +37,7 @@ function splitName(name = "") {
   return { first: parts[0] ?? "", last: parts.slice(1).join(" ") };
 }
 
-export function toCrmPayload(lead: LeadOutput, ctx: { pageUrl?: string; utm?: Record<string, string>; tag?: string; note?: string }) {
+export function toCrmPayload(lead: LeadOutput, ctx: { pageUrl?: string; utm?: Record<string, string>; tag?: string; note?: string; leadTier?: string }) {
   const { first, last } = splitName(lead.name);
   const extra = Object.entries(lead.answers ?? {}).map(([q, a]) => `${q}: ${a}`);
   const result = lead.source === "interview-result" ? qualify(lead.answers ?? {}) : undefined;
@@ -61,6 +61,10 @@ export function toCrmPayload(lead: LeadOutput, ctx: { pageUrl?: string; utm?: Re
     product_interest: sel.package ?? sel.service ?? "",
     selected_services: sel.services ?? "",
     sms_consent: lead.smsConsent ? "true" : "false",
+    // Demo call (Dec 14, 2026): the CRM maps these to Lead Tier and Call Consent Date. Empty when not given.
+    lead_tier: ctx.leadTier ?? "",
+    call_consent: lead.callConsent ? "true" : "false",
+    call_consent_date: lead.callConsent ? new Date().toISOString() : "",
     page_url: ctx.pageUrl ?? "",
     utm_source: utm.utm_source ?? "",
     utm_medium: utm.utm_medium ?? "",

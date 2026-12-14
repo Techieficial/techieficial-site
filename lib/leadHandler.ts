@@ -1,7 +1,8 @@
 import { leadSchema } from "./lead";
 import { toCrmPayload } from "./crm";
-import { gateDemo } from "./demoGate";
+import { gateDemo, screenTier } from "./demoGate";
 import { claimDemo, demoLine } from "./demoLimits";
+import { newSessionId, startSession } from "./demoCall";
 
 /**
  * Receives every form on the site, checks it, and forwards it to the CRM webhook.
@@ -113,9 +114,12 @@ export async function handleLead(request: Request, kind: "lead" | "callme") {
   }
 
   // Interview step 1: decide on the server whether this visitor gets the live AI line (and within the limits).
-  let demo: { phone: string } | { reason: string } | undefined;
+  // Approved visitors now get a call from Mira instead of the number (owner decision, Dec 14, 2026).
+  let demo: { call: { session: string } } | { reason: string } | undefined;
   let demoTag: string | undefined;
   let demoNote: string | undefined;
+  let leadTier: "Hot" | "Warm" | undefined;
+  let session: string | undefined;
   if (lead.source === "interview") {
     const gate = gateDemo(lead.answers ?? {});
     const phone = demoLine();
@@ -130,9 +134,13 @@ export async function handleLead(request: Request, kind: "lead" | "callme") {
     } else {
       const claim = await claimDemo({ phone: lead.phone, email: lead.email, ip });
       if (claim.ok) {
-        demo = { phone };
-        demoTag = "demo-approved";
-        demoNote = "Live demo: approved, demo line shown";
+        leadTier = screenTier(lead.answers ?? {});
+        session = newSessionId();
+        demo = { call: { session } };
+        // The CRM workflow "Website | Demo call Mira" starts on these tags: it sets Lead Tier, Call Consent Date and
+        // the demo-approved tag, then places Mira's call.
+        demoTag = leadTier === "Hot" ? "demo-call-hot" : "demo-call-warm";
+        demoNote = `Live demo: approved, Mira is calling (${leadTier} at step 1)`;
       } else {
         demo = { reason: claim.reason };
         demoTag = claim.reason === "used" ? "demo-used" : "demo-waitlist";
@@ -146,6 +154,7 @@ export async function handleLead(request: Request, kind: "lead" | "callme") {
     utm: readUtm(request.headers.get("cookie")),
     tag: demoTag,
     note: demoNote,
+    leadTier,
   });
 
   const res = await fetch(webhook, {
@@ -156,6 +165,9 @@ export async function handleLead(request: Request, kind: "lead" | "callme") {
   if (!res.ok) {
     console.error("CRM webhook responded with", res.status);
     return json({ error: "delivery_failed" }, 502);
+  }
+  if (session && leadTier) {
+    await startSession(session, { tier: leadTier, contact: { first: payload.first_name, last: payload.last_name, email: payload.email, phone: payload.phone } });
   }
   return json(demo ? { ok: true, demo } : { ok: true });
 }
