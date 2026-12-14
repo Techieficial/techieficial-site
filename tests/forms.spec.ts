@@ -28,6 +28,12 @@ test("contact form validates, submits to the CRM webhook and thanks the visitor 
   await form.getByLabel("Your name").fill("Test Lead");
   await form.getByLabel("Work email").fill(email);
   await form.getByLabel(/How can we help/).fill("A question about pricing.");
+  // Scoring questions are required (lib/scoring.ts).
+  await form.getByRole("button", { name: "Send message" }).click();
+  await expect(form.getByLabel(/When do you want this fixed/)).toHaveAttribute("aria-invalid", "true");
+  await form.getByLabel(/I'm a/).selectOption("Business owner");
+  await form.getByLabel(/Type of business/).selectOption("Home services");
+  await form.getByLabel(/When do you want this fixed/).selectOption("In the next 3 months");
   await form.getByRole("button", { name: "Send message" }).click();
   await expect(page.getByRole("status")).toBeVisible();
   await expect(page).toHaveURL(/\/contact/);
@@ -39,6 +45,9 @@ test("contact form validates, submits to the CRM webhook and thanks the visitor 
   expect(lead.last_name).toBe("Lead");
   expect(lead.product_interest).toBe("convert");
   expect(lead.business_size).toBe("2 to 10");
+  expect(lead.business_type).toBe("Home services");
+  expect(lead.decision_maker).toBe("Yes");
+  expect(lead.lead_timeline).toBe("Next 3 months");
   expect(lead._path).toBe("/hook");
   // Exactly the keys the CRM workflow maps (docs/CRM_SETUP.md section 3), nothing else.
   const keys = Object.keys(lead).filter((k) => k !== "_path").sort();
@@ -166,6 +175,9 @@ test("free audit form is tagged audit and goes to its thank-you page", async ({ 
   await form.getByLabel("Mobile number").fill("+1 555 010 0177");
   await form.getByLabel("Business name").fill("Audit HVAC");
   await form.getByLabel(/Main city/).fill("Austin");
+  await form.getByLabel(/I'm a/).selectOption("Employee");
+  await form.getByLabel(/Type of business/).selectOption("Trades or contracting");
+  await form.getByLabel(/When do you want this fixed/).selectOption("This month");
   await form.getByRole("button", { name: "Request my audit" }).click();
   await expect(page).toHaveURL(/\/thank-you\/audit$/);
   const lead = await leadFor(page, email);

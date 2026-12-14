@@ -16,7 +16,13 @@ export default function AuditPage() {
           <h2 id="audit-form-title" className="mb-6 text-2xl font-bold">
             {auditPage.formTitle}
           </h2>
-          <LeadForm source="audit" fields={["name", "email", "phone", "company", "siteUrl", "city"]} submitLabel={auditPage.submit} redirectTo="/thank-you/audit" />
+          <LeadForm
+            source="audit"
+            fields={["name", "email", "phone", "company", "siteUrl", "city", "role", "businessType", "timeline"]}
+            required={["role", "businessType", "timeline"]}
+            submitLabel={auditPage.submit}
+            redirectTo="/thank-you/audit"
+          />
         </div>
       </Section>
     </>

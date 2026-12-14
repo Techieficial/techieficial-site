@@ -422,6 +422,9 @@ export const forms = {
   problem: "Biggest problem",
   role: "I'm a...",
   roles: ["Business owner", "Employee", "VA or freelancer", "Agency"],
+  // Same wording as the interview timeline question, so the CRM lead scoring reads it (lib/scoring.ts).
+  timeline: "When do you want this fixed?",
+  timelines: ["This month", "In the next 3 months", "Just exploring"],
   chooseOne: "Choose one",
 };
 

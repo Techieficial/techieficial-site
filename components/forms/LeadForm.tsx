@@ -9,7 +9,7 @@ import { track, type ConversionEvent } from "@/lib/analytics";
 import { leadSchema, type LeadSource } from "@/lib/lead";
 import { Turnstile } from "./Turnstile";
 
-export type FieldKey = "name" | "email" | "phone" | "company" | "siteUrl" | "city" | "businessType" | "staff" | "volume" | "problem" | "role" | "goal" | "budget" | "message";
+export type FieldKey = "name" | "email" | "phone" | "company" | "siteUrl" | "city" | "businessType" | "staff" | "volume" | "problem" | "role" | "goal" | "budget" | "timeline" | "message";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -28,6 +28,7 @@ export function LeadForm({
   compact = false,
   onSent,
   messageLabel = forms.message,
+  required = [],
 }: {
   source: LeadSource;
   fields: FieldKey[];
@@ -42,6 +43,8 @@ export function LeadForm({
   /** Called after a successful send, with what was sent (used by the interview flow to move on). */
   messageLabel?: string;
   onSent?: (lead: { name?: string; email: string; phone?: string; businessType?: string }) => void;
+  /** Choice fields this form makes required (the scoring questions on /contact and /audit). */
+  required?: FieldKey[];
 }) {
   const router = useRouter();
   const uid = useId();
@@ -50,6 +53,7 @@ export function LeadForm({
   const [token, setToken] = useState("");
   const onToken = useCallback((t: string) => setToken(t), []);
   const has = (k: FieldKey) => fields.includes(k);
+  const optionalChoice = (k: FieldKey) => !required.includes(k);
   const id = (k: string) => `${uid}-${k}`;
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -66,6 +70,7 @@ export function LeadForm({
       ["role", forms.role],
       ["staff", forms.staff],
       ["volume", forms.volume],
+      ["timeline", forms.timeline],
     ] as const) {
       const v = get(k);
       if (v) answers[label] = v;
@@ -89,13 +94,15 @@ export function LeadForm({
     };
 
     const parsed = leadSchema.safeParse(payload);
-    if (!parsed.success) {
+    const missing = required.filter((k) => has(k) && !get(k));
+    if (!parsed.success || missing.length) {
       const next: Record<string, string> = {};
-      for (const issue of parsed.error.issues) {
+      for (const issue of parsed.success ? [] : parsed.error.issues) {
         const key = String(issue.path[0]);
         next[key] =
           issue.message === "email" ? forms.errorEmail : issue.message === "phone" ? forms.errorPhone : forms.errorRequired;
       }
+      for (const k of missing) next[k] ??= forms.errorRequired;
       setErrors(next);
       const first = Object.keys(next)[0];
       document.getElementById(id(first))?.focus();
@@ -209,7 +216,7 @@ export function LeadForm({
               <option key={o}>{o}</option>
             ))}
           </select>,
-          true,
+          optionalChoice("role"),
         )}
       <div className="grid gap-5 sm:grid-cols-2">
         {has("businessType") &&
@@ -224,7 +231,21 @@ export function LeadForm({
                 <option key={o}>{o}</option>
               ))}
             </select>,
-            true,
+            optionalChoice("businessType"),
+          )}
+        {has("timeline") &&
+          field(
+            "timeline",
+            forms.timeline,
+            <select {...aria("timeline")} className={inputClass} defaultValue="">
+              <option value="" disabled>
+                {forms.chooseOne}
+              </option>
+              {forms.timelines.map((o) => (
+                <option key={o}>{o}</option>
+              ))}
+            </select>,
+            optionalChoice("timeline"),
           )}
         {has("goal") &&
           field(

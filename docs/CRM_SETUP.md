@@ -38,10 +38,11 @@ Send flat key/value fields (JSON or form-encoded). The CRM workflow maps these e
 - **Answers:** `business_type`, `business_size`, `lead_timeline`, `decision_maker`, `main_goal`, `budget_range`, `message`, `product_interest`, `selected_services`, `sms_consent` (`Yes`/`No`)
 - **Scoring values (Dec 12, 2026):** the site sends these in the exact wording the CRM lead scoring reads (`lib/scoring.ts`). The visitor's own wording stays in the note.
   - `business_type`: Home services, Trades or building, Property, Fitness, Auto, Legal, or the visitor's own pick when none fits
-  - `business_size`: "30 or more leads or calls a month" or "Under 30 leads or calls a month" (from the volume question)
+  - `business_size`: the volume answer plus "leads or calls a month", e.g. "30 to 99 leads or calls a month" (the scoring checks for 30 to 99, 100 to 300 or Over 300)
   - `lead_timeline`: This month, Next 3 months, Just exploring (empty when the form doesn't ask)
   - `budget_range`: Under $300, $300 to $1,299, $1,300 or more (or "Not sure yet")
-  - `decision_maker`: Owner or manager, No (empty when the form doesn't ask; scoring counts empty as Unknown)
+  - `decision_maker`: Yes (owner or manager) or No (empty when the form doesn't ask). The scoring adds points only for Yes.
+  - /contact and /audit ask three required scoring questions (Dec 15, 2026): I'm a..., Type of business, When do you want this fixed?
   - Map `lead_timeline` to Lead Timeline and `decision_maker` to Decision Maker in the CRM intake workflow.
 - **Tracking:** `page_url`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`
 

@@ -7,10 +7,11 @@ import type { LeadOutput } from "./lead";
  * The scoring workflow compares plain text, so every value here must match its wording:
  * - Business Type: Home services, Trades or building, Property, Fitness, Auto (+15); Dental, Med spa,
  *   Legal, Wedding venue, Veterinary (Junk)
- * - Business Size: "30 or more leads or calls a month" (+10)
+ * - Business Size: contains "30 to 99", "100 to 300" or "Over 300" (+10), so the volume answer is sent as is
+ *   with "leads or calls a month" after it
  * - Lead Timeline: This month, Next 3 months, Just exploring
  * - Budget Range: $1,300 or more, $300 to $1,299, Under $300
- * - Decision Maker: Owner or manager, Unknown, No
+ * - Decision Maker: Yes (+15) or No. Only "Yes" scores (checked in the CRM workflow, Dec 15 2026)
  * The visitor's own wording stays in the note, so nothing they picked is lost.
  */
 
@@ -46,20 +47,19 @@ const budgets: Record<string, string> = {
 
 const decisionMakers: Record<string, string> = {
   // Interview
-  "Owner or partner": "Owner or manager",
-  Manager: "Owner or manager",
+  "Owner or partner": "Yes",
+  Manager: "Yes",
   "Staff member": "No",
   "Agency or freelancer": "No",
   "Student or just curious about AI": "No",
   // Contact form
-  "Business owner": "Owner or manager",
+  "Business owner": "Yes",
   Employee: "No",
   "VA or freelancer": "No",
   Agency: "No",
 };
 
-export const VOLUME_30_PLUS = "30 or more leads or calls a month";
-export const VOLUME_UNDER_30 = "Under 30 leads or calls a month";
+const volumeText = (v: string) => `${v} leads or calls a month`;
 
 export function scoringFields(lead: LeadOutput) {
   const answers = lead.answers ?? {};
@@ -67,17 +67,17 @@ export function scoringFields(lead: LeadOutput) {
 
   const volume = pick(label("volume"), forms.volume);
   const role = pick(label("role"), forms.role);
-  const timeline = pick(label("timeline"));
+  const timeline = pick(label("timeline"), forms.timeline);
   const businessType = lead.businessType ?? "";
   const budget = lead.budget ?? "";
 
   return {
     business_type: businessTypes[businessType] ?? businessType,
-    business_size: volume ? (volume === "Under 30" ? VOLUME_UNDER_30 : VOLUME_30_PLUS) : (lead.selection?.size ?? ""),
+    business_size: volume ? volumeText(volume) : (lead.selection?.size ?? ""),
     lead_timeline: timelines[timeline] ?? "",
     budget_range: budgets[budget] ?? budget,
     // Empty when the form has no role question, so a later newsletter signup never overwrites a known answer.
-    // Scoring counts empty as Unknown (+7).
+    // Empty scores nothing.
     decision_maker: decisionMakers[role] ?? "",
   };
 }

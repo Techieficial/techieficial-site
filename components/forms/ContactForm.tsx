@@ -25,7 +25,8 @@ export function ContactForm() {
       )}
       <LeadForm
         source="contact"
-        fields={["name", "email", "phone", "message"]}
+        fields={["name", "email", "phone", "role", "businessType", "timeline", "message"]}
+        required={["role", "businessType", "timeline"]}
         submitLabel={contactPage.submit}
         event="form_submit"
         messageLabel={contactPage.messageLabel}

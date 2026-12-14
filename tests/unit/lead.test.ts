@@ -93,13 +93,28 @@ describe("toCrmPayload", () => {
       {},
     );
     expect(p.business_type).toBe("Property");
-    expect(p.business_size).toBe("30 or more leads or calls a month");
+    expect(p.business_size).toBe("100 to 300 leads or calls a month");
     expect(p.lead_timeline).toBe("Next 3 months");
     expect(p.budget_range).toBe("$1,300 or more");
-    expect(p.decision_maker).toBe("Owner or manager");
+    expect(p.decision_maker).toBe("Yes");
     // The visitor's own wording stays in the note.
     expect(p.message).toContain("What kind of business do you run?: Property: sales, rentals or management");
     expect(p.message).not.toContain("Business type picked");
+  });
+  it("sends the contact and audit scoring questions in the CRM's wording", () => {
+    const p = toCrmPayload(
+      parse({
+        source: "audit",
+        company: "Test Co",
+        phone: "+1 415 000 0000",
+        businessType: "Trades or contracting",
+        answers: { "I'm a...": "Business owner", "When do you want this fixed?": "In the next 3 months" },
+      }),
+      {},
+    );
+    expect(p.business_type).toBe("Trades or building");
+    expect(p.decision_maker).toBe("Yes");
+    expect(p.lead_timeline).toBe("Next 3 months");
   });
   it("maps contact form answers and leaves unknown answers empty", () => {
     const p = toCrmPayload(
