@@ -10,7 +10,8 @@ function canCallOut(phone = "", localHour?: number) {
   const digits = phone.replace(/\D/g, "");
   const us = (digits.length === 11 && digits.startsWith("1")) || (digits.length === 10 && !phone.trim().startsWith("+"));
   if (!us) return false;
-  if (localHour === undefined) return true;
+  // The owner's test numbers are tested from the Philippines: let the CRM's own calling hours decide.
+  if (localHour === undefined || demoGate.testPhones.some((p) => p.replace(/\D/g, "") === digits)) return true;
   return localHour >= demoGate.callHours.from && localHour < demoGate.callHours.to;
 }
 
