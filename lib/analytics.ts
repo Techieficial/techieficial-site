@@ -43,6 +43,15 @@ type Win = Window & {
 
 export function track(event: ConversionEvent, params: Record<string, string | number> = {}) {
   if (typeof window === "undefined") return;
+  // Analytics must never break the page: a tag that fails (or a missing one) is skipped quietly.
+  try {
+    send(event, params);
+  } catch {
+    /* ignore analytics errors */
+  }
+}
+
+function send(event: ConversionEvent, params: Record<string, string | number>) {
   const w = window as Win;
   // With a GTM container, GA4 runs inside GTM and reads dataLayer events; otherwise the direct GA4 tag
   // gets gtag events. Never both, so each action is counted once.
@@ -51,5 +60,5 @@ export function track(event: ConversionEvent, params: Record<string, string | nu
   const standard = metaStandardEvent[event];
   if (standard) w.fbq?.("track", standard, params);
   else w.fbq?.("trackCustom", event, params);
-  w.clarity?.("event", event);
+  if (typeof w.clarity === "function") w.clarity("event", event);
 }
