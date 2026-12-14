@@ -158,7 +158,6 @@ export type AddOn = { name: string; setup?: number; monthly?: number; oneTime?: 
 export const addOns: AddOn[] = [
   { name: "Extra AI employee (for example an outbound caller)", setup: 750, monthly: 197, usage: true, draft: true },
   { name: "Extra location or calendar", setup: 497, monthly: 197, draft: true },
-  { name: "Spanish-language line", setup: 497, draft: true },
   { name: "Database reactivation campaign (one-time)", oneTime: 997, draft: true },
   { name: "AI video pack (5 videos)", oneTime: 497, draft: true },
   { name: "Team AI workshop (90 minutes)", oneTime: 497, draft: true },

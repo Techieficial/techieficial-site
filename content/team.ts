@@ -261,7 +261,7 @@ export const team: TeamMember[] = [
       },
       { q: "Does it use my existing number?", a: "Yes. Forward your current number to it, or keep answering and let it take the calls you can't. We can also set up a new number." },
       { q: "What if it can't help the caller?", a: "It hands the caller to your team, takes a message or books a callback, following rules you approve. You get the details by text." },
-      { q: "What languages?", a: "English and Spanish." },
+      { q: "What languages?", a: "English." },
       { q: "Can I listen to calls?", a: "Yes. Calls it takes are recorded and transcribed in your CRM." },
     ],
   },
@@ -616,9 +616,9 @@ export const team: TeamMember[] = [
     sub: "After each completed job it asks your customer for a Google review, reminds them once and drafts your reply.",
     phone: {
       day: "Wednesday",
-      alt: "Example: at 4:40 PM the AI Reviews Agent thanks a customer and sends the review link. She posts a review at 7:15 PM and a reply is drafted for the owner to approve at 7:16 PM.",
+      alt: "Example: at 6:10 PM, two hours after the job, the AI Reviews Agent thanks a customer and sends the review link. She posts a review at 7:15 PM and a reply is drafted for the owner to approve at 7:16 PM.",
       notes: [
-        { icon: "ChatText", app: "AI Reviews Agent", time: "4:40 PM", title: "Review request sent", body: "Thanked Maria for today's AC repair and sent your review link." },
+        { icon: "ChatText", app: "AI Reviews Agent", time: "6:10 PM", title: "Review request sent", body: "Thanked Maria for today's AC repair and sent your review link." },
         { icon: "Star", app: "AI Reviews Agent", time: "7:15 PM", title: "New Google review", body: "Maria posted a review on Google." },
         { icon: "Sparkle", app: "AI Reviews Agent", time: "7:16 PM", title: "Reply drafted", body: "Read it and approve it when you're ready." },
       ],
@@ -648,8 +648,8 @@ export const team: TeamMember[] = [
             won: true,
             events: [
               { time: "4:10 PM", text: "Maria's AC repair is marked complete." },
-              { time: "4:40 PM", gap: "30 min later", text: "It thanks her and sends your Google review link." },
-              { time: "7:15 PM", gap: "2 h 35 min later", text: "Maria posts her review." },
+              { time: "6:10 PM", gap: "2 h later", text: "It thanks her and sends your Google review link." },
+              { time: "7:15 PM", gap: "1 h 5 min later", text: "Maria posts her review." },
               { time: "7:16 PM", gap: "1 min later", text: "It drafts a reply for you to approve." },
             ],
           },
@@ -699,7 +699,7 @@ export const team: TeamMember[] = [
             empty: "Sent when there is something for you.",
             done: "Sent",
             rows: [
-              { label: "Asked", value: "Maria, 4:40 PM" },
+              { label: "Asked", value: "Maria, 6:10 PM" },
               { label: "Review", value: "Posted" },
               { label: "To do", value: "Approve the reply" },
             ],
@@ -707,7 +707,7 @@ export const team: TeamMember[] = [
         ],
         chapters: [
           { time: "4:10 PM", title: "A job is marked complete.", body: "When a job is marked complete in your CRM, the request is lined up. Nobody has to remember to ask." },
-          { time: "4:40 PM", title: "It asks, the same way every time.", body: "A thank-you and your Google review link, by text or email. Every customer gets the same request and the same link, whatever their experience." },
+          { time: "6:10 PM", title: "It asks, the same way every time.", body: "Two hours after the job, a thank-you and your Google review link, by text or email. Every customer gets the same request and the same link, whatever their experience." },
           { time: "7:15 PM", title: "The review comes in.", body: "Most people just need the link in front of them. If there is no review after a few days, it sends one reminder and then stops." },
           { time: "7:16 PM", title: "It drafts your reply.", body: "It writes a reply and sends it to you. Nothing is posted until you approve it." },
           { time: "7:16 PM", title: "You get the summary.", body: "Who was asked, who left a review and what's waiting for you. If a customer replies with a problem, their message comes straight to you." },

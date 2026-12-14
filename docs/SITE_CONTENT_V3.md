@@ -266,7 +266,7 @@ Small line: Phone, SMS and email usage billed at cost. **Button:** "See all offe
 **FAQ:**
 
 - **Does it use my existing number?** Yes. We can forward your current number to it or set up a new one.
-- **What languages?** English and Spanish.
+- **What languages?** English.
 - **Can I listen to calls?** Yes. Every call is recorded and transcribed in your CRM.
 
 ### AI Lead Responder (/ai-team/lead-responder)
@@ -354,7 +354,6 @@ Small line: Phone, SMS and email usage billed at cost. **Button:** "See all offe
 | **Add-on**                                         | **Price (DRAFT)**                  |
 | Extra AI employee (for example an outbound caller) | \$750 setup + \$197/mo, plus usage |
 | Extra location or calendar                         | \$497 setup + \$197/mo             |
-| Spanish-language line                              | \$497 setup                        |
 | Database reactivation campaign (one-time)          | \$997                              |
 | AI video pack (5 videos)                           | \$497                              |
 | Team AI workshop (90 minutes)                      | \$497                              |

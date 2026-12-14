@@ -56,7 +56,7 @@ Each page follows one example customer. The hero phone previews the same story, 
 | AI Receptionist | James calls at 2:14 AM about a leaking water heater | Voicemail, he books another plumber before the owner wakes up | Picked up, checked it is not an emergency, booked for 8:00 AM, 3 minutes |
 | AI Lead Responder | Maria messages on Instagram at 9:42 PM about AC repair | Reply the next morning, she has booked someone else | Replied, qualified and booked in 4 minutes |
 | AI Follow-up Agent | Dan's roof repair quote goes quiet on Monday | Nobody follows up, he hires another roofer | One check-in on Thursday, he says yes, job booked |
-| AI Reviews Agent | Maria's AC repair is marked complete | Nobody asks, no review | Asked 30 minutes later, review posted that evening, reply drafted for approval |
+| AI Reviews Agent | Maria's AC repair is marked complete | Nobody asks, no review | Asked 2 hours later, review posted that evening, reply drafted for approval |
 
 Rules for writing a story:
 - Both lanes have **4 moments** and start with the same one. Each `gap` must add up to the lane's `total`.
