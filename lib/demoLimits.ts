@@ -1,3 +1,4 @@
+import { demoGate } from "@/content/interview";
 /**
  * Limits on the live AI demo line (owner decision, Dec 9, 2026):
  * - one live demo per phone number and per email every 30 days,
@@ -54,6 +55,8 @@ export type LimitResult = { ok: true } | { ok: false; reason: "used" | "full" };
 export async function claimDemo(input: { phone?: string; email: string; ip?: string | null }): Promise<LimitResult> {
   const kv = await store();
   const digits = (input.phone ?? "").replace(/\D/g, "");
+  // The owner's test numbers skip the limits (content/interview.ts demoGate.testPhones).
+  if (digits && demoGate.testPhones.some((p) => p.replace(/\D/g, "") === digits)) return { ok: true };
   const keys = [digits && `demo:phone:${digits}`, `demo:email:${input.email.toLowerCase()}`].filter(Boolean) as string[];
   for (const k of keys) if (await kv.get(k)) return { ok: false, reason: "used" };
 

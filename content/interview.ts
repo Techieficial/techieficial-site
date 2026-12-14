@@ -117,6 +117,11 @@ export const demoGate = {
    * Hot leads are offered a 30-minute call by Mira on the demo call; everyone else finishes on the page.
    */
   hotScreenPoints: 5,
+  /**
+   * The owner's own test numbers (Dec 14, 2026): they skip the one-demo-per-number and per-IP limits so the
+   * founder can test Mira again and again. Techieficial's own numbers only, never a lead's.
+   */
+  testPhones: ["+15103407230"],
 };
 
 /** The demo AI's name (owner decision, Dec 14, 2026). Also set in the CRM agent's greeting and prompt. */
@@ -213,5 +218,6 @@ export const interviewPage = {
     ],
   },
   error: "Your answers were not sent. Please try again in a moment.",
+  errorLimited: "Too many tries in a short time. Please wait a minute, then try again.",
   sending: "Sending...",
 };

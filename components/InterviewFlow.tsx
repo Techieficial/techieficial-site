@@ -386,7 +386,7 @@ function ScreenForm({
 }) {
   const uid = useId();
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "error" | "limited">("idle");
   const [token, setToken] = useState("");
   const onToken = useCallback((v: string) => setToken(v), []);
   const id = (k: string) => `${uid}-${k}`;
@@ -438,6 +438,10 @@ function ScreenForm({
     setStatus("sending");
     try {
       const res = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(parsed.data) });
+      if (res.status === 429) {
+        setStatus("limited");
+        return;
+      }
       if (!res.ok) throw new Error(String(res.status));
       const body = (await res.json().catch(() => ({}))) as { demo?: { phone?: string; reason?: string; call?: { session?: string } } };
       const contact = { name: parsed.data.name, email: parsed.data.email, phone: parsed.data.phone, company: parsed.data.company };
@@ -501,9 +505,9 @@ function ScreenForm({
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
       <Turnstile onToken={onToken} />
       <div aria-live="polite">
-        {status === "error" && (
+        {(status === "error" || status === "limited") && (
           <p role="alert" className="rounded-xl border border-accent-3/40 px-4 py-3 text-sm text-accent-3">
-            {t.error}
+            {status === "limited" ? t.errorLimited : t.error}
           </p>
         )}
       </div>
