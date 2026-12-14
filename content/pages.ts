@@ -406,7 +406,7 @@ export const forms = {
   budgets: ["Under $300", "$300 to $1,299", "$1,300 to $2,500", "Over $2,500"],
   message: "Anything else we should know?",
   smsConsent:
-    "I agree to receive text messages from Techieficial about my enquiry. Message frequency varies. Message and data rates may apply. Reply STOP to cancel, HELP for help.",
+    "I agree that Techieficial may call and text me about my enquiry at the number I gave, including with an AI assistant. Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply. Reply STOP to cancel, HELP for help.",
   smsLink: "SMS terms",
   optional: "optional",
   submit: "Send",

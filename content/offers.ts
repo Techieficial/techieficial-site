@@ -228,7 +228,7 @@ export const offersPage = {
   ],
   coversTitle: "What your monthly fee covers",
   usageTitle: "Usage",
-  usage: "Phone, SMS and email usage is billed at cost, straight to your card on file. No markup on usage.",
+  usage: "Phone, SMS and email usage is billed at cost on a separate monthly invoice. No markup on usage.",
   addOnsTitle: "Add-ons",
   addOnCol: "Add-on",
   priceCol: "Price",

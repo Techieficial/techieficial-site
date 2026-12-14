@@ -1,5 +1,7 @@
 ---
 slug: legal
+# Hidden while legal work is on hold (owner decision, Dec 14, 2026). Remove this line to bring the page back.
+draft: true
 name: Law firms
 navName: Law firms
 headline: Fewer enquiries lost to voicemail. Consultations booked on your rules.

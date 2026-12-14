@@ -345,7 +345,7 @@ Small line: Phone, SMS and email usage billed at cost. **Button:** "See all offe
 
 **What your monthly fee covers:** CRM platform and AI plan; monitoring of every AI employee and automation; ongoing tuning of scripts and knowledge base; workflow fixes and improvements; support; a monthly report showing calls answered, leads booked and revenue recovered.
 
-**Usage line:** Phone, SMS and email usage is billed at cost, straight to your card on file. No markup on usage.
+**Usage line:** Phone, SMS and email usage is billed at cost on a separate monthly invoice. No markup on usage.
 
 **Add-ons:**
 
