@@ -62,7 +62,7 @@ faqs:
   - q: Can you make videos for training, not just ads?
     a: Yes. We produce training videos, explainers and infographics as well as ad creatives.
 related: [paid-ads, training]
-industries: [home-services, legal]
+industries: [home-services, trades]
 status: needs-review
 ---
 

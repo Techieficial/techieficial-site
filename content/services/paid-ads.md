@@ -67,7 +67,7 @@ faqs:
   - q: Can I keep my existing ad accounts?
     a: Yes. We work inside your ad accounts so you keep ownership of the data and history.
 related: [ai-video, marketing-automation]
-industries: [home-services, legal]
+industries: [home-services, trades]
 status: needs-review
 ---
 

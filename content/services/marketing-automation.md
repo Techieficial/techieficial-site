@@ -73,7 +73,7 @@ faqs:
   - q: Is this a fit for a small business?
     a: Yes. The AI Receptionist Starter is built for small service businesses that want calls picked up when they can't answer, without hiring more staff.
 related: [ai-agents, paid-ads]
-industries: [home-services, legal]
+industries: [home-services, gyms]
 status: needs-review
 ---
 

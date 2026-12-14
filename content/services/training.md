@@ -60,7 +60,7 @@ faqs:
   - q: Can the training be tailored to our industry?
     a: Yes. Every workshop uses examples and tasks from your industry and your team's daily work.
 related: [ai-agents, marketing-automation]
-industries: [legal, home-services]
+industries: [home-services, gyms]
 status: needs-review
 ---
 

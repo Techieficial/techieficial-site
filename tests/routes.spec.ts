@@ -63,7 +63,7 @@ test("W-T2 1.4: case-study and tradies URLs redirect; dental and med spa is unpu
 });
 
 test("industry pages: answer-first summary, AI disclosure and the 2 shared FAQs", async ({ page }) => {
-  for (const slug of ["home-services", "trades", "rental-agents", "gyms", "legal"]) {
+  for (const slug of ["home-services", "trades", "rental-agents", "gyms"]) {
     await page.goto(`/industries/${slug}`);
     // The answer-first summary is the hero's lead line (Page System v4).
     await expect(page.locator("main p").filter({ hasText: /^Techieficial gives/ }).first(), slug).toBeVisible();
