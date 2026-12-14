@@ -9,10 +9,11 @@ Send items in any order. Each one is a small edit once we have it.
 | # | Item | Where it goes | What is hidden until then |
 |---|---|---|---|
 | 1 | **Demo phone number** (US number with the AI Receptionist live) | Cloudflare build variable `NEXT_PUBLIC_DEMO_PHONE` | "Call the AI" in the nav, the announcement bar, the mobile call button, every demo-call block and the Demo Lab "Call the AI" tab |
-| 2 | **PayPal Business connected in the CRM, plus one test payment** | Then set `checkoutLive: true` in `site.config.ts` | Every "Buy now" and "Get started" button shows "Checkout opens soon" |
 | 3 | **Price approval** (all prices are DRAFT) | `content/pricing.ts` | Prices show with a "Draft pricing" note on previews; Offer schema stays off |
 | 4 | **Cloudflare Turnstile keys** (free, in the Cloudflare dashboard) | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (build) + `TURNSTILE_SECRET_KEY` (secret) | Spam check on forms is off. The honeypot and rate limit still run |
 | 5 | **Google Calendar or Zoom connected** to the Strategy Call calendar, booking hours widened | In the CRM | Bookings have no meeting link |
+
+Done on Dec 14, 2026: PayPal connected in the CRM (Live) and `checkoutLive: true`, so the Buy now and Get started buttons open the payment links. A real test payment is still to be made.
 
 Supplied on Nov 24, 2026 (docs/CRM_SETUP.md): business emails (hello@, support@), both CRM booking calendars, both CRM webhooks (stored as Cloudflare secrets), payment links, and the YouTube, Facebook, TikTok and Instagram links.
 

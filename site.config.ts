@@ -70,10 +70,10 @@ export const siteConfig = {
   ] as { label: string; href: string }[],
 
   /**
-   * Direct checkout through CRM payment links (products under $3,000). Stays false until the
-   * owner connects the payment provider and confirms a test payment; buttons show "Checkout opens soon".
+   * Direct checkout through CRM payment links (products under $3,000). Turned on by the owner on
+   * Dec 14, 2026 (PayPal connected in the CRM, Live mode). Set to false to show "Checkout opens soon" again.
    */
-  checkoutLive: false,
+  checkoutLive: true,
 
   /** Branch Cloudflare deploys to techieficial.com. Every other branch build is a preview. */
   productionBranch: "claude/techieficial-marketing-site-exbrsa",

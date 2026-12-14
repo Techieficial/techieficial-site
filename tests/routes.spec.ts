@@ -105,10 +105,18 @@ test("Pricing permanently redirects to Offers, and every product page exists", a
   }
 });
 
-test("checkout products show Checkout opens soon while checkout is off; $3,000+ products only offer a call", async ({ page }) => {
-  await page.goto("/offers/ai-receptionist-starter");
-  await expect(page.getByText("Checkout opens soon").first()).toBeVisible();
-  await expect(page.locator('a[href*="fastpaydirect"]')).toHaveCount(0);
+test("checkout products link to their own payment link; $3,000+ products only offer a call", async ({ page }) => {
+  const links: Record<string, string> = {
+    "ai-receptionist-starter": "6b05af0a21a48a3872d28e4b",
+    "crm-workspace": "6b05aee6906a8b62055d9462",
+    "missed-call-text-back": "6b05aec4906a8b62055d9461",
+    "ai-receptionist-playbook": "6b05ae96906a8b62055d945e",
+  };
+  for (const [slug, id] of Object.entries(links)) {
+    await page.goto(`/offers/${slug}`);
+    await expect(page.getByText("Checkout opens soon"), slug).toHaveCount(0);
+    await expect(page.locator(`a[href$="/payment-link/${id}"]`).first(), slug).toBeVisible();
+  }
   await page.goto("/offers/ai-front-office");
   await expect(page.getByRole("link", { name: /Interview the AI team/ }).first()).toBeVisible();
   await expect(page.getByText("Checkout opens soon")).toHaveCount(0);

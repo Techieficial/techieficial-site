@@ -225,10 +225,10 @@ test("Team Builder recommends an offer by the v3 rules and passes the choices to
     await builder.getByRole("radio", { name: "No", exact: true }).click();
     await builder.getByRole("button", { name: "Next" }).click();
   };
-  // Only missed calls: AI Receptionist Starter (checkout, closed for now).
+  // Only missed calls: AI Receptionist Starter (checkout through its payment link).
   await run(["Missed calls"]);
   await expect(builder.getByRole("heading", { name: /Recommended for you: AI Receptionist Starter/ })).toBeVisible();
-  await expect(builder.getByText("Checkout opens soon")).toBeVisible();
+  await expect(builder.locator('a[href$="/payment-link/6b05af0a21a48a3872d28e4b"]')).toBeVisible();
   await builder.getByRole("button", { name: "Start again" }).click();
   // Not enough leads: AI Growth Team.
   await run(["Not enough leads"]);
