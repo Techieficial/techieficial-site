@@ -36,4 +36,4 @@ Thank people for good reviews and respond calmly to bad ones. It shows future cu
 
 ## Make it automatic
 
-Doing this by hand after every job is hard to keep up. The [AI Reviews Agent](/ai-team/reviews-agent) sends the request after every job, passes any problem a customer raises straight to you and drafts replies for you to approve.
+Doing this by hand after every job is hard to keep up. The [AI Reviews Agent](/ai-team/reviews-agent) checks in and sends the request after every job, passes any problem a customer raises straight to you and replies to new reviews in your brand voice.
