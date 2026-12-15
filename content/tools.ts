@@ -6,8 +6,76 @@ export const insidePage = {
     description: "No slides, no promises. See what's actually running Techieficial today: the same CRM, booking and email setup we build for clients.",
   },
   title: "We run Techieficial on the same AI team we sell.",
-  intro: "No slides, no promises. Here's what's actually running our business today.",
-  liveTitle: "Live now",
+  intro: "No slides, no promises. Our own phone line, inbox and follow-up are handled by the AI team you would hire. Don't take our word for it: call it.",
+
+  /** The live front desk on our main business line (owner approved showing the number, Dec 15, 2026). */
+  callNow: {
+    eyebrow: "Live right now",
+    title: "Call our front desk. Mira picks up.",
+    body: "This is our real business line, not a demo number. Mira, our AI front desk, answers every call, day or night, and books strategy calls straight into our calendar.",
+    tryTitle: "Things to try",
+    tryItems: [
+      "Ask what an AI receptionist costs.",
+      "Say you run a plumbing company and missed three calls last week.",
+      "Ask her to book you a call for Thursday afternoon.",
+      "Ask if she is a real person. She will tell you the truth.",
+    ],
+    note: "Calls may be recorded. US number, standard call rates apply.",
+  },
+
+  rosterTitle: "Our AI team, on the clock",
+  rosterIntro: "Every agent below works for Techieficial today. Where something is not live yet, we say so.",
+  roster: [
+    {
+      name: "Front desk",
+      status: "live" as const,
+      body: "Answers our main line 24/7. Qualifies new enquiries, books strategy calls, logs support issues and flags anything urgent to the team.",
+    },
+    {
+      name: "Speed-to-lead caller",
+      status: "live" as const,
+      body: "Calls new website enquiries who asked for a call within about a minute, during calling hours in their time zone. No answer? It tries again later that day and the next day.",
+    },
+    {
+      name: "Follow-up caller",
+      status: "live" as const,
+      body: "Checks back with interested callers who did not book, on day 2 and day 5. Stops the moment they book or ask us not to call.",
+    },
+    {
+      name: "Missed-call callback",
+      status: "live" as const,
+      body: "If a call drops or goes to voicemail, the caller gets a call back within minutes.",
+    },
+    {
+      name: "Chat and DM responder",
+      status: "live" as const,
+      body: "Answers website chat, Facebook Messenger and Instagram DMs with the same knowledge as the front desk.",
+    },
+    {
+      name: "Text message replies",
+      status: "soon" as const,
+      body: "Switches on as soon as our US carrier registration for business texting is approved.",
+    },
+  ],
+  statusLabel: { live: "Live", soon: "Switching on soon" },
+
+  journeyTitle: "Follow one enquiry through our system",
+  journeyIntro: "What happens when a business owner fills in a form on this site and asks for a call.",
+  journey: [
+    { time: "0:00", title: "Form sent", body: "The enquiry lands in our CRM with every answer saved, tagged by where it came from." },
+    { time: "0:01", title: "Scored and routed", body: "It gets a lead score and joins our sales pipeline. Hot enquiries alert the team." },
+    { time: "~1 min", title: "Mira calls", body: "Our AI calls them back, answers questions and offers a strategy call with a real person." },
+    { time: "Same call", title: "Booked", body: "The call goes straight into our calendar, with confirmation and reminders sent automatically." },
+    { time: "Day 2 and 5", title: "Not ready yet?", body: "Mira checks back, then a short email nurture keeps us in touch without pestering." },
+  ],
+
+  humanTitle: "What a real person still does",
+  humanBody: "AI handles the first conversation and the follow-up. Our team runs every strategy call, scopes and builds every client system, and signs off anything that touches your money or your customers.",
+
+  /** Real numbers only, pulled from our CRM. Leave empty and the stats strip stays hidden (no placeholders). */
+  stats: [] as { value: string; label: string }[],
+
+  liveTitle: "Also running our business",
   live: [
     { title: "Lead intake", body: "Every form on this site goes into our CRM in seconds, tagged by source, with every answer saved on the contact." },
     { title: "Booking", body: "Our strategy calls and test builds are booked through the same CRM calendar you'll get." },
@@ -15,7 +83,7 @@ export const insidePage = {
   ],
   /** Shown only when live (the demo line needs the demo number). The other "coming online" items stay hidden until they exist. */
   demoLine: { title: "Our demo line", body: "Our AI Receptionist answers our demo line, the same way it would answer yours." },
-  closing: "Want to see it run? Call it, test it, then decide.",
+  closing: "Want it answering your phone? Try the full demo, then decide.",
 };
 
 export const calculatorPage = {

@@ -54,6 +54,11 @@ export const siteConfig = {
      * (lib/demoLimits.ts). Pages that showed the number now point to the interview instead.
      */
     demoPhone: undefined as string | undefined,
+    /**
+     * Main business line, answered 24/7 by Mira, our AI front desk (owner approved showing it on /inside,
+     * Dec 15, 2026). Not the demo line.
+     */
+    mainPhone: "+15103407230",
     /** CRM booking calendars (public widget links, docs/CRM_SETUP.md). An env var overrides each. */
     calendarUrl: env(process.env.NEXT_PUBLIC_CALENDAR_URL) ?? "https://api.leadconnectorhq.com/widget/booking/vanlKYhT08mnXvYIySry",
     testBuildCalendarUrl: env(process.env.NEXT_PUBLIC_TESTBUILD_CALENDAR_URL) ?? "https://api.leadconnectorhq.com/widget/booking/lLQv2kiaIh5gGxwypAky",
